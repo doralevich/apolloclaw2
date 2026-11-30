@@ -1,0 +1,41 @@
+# Lockfile check: package-lock.json must install exactly as written.
+#
+# `npm ci` refuses to run when package-lock.json and package.json disagree, which is the point:
+# it catches a package.json edit that never made it into the lockfile. Vercel installs with the
+# forgiving `npm install`, so that kind of drift would otherwise go unnoticed.
+#
+# npm 11, deliberately. Dependabot writes the lockfile with npm 11, and npm 10 reads that file as
+# out of sync (it lacks entries npm 10 expects under puppeteer-core). Checking with npm 10 would
+# fail every Dependabot PR, and "fixing" the lockfile with npm 10 only converts it to the older
+# format until the next Monday's update converts it back (found Nov 30, 2026). Install with npm 11
+# locally too: `npx npm@11 install`.
+#
+# --ignore-scripts: this checks the lockfile only; no package's install script needs to run.
+
+name: Lockfile
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lockfile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  npm-ci:
+    name: npm ci (npm 11)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g npm@11
+      - run: npm --version
+      - run: npm ci --ignore-scripts --no-audit --no-fund

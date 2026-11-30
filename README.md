@@ -5,7 +5,9 @@ Marketing site + self-serve agent dashboard, built on Next.js.
 
 ## Running locally
 
-Requires Node.js 20+ and npm.
+Requires Node.js 20+ and npm 11. Dependabot writes `package-lock.json` with npm 11, and npm 10
+rewrites it into an older shape on every install; if your npm is 10, use `npx npm@11 install`
+(or `npm install -g npm@11`). The Lockfile check on every PR runs `npm ci` with npm 11.
 
 ```bash
 npm install
