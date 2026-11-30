@@ -1051,3 +1051,18 @@ Google Business Profile share link is both `sameAs` and `hasMap`, and `geo` is t
 pin (40.7799, -73.6465; was 40.7998, -73.651), which David confirmed. /create-an-agent leads with
 "Book a discovery call"; "Or get started now" remains for the self-serve path. /invite and /auth
 gained noindex layouts.
+
+## The lockfile is npm 11's, and a check holds it there (Nov 30, 2026)
+
+`npm ci` failed on main, so the lockfile looked out of step with package.json after every weekly
+Dependabot PR. It was not: Dependabot writes package-lock.json with npm 11, and npm 10 (this
+environment's) reads that file as missing entries under puppeteer-core. The Nov 10 "fix" and
+the lockfile in #458 were npm 10 rewrites, which the next Monday's update converted back. Under
+npm 11, main's lockfile installs exactly (`npm ci`: 713 packages, no errors).
+
+- **npm 11 is the project's npm.** README says so, with `npx npm@11 install` for anyone on 10.
+  The lockfile is not regenerated.
+- **A Lockfile check** (.github/workflows/lockfile.yml, David picked option A) runs `npm ci` with
+  npm 11 on every PR and every push to main, read-only, scripts off. It passes Dependabot's PRs
+  and goes red only on real drift, a package.json change that never reached the lockfile.
+  Vercel installs with the forgiving `npm install` and would not catch that.
