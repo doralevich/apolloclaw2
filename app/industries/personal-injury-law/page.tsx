@@ -4,17 +4,20 @@ import AgentHero from "@/components/AgentHero";
 import { CaseStudiesSection } from "@/components/CaseStudiesSection";
 
 export const metadata: Metadata = {
-  title: { absolute: "AI Intake Agent for Personal Injury Law Firms | Apollo Claw" },
+  // Reworded Nov 30, 2026 to the search that already finds this page: "ai intake specialist for
+  // injury law" (Search Console, position 5, 179 impressions, no clicks), which the title and
+  // description never said in those words; only the social preview did.
+  title: { absolute: "AI Intake Specialist for Personal Injury Law | Apollo Claw" },
   description:
-    "An AI intake agent for personal injury law firms: triages inquiries at any hour, keeps clients updated and chases files. Built on Long Island, used nationwide.",
+    "An AI intake specialist for injury law firms: answers every inquiry at any hour, triages the case, keeps clients updated and chases files. Built on Long Island.",
   alternates: {
     canonical: "https://apolloclaw.ai/industries/personal-injury-law",
   },
   openGraph: {
     images: agentOgImages("legal"),
-    title: "AI Intake Agent for Personal Injury Law Firms | Apollo Claw",
+    title: "AI Intake Specialist for Personal Injury Law | Apollo Claw",
     description:
-      "AI intake specialist for injury law: 24/7 intake capture, automated follow-up, document reminders, and client status updates for personal injury practices.",
+      "An AI intake specialist for injury law firms: answers every inquiry at any hour, triages the case, keeps clients updated and chases files. Built on Long Island.",
     url: "https://apolloclaw.ai/industries/personal-injury-law",
     type: "website",
   },

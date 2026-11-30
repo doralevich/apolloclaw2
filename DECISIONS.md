@@ -1066,3 +1066,25 @@ npm 11, main's lockfile installs exactly (`npm ci`: 713 packages, no errors).
   npm 11 on every PR and every push to main, read-only, scripts off. It passes Dependabot's PRs
   and goes red only on real drift, a package.json change that never reached the lockfile.
   Vercel installs with the forgiving `npm install` and would not catch that.
+
+## CFO and personal injury pages say what people search (Nov 30, 2026)
+
+From David's Search Console export (last 3 months), two pages that already reach page 1 for
+their searches were titled in other words:
+
+- **/ai-agents/cfo**: searched as "cfo agent" (position 7.6), "cfo ai agent" (9.3) and "ai cfo
+  agent" (16.4, the one click). Title was "AI Agent for CFOs: ..."; now "AI CFO Agent: Cash and
+  Invoices by 8 AM", and the description opens "An AI CFO agent for the finance desk".
+- **/industries/personal-injury-law**: searched as "ai intake specialist for injury law"
+  (position 5.1, 179 impressions, no clicks) and "best ai intake specialist for injury law"
+  (8.8). Only the social preview said "intake specialist"; the title and description now do:
+  "AI Intake Specialist for Personal Injury Law".
+- The two links that point at the personal injury page from the law-firms page and the "three
+  law firms" post now use that phrase as their link text. Headlines and body copy are unchanged.
+- page-dates and sitemap lastmod for both pages moved to Nov 30, 2026.
+
+Not changed on purpose: the Long Island page ranks about #3 for its searches and gets no clicks,
+which points at Google's AI answer and the map listing taking the click (it had 121 AI-answer
+appearances in the same period), not at its title. The blog posts with the most impressions on
+page 2 (Claude Max and OpenClaw, setup time, hiring an AI consultant, AI assistant for a CEO) live
+in Sanity and are Donna's to retitle.

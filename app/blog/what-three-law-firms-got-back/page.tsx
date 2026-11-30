@@ -96,7 +96,7 @@ const firms = [
 const useCaseLinks = [
   { label: "AI for Law Firms", href: "/industries/law-firms" },
   { label: "The Law Agent", href: "/ai-agents/legal" },
-  { label: "Personal Injury Intake", href: "/industries/personal-injury-law" },
+  { label: "AI Intake Specialist for Injury Law", href: "/industries/personal-injury-law" },
   { label: "Family Law", href: "/industries/law-firms/family-law" },
   { label: "Commercial Litigation", href: "/industries/law-firms/commercial-litigation" },
 ];
