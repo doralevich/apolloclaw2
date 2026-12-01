@@ -4,9 +4,11 @@ import AgentHero from "@/components/AgentHero";
 import { CFO_AGENT_FAQS, faqEntities } from "@/config/faqs";
 
 export const metadata: Metadata = {
-  // The SEO brief's copy (Donna, Oct 9 2026).
-  title: { absolute: "AI Agent for CFOs: Cash and Invoices by 8 AM | Apollo Claw" },
-  description: "An AI agent for the CFO's desk: a daily cash view, invoice follow-up and flagged exceptions by 8 AM, with your approval before anything is sent.",
+  // The SEO brief's copy (Donna, Oct 9 2026), reworded Nov 30, 2026 to the words people search:
+  // Search Console has "cfo agent", "cfo ai agent" and "ai cfo agent" landing here at positions
+  // 7 to 16 against a title that said "AI Agent for CFOs".
+  title: { absolute: "AI CFO Agent: Cash and Invoices by 8 AM | Apollo Claw" },
+  description: "An AI CFO agent for the finance desk: a daily cash view, invoice follow-up and flagged exceptions by 8 AM, with your approval before anything is sent.",
   alternates: {
     // Self-referencing on purpose. This used to point at thecfoagent.ai, which told Google to
     // index that page instead of this one. Both properties are meant to rank on their own; the
@@ -15,8 +17,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: agentOgImages("cfo"),
-    title: "AI Agent for CFOs: Cash and Invoices by 8 AM | Apollo Claw",
-    description: "An AI agent for the CFO's desk: a daily cash view, invoice follow-up and flagged exceptions by 8 AM, with your approval before anything is sent.",
+    title: "AI CFO Agent: Cash and Invoices by 8 AM | Apollo Claw",
+    description: "An AI CFO agent for the finance desk: a daily cash view, invoice follow-up and flagged exceptions by 8 AM, with your approval before anything is sent.",
     url: "https://apolloclaw.ai/ai-agents/cfo",
     type: "website",
   },
@@ -28,7 +30,7 @@ const jsonLd = {
     {
       "@type": "Service",
       "@id": "https://apolloclaw.ai/ai-agents/cfo#service",
-      name: "The CFO Agent: AI Financial Intelligence",
+      name: "The CFO Agent: an AI CFO Agent for Finance Leaders",
       description: "AI assistant for CFOs that automates financial reporting, cash forecasting, board prep, and month-end close.",
       provider: ORG_REF,
       url: "https://apolloclaw.ai/ai-agents/cfo",

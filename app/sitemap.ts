@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // The fleet page: the index every /ai-agents/* entry below hangs off.
     { path: "/ai-agents",              priority: 0.9, changed: "2026-10-27" },
     { path: "/ai-agents/ceo",          priority: 0.9, changed: "2026-10-20" },
-    { path: "/ai-agents/cfo",          priority: 0.9, changed: "2026-10-20" },
+    { path: "/ai-agents/cfo",          priority: 0.9, changed: "2026-11-30" },
     { path: "/ai-agents/legal",        priority: 0.9, changed: "2026-10-19" },
     { path: "/industries/medical-practices",       priority: 0.9, changed: "2026-10-19" },
     { path: "/industries/law-firms",        priority: 0.9, changed: "2026-10-27" },
@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/industries/law-firms/estate-planning",       priority: 0.8, changed: "2026-10-19" },
     { path: "/industries/law-firms/immigration",           priority: 0.8, changed: "2026-10-19" },
     { path: "/industries/law-firms/commercial-litigation", priority: 0.8, changed: "2026-10-19" },
-    { path: "/industries/personal-injury-law", priority: 0.8, changed: "2026-10-04" },
+    { path: "/industries/personal-injury-law", priority: 0.8, changed: "2026-11-30" },
     { path: "/industries/insurance",    priority: 0.9, changed: "2026-10-20" },
     { path: "/industries/real-estate",  priority: 0.9, changed: "2026-10-19" },
     { path: "/ai-agents/recruiting",   priority: 0.9, changed: "2026-09-08" },

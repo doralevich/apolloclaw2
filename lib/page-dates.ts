@@ -7,7 +7,7 @@
 export const PAGE_DATES: Record<string, { name: string; modified: string }> = {
   "/ai-101": { name: "AI 101 for Business Owners", modified: "2026-09-27" },
   "/ai-agents/ceo": { name: "AI Chief of Staff for CEOs and Founders", modified: "2026-10-20" },
-  "/ai-agents/cfo": { name: "AI Agent for CFOs: Cash and Invoices by 8 AM", modified: "2026-10-20" },
+  "/ai-agents/cfo": { name: "AI CFO Agent: Cash and Invoices by 8 AM", modified: "2026-11-30" },
   "/ai-agents/hr": { name: "AI for Human Resources", modified: "2026-09-22" },
   "/ai-agents/legal": { name: "AI Agent for Contract Drafting and Review", modified: "2026-10-19" },
   "/ai-agents/personal-assistant": { name: "AI Personal Assistant for Executives", modified: "2026-09-08" },
@@ -29,7 +29,7 @@ export const PAGE_DATES: Record<string, { name: string; modified: string }> = {
   "/industries/insurance": { name: "AI Agent for Insurance Agencies and Brokers", modified: "2026-10-20" },
   "/industries/medical-practices": { name: "AI Agent for Medical and Dental Practices", modified: "2026-10-19" },
   "/industries/nonprofit": { name: "AI Agent for Nonprofits and Donor Outreach", modified: "2026-09-04" },
-  "/industries/personal-injury-law": { name: "AI Intake Agent for Personal Injury Law Firms", modified: "2026-10-04" },
+  "/industries/personal-injury-law": { name: "AI Intake Specialist for Personal Injury Law", modified: "2026-11-30" },
   "/industries/private-equity": { name: "AI for PE-Backed Portfolio Companies", modified: "2026-09-22" },
   "/industries/professional-services": { name: "AI for Professional Services Firms", modified: "2026-10-20" },
   "/industries/real-estate": { name: "AI Agent for Realtors and Property Managers", modified: "2026-10-19" },
