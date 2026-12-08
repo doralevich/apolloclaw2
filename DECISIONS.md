@@ -1088,3 +1088,25 @@ which points at Google's AI answer and the map listing taking the click (it had 
 appearances in the same period), not at its title. The blog posts with the most impressions on
 page 2 (Claude Max and OpenClaw, setup time, hiring an AI consultant, AI assistant for a CEO) live
 in Sanity and are Donna's to retitle.
+
+## "The 'openclaw' harness is not available": a runtime check in Super Admin (Dec 8, 2026)
+
+David hit the message again in December. It is the instance's own Agents API speaking (POST
+/v1/responses on the box): the box is up, the OpenClaw runtime behind it is not. Our chat route
+passes the sentence through. On Dec 8 no admin action had touched either live agent since early
+October, so the Oct 4 cause (our config writes, now gated off) does not explain it, and nothing we
+store says what does: the hosting API calls both boxes "running", and the hourly credit sweep
+reads both fine.
+
+So the first fix is being able to see. Super Admin has a **Runtime check** button on each agent
+(GET /api/admin/agents/{id}/runtime-check, lib/runtime-check.ts). It reads the box and changes
+nothing: whether an OpenClaw gateway process is running, whether openclaw.json parses, disk and
+memory, and the newest OpenClaw log lines. It answers with plain findings first (crashed or never
+started, bad config, disk 95%+ full, memory under 200 MB, an error named in the log) and the raw
+sections under them. Every token-shaped string is masked on the box and again on our side, so the
+output can be pasted anywhere. Each run is audit-logged (agent.runtime_checked).
+
+Recovery stays with the existing buttons: Revert defaults (removes our keys and restarts the box,
+which also brings back a crashed runtime) and Resize (a full disk or too little memory). Not
+added: an automatic restart from the chat route. A restart would hide a full disk or a bad config
+behind a loop; the check says which it is first.
