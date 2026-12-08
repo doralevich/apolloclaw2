@@ -807,6 +807,17 @@ function AgentCard({
             />
           </>
         )}
+        {/* Diagnosis first: why is the runtime down? Opens the read-only check in a tab, with
+            findings at the top. "The 'openclaw' harness is not available" is the box's own
+            message; this says which of a crash, a bad config, a full disk or memory caused it. */}
+        {agent.presence !== "ghost" && !trashed && (
+          <Button variant="ghost" size="sm" asChild title="Read the box: is the OpenClaw runtime running, and if not, why (read-only)">
+            <a href={`/api/admin/agents/${agent.agent37_id}/runtime-check`} target="_blank" rel="noreferrer">
+              <ExternalLink className="h-4 w-4" />
+              Runtime check
+            </a>
+          </Button>
+        )}
         {/* Recovery: undo the defaults on a box whose harness they took down. Removes exactly the
             keys Apply defaults set and restarts the instance. */}
         {agent.presence !== "ghost" && !trashed && !readOnly && (
