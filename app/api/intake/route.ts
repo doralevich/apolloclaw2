@@ -7,6 +7,7 @@ import { upsertMailchimpContact, tagMailchimpContact } from "@/lib/mailchimp";
 import { createAttioDeal, findAttioDealByEmail, updateAttioDealStage } from "@/lib/attio";
 import { renderSectionsPdf, type PdfSectionInput } from "@/lib/pdf";
 import { buildIntakeSections as buildSharedSections, sectionsToHtml, escapeHtml } from "@/lib/onboardingSections";
+import { mailFetch, mailKey } from "@/lib/mail-transport";
 
 const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN || "";
 const TG_CHAT_ID = process.env.TELEGRAM_CHAT_ID || "";
@@ -15,7 +16,7 @@ const TG_CHAT_ID = process.env.TELEGRAM_CHAT_ID || "";
 // SUPABASE_SERVICE_ROLE_KEY belongs to the storefront/dashboard project and 401s here.
 const SUPA_URL = process.env.CRM_SUPABASE_URL || process.env.SUPABASE_URL || "https://moubzvpffhqvumipbnfj.supabase.co";
 const SUPA_KEY = process.env.CRM_SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || "";
-const MANDRILL_KEY = process.env.MANDRILL_API_KEY || "";
+const MANDRILL_KEY = mailKey();
 
 const trackLabel: Record<string, string> = {
   business: "Business Owner / Executive",
@@ -161,7 +162,7 @@ async function sendEmail(opts: {
     }
     if (attachments.length) message.attachments = attachments;
 
-    const res = await fetch("https://mandrillapp.com/api/1.0/messages/send", {
+    const res = await mailFetch("https://mandrillapp.com/api/1.0/messages/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ key: MANDRILL_KEY, message }),

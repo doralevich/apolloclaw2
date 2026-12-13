@@ -1,4 +1,5 @@
 import "server-only";
+import { mailFetch, mailKey } from "@/lib/mail-transport";
 
 // Shared Mandrill sender — the same transport the intake/pre-call/setup routes use, so
 // storefront notifications (agent purchased, agent setup completed) land in the same inbox
@@ -7,7 +8,7 @@ import "server-only";
 // Requires MANDRILL_API_KEY in the environment (present on Vercel). When absent it logs and
 // no-ops so a missing key never breaks a checkout or a setup submission.
 
-const MANDRILL_KEY = process.env.MANDRILL_API_KEY || "";
+const MANDRILL_KEY = mailKey();
 
 // Internal notifications go here; the storefront isn't a per-customer confirmation flow.
 export const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || "david@apolloclaw.ai";
@@ -98,7 +99,7 @@ export async function sendMandrillEmail(opts: {
         content: a.content.toString("base64"),
       }));
     }
-    const res = await fetch("https://mandrillapp.com/api/1.0/messages/send", {
+    const res = await mailFetch("https://mandrillapp.com/api/1.0/messages/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ key: MANDRILL_KEY, message }),

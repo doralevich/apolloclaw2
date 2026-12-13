@@ -7,9 +7,11 @@ import { createAttioDeal } from "@/lib/attio";
 import { execFile } from "child_process";
 import { promisify } from "util";
 import * as path from "path";
+import { mailFetch, mailKey } from "@/lib/mail-transport";
+import { setupLinkEmailHtml } from "@/lib/emails/setup-link";
 const execFileAsync = promisify(execFile);
 
-const MANDRILL_KEY = process.env.MANDRILL_API_KEY || "";
+const MANDRILL_KEY = mailKey();
 
 async function generateIntakePdf(data: Record<string, unknown>): Promise<Buffer | null> {
   try {
@@ -52,7 +54,7 @@ async function sendIntakeSummaryToDavid(name: string, email: string, pdfBuffer: 
     }];
   }
   try {
-    await fetch("https://mandrillapp.com/api/1.0/messages/send", {
+    await mailFetch("https://mandrillapp.com/api/1.0/messages/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ key: mandrillKey, message }),
@@ -69,13 +71,11 @@ async function sendSetupLinkEmail(email: string, firstName: string): Promise<voi
     return;
   }
   try {
-    const res = await fetch("https://mandrillapp.com/api/1.0/messages/send-template", {
+    const res = await mailFetch("https://mandrillapp.com/api/1.0/messages/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         key: MANDRILL_KEY,
-        template_name: "apolloclaw-setup-link",
-        template_content: [],
         message: {
           from_email: "david@apolloclaw.ai",
           from_name: "Apollo[Claw]",
@@ -83,12 +83,8 @@ async function sendSetupLinkEmail(email: string, firstName: string): Promise<voi
           bcc_address: "david@apolloclaw.ai",
           subject: "Last step: complete your Technical Setup - Apollo[Claw]",
           important: true,
-          merge_vars: [
-            {
-              rcpt: email,
-              vars: [{ name: "FNAME", content: firstName || "" }],
-            },
-          ],
+          // Rendered here; this was the Mandrill-hosted template "apolloclaw-setup-link".
+          html: setupLinkEmailHtml(firstName || ""),
         },
       }),
     });

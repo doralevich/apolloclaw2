@@ -6,13 +6,14 @@ import { sendTelegram } from "@/lib/telegram";
 import { storeSetupSecrets } from "@/lib/setup-secrets";
 import { findAttioDealByEmail, addAttioNote, updateAttioDealStage } from "@/lib/attio";
 import { upsertMailchimpContact, tagMailchimpContact } from "@/lib/mailchimp";
+import { mailFetch, mailKey } from "@/lib/mail-transport";
 
 /** "provided" or "" for a secret field: enough for a note to say it was given, nothing more. */
 function given(value: string | undefined): string {
   return value && value.trim() ? "provided (not copied here)" : "";
 }
 
-const MANDRILL_KEY = process.env.MANDRILL_API_KEY || "";
+const MANDRILL_KEY = mailKey();
 const TO_EMAIL = "david@apolloclaw.ai";
 
 // Apollo Claw dashboard Supabase (tbbzlloiigtepdwoquvy) — write setup credentials to agent_setup
@@ -108,7 +109,7 @@ async function sendSummaryEmail(opts: {
     html: opts.html,
     important: true,
   };
-  const res = await fetch("https://mandrillapp.com/api/1.0/messages/send", {
+  const res = await mailFetch("https://mandrillapp.com/api/1.0/messages/send", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ key: MANDRILL_KEY, message }),

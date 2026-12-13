@@ -3,6 +3,7 @@ import * as fs from "fs";
 import { findOrCreateCrmEntity } from "@/lib/crm";
 import { createAttioDeal } from "@/lib/attio";
 import { upsertMailchimpContact } from "@/lib/mailchimp";
+import { mailFetch, mailKey } from "@/lib/mail-transport";
 
 // What happens when someone books a consultation, independent of WHICH scheduler sent the event.
 //
@@ -10,7 +11,7 @@ import { upsertMailchimpContact } from "@/lib/mailchimp";
 // the exact same four things - pre-call form email, Attio deal, Mailchimp contact, legacy CRM row
 // - so the work lives here and each webhook just parses its own payload and calls this.
 
-const MANDRILL_KEY = process.env.MANDRILL_API_KEY || "";
+const MANDRILL_KEY = mailKey();
 const BCC_EMAIL = "david@apolloclaw.ai";
 const PRECALL_URL = "https://apolloclaw.ai/pre-call";
 
@@ -62,7 +63,7 @@ export async function sendPrecallInvite(toEmail: string, toName: string): Promis
       <p style="font-size:11px;color:#9da3af;margin-top:32px;border-top:1px solid #e0e0e0;padding-top:12px;">Apollo[Claw] AI Consulting | 69 Roslyn Road, Roslyn Heights, NY 11577</p>
     </div>`;
 
-  const res = await fetch("https://mandrillapp.com/api/1.0/messages/send", {
+  const res = await mailFetch("https://mandrillapp.com/api/1.0/messages/send", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
