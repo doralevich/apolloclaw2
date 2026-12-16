@@ -5,7 +5,7 @@ import { encryptAnswerSecrets } from "@/lib/crypto/byo";
 import { sendTelegram } from "@/lib/telegram";
 import { storeSetupSecrets } from "@/lib/setup-secrets";
 import { findAttioDealByEmail, addAttioNote, updateAttioDealStage } from "@/lib/attio";
-import { upsertMailchimpContact, tagMailchimpContact } from "@/lib/mailchimp";
+import { subscribe as sendySubscribe } from "@/lib/sendy";
 import { sendSmtpMail, SMTP_PASS_SET } from "@/lib/smtp";
 
 /** "provided" or "" for a secret field: enough for a note to say it was given, nothing more. */
@@ -332,12 +332,11 @@ export async function POST(req: NextRequest) {
         console.error("[submit-setup] agent_setup write failed (non-fatal):", setupErr);
       }
 
-      // Tag contact as setup-complete in Mailchimp — triggers Ready to Build email
+      // Make sure the contact is on the Sendy AI Edge list (silent). No tags, no automation.
       try {
-        await upsertMailchimpContact(email, name.split(" ")[0] || name, name.split(" ").slice(1).join(" ") || "");
-        await tagMailchimpContact(email, ["ac-setup-complete", "Bot-Client"]);
-      } catch (mcErr) {
-        console.error("[submit-setup] Mailchimp tag failed (non-fatal):", mcErr);
+        await sendySubscribe(email, name, "aiEdge", { silent: true });
+      } catch (sendyErr) {
+        console.error("[submit-setup] Sendy sync failed (non-fatal):", sendyErr);
       }
 
       // Attach setup credentials as a note on the Attio deal

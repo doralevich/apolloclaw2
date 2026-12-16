@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { enforceRateLimit, LIMITS } from "@/lib/rate-limit";
 import { getCrmToken, createCrmClient, createCrmTask } from "@/lib/crm";
 import { sendTelegram } from "@/lib/telegram";
-import { upsertMailchimpContact, tagMailchimpContact } from "@/lib/mailchimp";
+import { subscribe as sendySubscribe, fullName as joinName } from "@/lib/sendy";
 import { createAttioDeal } from "@/lib/attio";
 import { execFile } from "child_process";
 import { promisify } from "util";
@@ -139,13 +139,12 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // ── Mailchimp: upsert contact + tag as intake-submitted ──────────────────
+    // ── Sendy: add the contact to the AI Edge list (silent, no confirmation email) ──
     if (data.email) {
       try {
-        await upsertMailchimpContact(String(data.email), firstName, lastName);
-        await tagMailchimpContact(String(data.email), ["ac-intake-submitted", "Bot-Onboarding"]);
-      } catch (mcErr) {
-        console.error("[submit-intake] Mailchimp tag failed (non-fatal):", mcErr);
+        await sendySubscribe(String(data.email), joinName(firstName, lastName), "aiEdge", { silent: true });
+      } catch (sendyErr) {
+        console.error("[submit-intake] Sendy sync failed (non-fatal):", sendyErr);
       }
     }
 

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { RED, TAN_INK } from "@/components/home/ui";
 
-// Posts to /api/subscribe, which is already wired to Mailchimp (list "weekly-claw"). This is
+// Posts to /api/subscribe, which subscribes the address to the Sendy list "Apollo Claw: The AI Edge". This is
 // the real signup, not a placeholder. Lives in the footer as one compact row (David's call: the
 // full-width band it had above the footer took too much space on every page), hence the
 // dark-background styling.

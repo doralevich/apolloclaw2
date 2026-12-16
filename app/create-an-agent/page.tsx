@@ -192,7 +192,7 @@ export default function CreateAnAgentPage() {
               <div className="lg:sticky lg:top-32">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://mcusercontent.com/0c9dc301e682518434131678a/images/393abb6e-6cd5-0c23-be28-5e1e247e60f3.png"
+                  src="/images/create-an-agent-how-built.png"
                   alt="How your Apollo[Claw] agent is built"
                   className="w-full lg:w-1/2 lg:mx-auto h-auto rounded-2xl border border-border"
                   loading="lazy"

@@ -7,7 +7,7 @@ implemented now / needs a decision from me. Verify against the LIVE database and
 bundle, not just the source."*
 
 **Stack this assumes** (adapt if yours differs): Next.js (App Router) on Vercel · Supabase
-(Postgres + Auth + Storage, RLS) · Stripe · an agent runtime (Agent37/Hermes) · email (Mailchimp +
+(Postgres + Auth + Storage, RLS) · Stripe · an agent runtime (Agent37/Hermes) · email (Sendy +
 a transactional sender). The *patterns* below are portable even if a layer is swapped.
 
 ---
@@ -39,7 +39,7 @@ a transactional sender). The *patterns* below are portable even if a layer is sw
 | `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | Payments + webhook signature verification |
 | `CRON_SECRET` | Bearer token gating cron routes |
 | `BYO_ENC_KEY` | AES-256-GCM key for encrypting user-supplied secrets at rest (see Item 2) |
-| `MAILCHIMP_API_KEY` / transactional key | Marketing / transactional email |
+| `SENDY_API_KEY` / transactional key | Marketing / transactional email |
 | any ad/analytics server token (e.g. `META_CAPI_ACCESS_TOKEN`) | Server-side conversions; secret, dormant until set |
 
 Rule: a missing secret throws a **static** string ("X is not set on the server") — never interpolate
@@ -284,7 +284,7 @@ const securityHeaders = [
   2. **Storage** (uploaded files).
   3. **User-scoped DB rows, children before parents** (sessions → agents → memberships → intake/setup →
      credits/orders → entitlements by email → workspaces).
-  4. **Marketing** (permanent erase from Mailchimp).
+  4. **Marketing** (permanent erase from Sendy).
   5. **Auth user** last.
   - **Retain Stripe** as the financial system-of-record (tax/chargeback); redact manually only on request.
 - Best-effort per step (report failures, never strand a half-deleted account). Write the **runbook**

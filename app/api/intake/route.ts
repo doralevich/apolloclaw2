@@ -3,7 +3,7 @@ import { enforceRateLimit, LIMITS } from "@/lib/rate-limit";
 import { sendTelegram } from "@/lib/telegram";
 import * as path from "path";
 import * as fs from "fs";
-import { upsertMailchimpContact, tagMailchimpContact } from "@/lib/mailchimp";
+import { subscribe as sendySubscribe, fullName as joinName } from "@/lib/sendy";
 import { createAttioDeal, findAttioDealByEmail, updateAttioDealStage } from "@/lib/attio";
 import { sendSmtpMail } from "@/lib/smtp";
 import { renderSectionsPdf, type PdfSectionInput } from "@/lib/pdf";
@@ -560,15 +560,14 @@ export async function POST(req: NextRequest) {
     const tmpPath = path.join("/tmp", filename);
     try { if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath); } catch { /* ignore */ }
 
-    // ── Mailchimp: tag ac-intake-submitted to advance the journey ──────────────
+    // ── Sendy: add the contact to the AI Edge list (silent, no confirmation email) ──
     if (email) {
       try {
         const firstName = data.firstName as string || fullName.split(" ")[0] || "";
         const lastName = data.lastName as string || fullName.split(" ").slice(1).join(" ") || "";
-        await upsertMailchimpContact(email, firstName, lastName);
-        await tagMailchimpContact(email, ["ac-intake-submitted"]);
-      } catch (mcErr) {
-        console.error("[intake] Mailchimp tag failed (non-fatal):", mcErr);
+        await sendySubscribe(email, joinName(firstName, lastName), "aiEdge", { silent: true });
+      } catch (sendyErr) {
+        console.error("[intake] Sendy sync failed (non-fatal):", sendyErr);
       }
     }
 
