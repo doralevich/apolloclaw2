@@ -5,8 +5,8 @@ import { upsertPipelineDeal } from "@/lib/crm";
 import { sendTelegram } from "@/lib/telegram";
 import { createAttioDeal } from "@/lib/attio";
 import puppeteer from "puppeteer";
+import { sendSmtpMail } from "@/lib/smtp";
 
-const MANDRILL_KEY   = process.env.MANDRILL_API_KEY || "";
 const BCC_EMAIL      = "david@apolloclaw.ai";
 const SUPABASE_URL   = process.env.SUPABASE_URL || "";
 const SUPABASE_SKEY  = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || "";
@@ -138,27 +138,13 @@ async function sendPrecallEmail(data: Record<string, unknown>, name: string, pdf
     </div>`;
 
   const safeName = name.replace(/[^a-z0-9]/gi, "-").toLowerCase();
-  await fetch("https://mandrillapp.com/api/1.0/messages/send", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      key: MANDRILL_KEY,
-      message: {
-        from_email: "david@apolloclaw.ai",
-        from_name: "David Oralevich | Apollo[Claw]",
-        to: [{ email: BCC_EMAIL, name: "David Oralevich", type: "to" }],
-        subject: `Pre-Call: ${name}${data.company ? " - " + data.company : ""}`,
-        html,
-        important: true,
-        attachments: [
-          {
-            type: "application/pdf",
-            name: `precall-${safeName}.pdf`,
-            content: pdfBase64,
-          },
-        ],
-      },
-    }),
+  await sendSmtpMail({
+    fromEmail: "david@apolloclaw.ai",
+    fromName: "David Oralevich | Apollo[Claw]",
+    to: [{ email: BCC_EMAIL, name: "David Oralevich" }],
+    subject: `Pre-Call: ${name}${data.company ? " - " + data.company : ""}`,
+    html,
+    attachments: [{ filename: `precall-${safeName}.pdf`, content: pdfBase64, contentType: "application/pdf" }],
   });
 }
 
@@ -288,21 +274,13 @@ export async function POST(req: NextRequest) {
         <p style="color:#6b7280;font-size:13px;">- David Oralevich</p>
         <p style="font-size:11px;color:#9da3af;margin-top:32px;border-top:1px solid #e0e0e0;padding-top:12px;">Apollo[Claw] AI Consulting | 69 Roslyn Road, Roslyn Heights, NY 11577</p>
       </div>`;
-      await fetch("https://mandrillapp.com/api/1.0/messages/send", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          key: MANDRILL_KEY,
-          message: {
-            from_email: "david@apolloclaw.ai",
-            from_name: "David Oralevich | Apollo[Claw]",
-            to: [{ email: data.email, name, type: "to" }],
-            bcc_address: "david@apolloclaw.ai",
-            subject: "Looking forward to our call - Apollo[Claw]",
-            html: clientHtml,
-            important: true,
-          },
-        }),
+      await sendSmtpMail({
+        fromEmail: "david@apolloclaw.ai",
+        fromName: "David Oralevich | Apollo[Claw]",
+        to: [{ email: data.email, name }],
+        bcc: "david@apolloclaw.ai",
+        subject: "Looking forward to our call - Apollo[Claw]",
+        html: clientHtml,
       });
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : String(e);

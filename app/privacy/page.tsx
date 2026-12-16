@@ -83,7 +83,7 @@ const SECTIONS: LegalSection[] = [
           ["Supabase", "Account records, authentication sessions, agent configuration, and uploaded files"],
           ["Stripe", "Payment processing and subscription billing"],
           ["Mailchimp", "Newsletter subscriptions and marketing email"],
-          ["Mandrill (Mailchimp Transactional)", "Transactional email, including confirmations and the PDF summary of your intake form"],
+          ["xCloud (Elastic Email relay)", "Transactional email, including confirmations and the PDF summary of your intake form"],
           ["Attio", "Our sales CRM record of your enquiry"],
           ["Anthropic", "Processing messages you send to the site assistant so it can reply"],
           ["Google Analytics", "Aggregate site usage measurement, only after you accept analytics cookies"],

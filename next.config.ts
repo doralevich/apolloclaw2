@@ -44,7 +44,7 @@ const USE_CASE_REDIRECTS = Object.entries(USE_CASE_MAP).map(([slug, destination]
 // ─── Security headers (playbook Item 8) ──────────────────────────────────────
 //
 // The allow-list below covers only what the BROWSER loads. Server-side callers
-// (api.anthropic.com, mandrillapp.com, api.attio.com, api.telegram.org, api.agent37.com,
+// (api.anthropic.com, smtp.elasticemail.com, api.attio.com, api.telegram.org, api.agent37.com,
 // ipapi.co, and the CRM Supabase project) are deliberately absent: CSP governs the page, not
 // the Node runtime, and listing them would widen the policy for no benefit.
 const SUPABASE_ORIGIN = "https://tbbzlloiigtepdwoquvy.supabase.co";

@@ -7,9 +7,9 @@ import { createAttioDeal } from "@/lib/attio";
 import { execFile } from "child_process";
 import { promisify } from "util";
 import * as path from "path";
+import { sendSmtpMail, SMTP_PASS_SET } from "@/lib/smtp";
+import { SETUP_LINK_HTML, SETUP_LINK_TEXT } from "@/lib/setup-link-template";
 const execFileAsync = promisify(execFile);
-
-const MANDRILL_KEY = process.env.MANDRILL_API_KEY || "";
 
 async function generateIntakePdf(data: Record<string, unknown>): Promise<Buffer | null> {
   try {
@@ -26,15 +26,16 @@ async function generateIntakePdf(data: Record<string, unknown>): Promise<Buffer 
   }
 }
 
-async function sendIntakeSummaryToDavid(name: string, email: string, pdfBuffer: Buffer | null, mandrillKey: string): Promise<void> {
-  if (!mandrillKey) return;
+async function sendIntakeSummaryToDavid(name: string, email: string, pdfBuffer: Buffer | null): Promise<void> {
+  if (!SMTP_PASS_SET()) return;
   const safeName = name.replace(/[^a-z0-9]/gi, "-").toLowerCase() || "client";
-  const message: Record<string, unknown> = {
-    from_email: "david@apolloclaw.ai",
-    from_name: "Apollo[Claw] Intake",
-    to: [{ email: "david@apolloclaw.ai", name: "David Oralevich", type: "to" }],
-    subject: `Intake Form Received: ${name}`,
-    html: `<div style="font-family:Arial,sans-serif;max-width:600px;color:#1a1a1a;">
+  try {
+    await sendSmtpMail({
+      fromEmail: "david@apolloclaw.ai",
+      fromName: "Apollo[Claw] Intake",
+      to: [{ email: "david@apolloclaw.ai", name: "David Oralevich" }],
+      subject: `Intake Form Received: ${name}`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:600px;color:#1a1a1a;">
       <div style="border-bottom:2px solid #E8342A;padding-bottom:12px;margin-bottom:20px;">
         <span style="font-family:'Courier New',monospace;font-size:20px;font-weight:900;">Apollo<span style="color:#E8342A;">[</span>Claw<span style="color:#E8342A;">]</span></span>
       </div>
@@ -42,20 +43,7 @@ async function sendIntakeSummaryToDavid(name: string, email: string, pdfBuffer: 
       <p><strong>Name:</strong> ${name}<br/><strong>Email:</strong> ${email}</p>
       <p style="color:#595959;font-size:13px;">Full intake details in the attached PDF.</p>
     </div>`,
-    important: true,
-  };
-  if (pdfBuffer) {
-    message.attachments = [{
-      type: "application/pdf",
-      name: `intake-${safeName}.pdf`,
-      content: pdfBuffer.toString("base64"),
-    }];
-  }
-  try {
-    await fetch("https://mandrillapp.com/api/1.0/messages/send", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: mandrillKey, message }),
+      attachments: pdfBuffer ? [{ filename: `intake-${safeName}.pdf`, content: pdfBuffer, contentType: "application/pdf" }] : undefined,
     });
   } catch (err) {
     console.error("[submit-intake] David summary email failed:", err);
@@ -64,43 +52,22 @@ async function sendIntakeSummaryToDavid(name: string, email: string, pdfBuffer: 
 
 
 async function sendSetupLinkEmail(email: string, firstName: string): Promise<void> {
-  if (!MANDRILL_KEY) {
-    console.warn("[submit-intake] MANDRILL_API_KEY not set - skipping setup-link email");
+  if (!SMTP_PASS_SET()) {
+    console.warn("[submit-intake] SMTP_PASS not set - skipping setup-link email");
     return;
   }
   try {
-    const res = await fetch("https://mandrillapp.com/api/1.0/messages/send-template", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        key: MANDRILL_KEY,
-        template_name: "apolloclaw-setup-link",
-        template_content: [],
-        message: {
-          from_email: "david@apolloclaw.ai",
-          from_name: "Apollo[Claw]",
-          to: [{ email, name: firstName || email, type: "to" }],
-          bcc_address: "david@apolloclaw.ai",
-          subject: "Last step: complete your Technical Setup - Apollo[Claw]",
-          important: true,
-          merge_vars: [
-            {
-              rcpt: email,
-              vars: [{ name: "FNAME", content: firstName || "" }],
-            },
-          ],
-        },
-      }),
+    // Former Mandrill stored template "apolloclaw-setup-link", inlined; merge var *|FNAME|*.
+    const fname = firstName || "";
+    await sendSmtpMail({
+      fromEmail: "david@apolloclaw.ai",
+      fromName: "Apollo[Claw]",
+      to: [{ email, name: firstName || email }],
+      bcc: "david@apolloclaw.ai",
+      subject: "Last step: complete your Technical Setup - Apollo[Claw]",
+      html: SETUP_LINK_HTML.replace(/\*\|FNAME\|\*/g, fname),
+      text: SETUP_LINK_TEXT,
     });
-    const result = await res.json();
-    if (!Array.isArray(result)) {
-      console.error("[submit-intake] Mandrill unexpected response:", JSON.stringify(result));
-      return;
-    }
-    const status = result[0]?.status;
-    if (status !== "sent" && status !== "queued") {
-      console.error("[submit-intake] Mandrill setup-link rejected:", JSON.stringify(result[0]));
-    }
   } catch (err) {
     console.error("[submit-intake] setup-link email failed:", err);
   }
@@ -185,7 +152,7 @@ export async function POST(req: NextRequest) {
     // ── Generate PDF + send summary to David ────────────────────────────────
     try {
       const pdfBuffer = await generateIntakePdf({ ...data, firstName, lastName });
-      await sendIntakeSummaryToDavid(name, String(data.email || ""), pdfBuffer, MANDRILL_KEY);
+      await sendIntakeSummaryToDavid(name, String(data.email || ""), pdfBuffer);
     } catch (pdfErr) {
       console.error("[submit-intake] PDF/summary failed (non-fatal):", pdfErr);
     }

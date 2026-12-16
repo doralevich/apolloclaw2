@@ -11,7 +11,7 @@
  *   - created_at is at least 15 minutes ago
  * 
  * For each match:
- *   1. Sends the Mandrill 'apolloclaw-setup-link' template to the prospect
+ *   1. Sends the setup-link email (former Mandrill template, now inlined in lib/setup-link-template.ts, sent over SMTP) to the prospect
  *   2. Sets proposal_sent_at = NOW() to mark email as sent
  *      (prevents duplicate sends on next cron run)
  * 
@@ -25,6 +25,7 @@
  */
 
 import { readFileSync } from "fs";
+import nodemailer from "nodemailer";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 
@@ -56,15 +57,15 @@ loadEnv();
 
 const SUPA_URL     = process.env.SUPABASE_URL;
 const SUPA_KEY     = process.env.SUPABASE_SERVICE_KEY;
-const MANDRILL_KEY = process.env.MANDRILL_API_KEY;
+const SMTP_PASS    = process.env.SMTP_PASS;
 const BCC_EMAIL    = "david@apolloclaw.ai";
 
 if (!SUPA_URL || !SUPA_KEY) {
   console.error("[setup-followup] SUPABASE_URL or SUPABASE_SERVICE_KEY not set. Aborting.");
   process.exit(1);
 }
-if (!MANDRILL_KEY) {
-  console.error("[setup-followup] MANDRILL_API_KEY not set. Aborting.");
+if (!SMTP_PASS) {
+  console.error("[setup-followup] SMTP_PASS not set. Aborting.");
   process.exit(1);
 }
 
@@ -94,35 +95,26 @@ async function fetchEligibleDeals() {
   return res.json();
 }
 
-// ── Send setup link via Mandrill template ─────────────────────────────────────
+// ── Send setup link over SMTP (xCloud Elastic Email relay) ────────────────────
 async function sendSetupEmail(email, name) {
-  const res = await fetch("https://mandrillapp.com/api/1.0/messages/send-template", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      key: MANDRILL_KEY,
-      template_name: "apolloclaw-setup-link",
-      template_content: [],
-      message: {
-        from_email: "hello@apolloclaw.ai",
-        from_name: "Apollo[Claw]",
-        to: [{ email, name: name || email, type: "to" }],
-        bcc_address: BCC_EMAIL,
-        subject: "Last step: complete your Technical Setup — Apollo[Claw]",
-        important: true,
-      },
-    }),
+  const src = readFileSync(new URL("./lib/setup-link-template.ts", import.meta.url), "utf8");
+  const html = JSON.parse(src.match(/SETUP_LINK_HTML = (".*");/)[1]);
+  const port = Number(process.env.SMTP_PORT || 2525);
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.elasticemail.com",
+    port,
+    secure: port === 465,
+    requireTLS: port !== 465,
+    auth: { user: process.env.SMTP_USER || "team_21751@xcloud.email", pass: SMTP_PASS },
   });
-
-  const result = await res.json();
-  if (!Array.isArray(result)) {
-    throw new Error(`Mandrill unexpected response: ${JSON.stringify(result)}`);
-  }
-  const status = result[0]?.status;
-  if (status !== "sent" && status !== "queued") {
-    throw new Error(`Mandrill rejected: status=${status} — ${JSON.stringify(result[0])}`);
-  }
-  return status;
+  const info = await transport.sendMail({
+    from: '"Apollo[Claw]" <hello@apolloclaw.ai>',
+    to: `"${(name || email).replace(/["\\\r\n]/g, "")}" <${email}>`,
+    bcc: BCC_EMAIL,
+    subject: "Last step: complete your Technical Setup - Apollo[Claw]",
+    html: html.replace(/\*\|FNAME\|\*/g, name || ""),
+  });
+  return info.response || "sent";
 }
 
 // ── Mark deal as sent (set proposal_sent_at = NOW()) ─────────────────────────

@@ -3,6 +3,7 @@ import * as fs from "fs";
 import { findOrCreateCrmEntity } from "@/lib/crm";
 import { createAttioDeal } from "@/lib/attio";
 import { upsertMailchimpContact } from "@/lib/mailchimp";
+import { sendSmtpMail } from "@/lib/smtp";
 
 // What happens when someone books a consultation, independent of WHICH scheduler sent the event.
 //
@@ -10,7 +11,6 @@ import { upsertMailchimpContact } from "@/lib/mailchimp";
 // the exact same four things - pre-call form email, Attio deal, Mailchimp contact, legacy CRM row
 // - so the work lives here and each webhook just parses its own payload and calls this.
 
-const MANDRILL_KEY = process.env.MANDRILL_API_KEY || "";
 const BCC_EMAIL = "david@apolloclaw.ai";
 const PRECALL_URL = "https://apolloclaw.ai/pre-call";
 
@@ -44,7 +44,7 @@ export function isDuplicateBooking(email: string): boolean {
   return false;
 }
 
-// ── Send pre-call form email via Mandrill ──────────────────────────────────────
+// ── Send pre-call form email via SMTP ──────────────────────────────────────
 export async function sendPrecallInvite(toEmail: string, toName: string): Promise<void> {
   const firstName = toName.split(" ")[0] || toName;
   const html = `
@@ -62,26 +62,14 @@ export async function sendPrecallInvite(toEmail: string, toName: string): Promis
       <p style="font-size:11px;color:#9da3af;margin-top:32px;border-top:1px solid #e0e0e0;padding-top:12px;">Apollo[Claw] AI Consulting | 69 Roslyn Road, Roslyn Heights, NY 11577</p>
     </div>`;
 
-  const res = await fetch("https://mandrillapp.com/api/1.0/messages/send", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      key: MANDRILL_KEY,
-      message: {
-        from_email: "david@apolloclaw.ai",
-        from_name: "David Oralevich",
-        to: [{ email: toEmail, name: toName, type: "to" }],
-        bcc_address: BCC_EMAIL,
-        subject: "Before our call - one quick form - Apollo[Claw]",
-        html,
-        important: true,
-      },
-    }),
+  await sendSmtpMail({
+    fromEmail: "david@apolloclaw.ai",
+    fromName: "David Oralevich",
+    to: [{ email: toEmail, name: toName }],
+    bcc: BCC_EMAIL,
+    subject: "Before our call - one quick form - Apollo[Claw]",
+    html,
   });
-  const result = (await res.json()) as Array<{ status: string }>;
-  if (!Array.isArray(result) || (result[0]?.status !== "sent" && result[0]?.status !== "queued")) {
-    throw new Error(`Mandrill error: ${JSON.stringify(result)}`);
-  }
 }
 
 export interface ConsultationBooking {
@@ -127,8 +115,8 @@ export async function processConsultationBooking(
     console.log(`[consultation] pre-call form sent to ${email}`);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    console.error("[consultation] Mandrill send failed:", msg);
-    errors.push(`mandrill: ${msg}`);
+    console.error("[consultation] SMTP send failed:", msg);
+    errors.push(`smtp: ${msg}`);
   }
 
   try {

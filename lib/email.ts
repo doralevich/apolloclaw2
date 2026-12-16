@@ -1,13 +1,13 @@
 import "server-only";
 
-// Shared Mandrill sender — the same transport the intake/pre-call/setup routes use, so
-// storefront notifications (agent purchased, agent setup completed) land in the same inbox
-// with the same from/bcc identity. Best-effort: never throws, returns whether it sent.
+// Shared SMTP sender (xCloud Elastic Email relay, via lib/smtp.ts) - the same transport the
+// intake/pre-call/setup routes use, so storefront notifications (agent purchased, agent setup
+// completed) land in the same inbox with the same from/bcc identity. Best-effort: never throws,
+// returns whether it sent. (The export keeps its old name so no caller had to change.)
 //
-// Requires MANDRILL_API_KEY in the environment (present on Vercel). When absent it logs and
-// no-ops so a missing key never breaks a checkout or a setup submission.
-
-const MANDRILL_KEY = process.env.MANDRILL_API_KEY || "";
+// Requires SMTP_PASS in the environment (set on Vercel). When absent it logs and no-ops so a
+// missing key never breaks a checkout or a setup submission.
+import { sendSmtpMail, SMTP_PASS_SET } from "@/lib/smtp";
 
 // Internal notifications go here; the storefront isn't a per-customer confirmation flow.
 export const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || "david@apolloclaw.ai";
@@ -44,7 +44,7 @@ function htmlToText(html: string): string {
 
 export interface EmailAttachment {
   filename: string;
-  /** Raw file bytes; base64-encoded for Mandrill here. */
+  /** Raw file bytes. */
   content: Buffer;
   type?: string;
 }
@@ -56,59 +56,34 @@ export async function sendMandrillEmail(opts: {
   html: string;
   attachments?: EmailAttachment[];
 }): Promise<boolean> {
-  if (!MANDRILL_KEY) {
-    console.warn("[email] MANDRILL_API_KEY not set - skipping:", opts.subject);
+  if (!SMTP_PASS_SET()) {
+    console.warn("[email] SMTP_PASS not set - skipping:", opts.subject);
     return false;
   }
   const to = opts.to || NOTIFY_EMAIL;
   try {
-    const message: Record<string, unknown> = {
-      from_email: "david@apolloclaw.ai",
+    await sendSmtpMail({
+      fromEmail: "david@apolloclaw.ai",
       // "Apollo[Claw] Storefront" before. Two problems for a message a CUSTOMER reads:
       // "Storefront" is internal language nobody outside this repo would recognise, and square
       // brackets in a display name are unusual enough that filters treat them as a weak
       // negative. The wordmark keeps its brackets; the envelope does not.
-      from_name: "Apollo Claw",
-      to: [{ email: to, name: opts.toName || to, type: "to" }],
+      fromName: "Apollo Claw",
+      to: [{ email: to, name: opts.toName || to }],
       subject: opts.subject,
       html: opts.html,
-      // A PLAINTEXT ALTERNATIVE, which none of these had.
-      //
-      // Every message this sends has been single-part HTML, and "HTML with no text part" is one
-      // of the oldest and most reliable spam heuristics there is - SpamAssassin scores it by
-      // name (MIME_HTML_ONLY) and the big providers weight it. Legitimate transactional mail
-      // almost always carries both parts, so sending only one marks us out from the mail we are
-      // trying to look like.
+      // A PLAINTEXT ALTERNATIVE: "HTML with no text part" is one of the oldest and most reliable
+      // spam heuristics (SpamAssassin MIME_HTML_ONLY), so every message carries both parts.
       text: htmlToText(opts.html),
-      important: true,
-      // Link tracking OFF for transactional mail, explicitly rather than by account default.
-      //
-      // Mandrill's click tracking rewrites every href to a mandrillapp.com redirect. On a
-      // password reset or a receipt that means the visible domain no longer matches the sender,
-      // which is exactly the shape of a phishing message - and it costs us the one thing these
-      // emails have going for them, which is that their links point where they say they do.
-      // There is nothing to learn from the click rate on a password reset anyway.
-      track_clicks: false,
-      track_opens: false,
-    };
-    if (opts.attachments?.length) {
-      message.attachments = opts.attachments.map((a) => ({
-        type: a.type || "application/pdf",
-        name: a.filename,
-        content: a.content.toString("base64"),
-      }));
-    }
-    const res = await fetch("https://mandrillapp.com/api/1.0/messages/send", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: MANDRILL_KEY, message }),
+      attachments: opts.attachments?.map((a) => ({
+        filename: a.filename,
+        content: a.content,
+        contentType: a.type || "application/pdf",
+      })),
     });
-    const result = (await res.json()) as Array<{ status: string }>;
-    const ok = Array.isArray(result) && result[0]?.status !== "rejected" && result[0]?.status !== "invalid";
-    if (!ok) console.error("[email] Mandrill rejected:", JSON.stringify(result));
-    return ok;
+    return true;
   } catch (err) {
-    console.error("[email] Mandrill send failed:", err);
+    console.error("[email] SMTP send failed:", err);
     return false;
   }
 }

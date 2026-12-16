@@ -5,6 +5,7 @@ import * as path from "path";
 import * as fs from "fs";
 import { upsertMailchimpContact, tagMailchimpContact } from "@/lib/mailchimp";
 import { createAttioDeal, findAttioDealByEmail, updateAttioDealStage } from "@/lib/attio";
+import { sendSmtpMail } from "@/lib/smtp";
 import { renderSectionsPdf, type PdfSectionInput } from "@/lib/pdf";
 import { buildIntakeSections as buildSharedSections, sectionsToHtml, escapeHtml } from "@/lib/onboardingSections";
 
@@ -15,7 +16,6 @@ const TG_CHAT_ID = process.env.TELEGRAM_CHAT_ID || "";
 // SUPABASE_SERVICE_ROLE_KEY belongs to the storefront/dashboard project and 401s here.
 const SUPA_URL = process.env.CRM_SUPABASE_URL || process.env.SUPABASE_URL || "https://moubzvpffhqvumipbnfj.supabase.co";
 const SUPA_KEY = process.env.CRM_SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || "";
-const MANDRILL_KEY = process.env.MANDRILL_API_KEY || "";
 
 const trackLabel: Record<string, string> = {
   business: "Business Owner / Executive",
@@ -131,7 +131,7 @@ async function generateIntakePdf(data: Record<string, unknown>): Promise<Buffer 
   }
 }
 
-// ─── Send email via Mandrill (with optional PDF attachment) ───────────────────
+// ─── Send email via SMTP (with optional PDF attachment) ───────────────────
 async function sendEmail(opts: {
   to: string;
   toName: string;
@@ -142,34 +142,25 @@ async function sendEmail(opts: {
   extraAttachments?: Array<{ name: string; type: string; contentBase64: string }>;
 }): Promise<boolean> {
   try {
-    const message: Record<string, unknown> = {
-      from_email: "david@apolloclaw.ai",
-      from_name: "David Oralevich | Apollo[Claw]",
-      to: [{ email: opts.to, name: opts.toName, type: "to" }],
-      bcc_address: "david@apolloclaw.ai",
-      subject: opts.subject,
-      html: opts.html,
-      important: true,
-    };
-
-    const attachments: Array<{ type: string; name: string; content: string }> = [];
+    const attachments: Array<{ filename: string; content: Buffer | string; contentType: string }> = [];
     if (opts.pdfBuffer && opts.pdfFilename) {
-      attachments.push({ type: "application/pdf", name: opts.pdfFilename, content: opts.pdfBuffer.toString("base64") });
+      attachments.push({ filename: opts.pdfFilename, content: opts.pdfBuffer, contentType: "application/pdf" });
     }
     for (const a of opts.extraAttachments ?? []) {
-      if (a.contentBase64) attachments.push({ type: a.type || "application/octet-stream", name: a.name || "file", content: a.contentBase64 });
+      if (a.contentBase64) attachments.push({ filename: a.name || "file", content: a.contentBase64, contentType: a.type || "application/octet-stream" });
     }
-    if (attachments.length) message.attachments = attachments;
-
-    const res = await fetch("https://mandrillapp.com/api/1.0/messages/send", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: MANDRILL_KEY, message }),
+    await sendSmtpMail({
+      fromEmail: "david@apolloclaw.ai",
+      fromName: "David Oralevich | Apollo[Claw]",
+      to: [{ email: opts.to, name: opts.toName }],
+      bcc: "david@apolloclaw.ai",
+      subject: opts.subject,
+      html: opts.html,
+      attachments,
     });
-    const result = await res.json() as Array<{ status: string }>;
-    return Array.isArray(result) && result[0]?.status !== "rejected" && result[0]?.status !== "invalid";
+    return true;
   } catch (err) {
-    console.error("Mandrill send failed:", err);
+    console.error("SMTP send failed:", err);
     return false;
   }
 }

@@ -6,13 +6,13 @@ import { sendTelegram } from "@/lib/telegram";
 import { storeSetupSecrets } from "@/lib/setup-secrets";
 import { findAttioDealByEmail, addAttioNote, updateAttioDealStage } from "@/lib/attio";
 import { upsertMailchimpContact, tagMailchimpContact } from "@/lib/mailchimp";
+import { sendSmtpMail, SMTP_PASS_SET } from "@/lib/smtp";
 
 /** "provided" or "" for a secret field: enough for a note to say it was given, nothing more. */
 function given(value: string | undefined): string {
   return value && value.trim() ? "provided (not copied here)" : "";
 }
 
-const MANDRILL_KEY = process.env.MANDRILL_API_KEY || "";
 const TO_EMAIL = "david@apolloclaw.ai";
 
 // Apollo Claw dashboard Supabase (tbbzlloiigtepdwoquvy) — write setup credentials to agent_setup
@@ -96,26 +96,20 @@ async function sendSummaryEmail(opts: {
   subject: string;
   html: string;
 }): Promise<void> {
-  if (!MANDRILL_KEY) {
-    console.warn("[submit-setup] MANDRILL_API_KEY not set - skipping email");
+  if (!SMTP_PASS_SET()) {
+    console.warn("[submit-setup] SMTP_PASS not set - skipping email");
     return;
   }
-  const message: Record<string, unknown> = {
-    from_email: "david@apolloclaw.ai",
-    from_name: "Apollo[Claw] Setup",
-    to: [{ email: TO_EMAIL, name: "David Oralevich", type: "to" }],
-    subject: opts.subject,
-    html: opts.html,
-    important: true,
-  };
-  const res = await fetch("https://mandrillapp.com/api/1.0/messages/send", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ key: MANDRILL_KEY, message }),
-  });
-  if (!res.ok) {
-    const txt = await res.text();
-    console.error(`[submit-setup] Mandrill send failed (${res.status}): ${txt}`);
+  try {
+    await sendSmtpMail({
+      fromEmail: "david@apolloclaw.ai",
+      fromName: "Apollo[Claw] Setup",
+      to: [{ email: TO_EMAIL, name: "David Oralevich" }],
+      subject: opts.subject,
+      html: opts.html,
+    });
+  } catch (err) {
+    console.error("[submit-setup] SMTP send failed:", err);
   }
 }
 
