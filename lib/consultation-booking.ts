@@ -2,13 +2,13 @@ import "server-only";
 import * as fs from "fs";
 import { findOrCreateCrmEntity } from "@/lib/crm";
 import { createAttioDeal } from "@/lib/attio";
-import { upsertMailchimpContact } from "@/lib/mailchimp";
+import { subscribe as sendySubscribe } from "@/lib/sendy";
 import { sendSmtpMail } from "@/lib/smtp";
 
 // What happens when someone books a consultation, independent of WHICH scheduler sent the event.
 //
 // This was inlined in the Calendly webhook. The move to cal.com means a second receiver that does
-// the exact same four things - pre-call form email, Attio deal, Mailchimp contact, legacy CRM row
+// the exact same four things - pre-call form email, Attio deal, Sendy contact, legacy CRM row
 // - so the work lives here and each webhook just parses its own payload and calls this.
 
 const BCC_EMAIL = "david@apolloclaw.ai";
@@ -86,7 +86,7 @@ export interface ConsultationBooking {
  * - a failure in one is recorded but does not stop the others, because the pre-call email is the
  * one the customer sees and the CRM steps are ours to reconcile.
  *
- * Returns the fatal errors (pre-call email + Attio); Mailchimp and the legacy CRM row are
+ * Returns the fatal errors (pre-call email + Attio); the Sendy contact and the legacy CRM row are
  * best-effort and never fail the webhook.
  */
 export async function processConsultationBooking(
@@ -129,10 +129,10 @@ export async function processConsultationBooking(
   }
 
   try {
-    await upsertMailchimpContact(email, firstName, lastName);
-    console.log(`[consultation] Mailchimp contact upserted for ${email}`);
+    const r = await sendySubscribe(email, [firstName, lastName].filter(Boolean).join(" "), "aiEdge", { silent: true });
+    if (r.ok) console.log(`[consultation] Sendy contact synced for ${email}`);
   } catch (err) {
-    console.error("[consultation] Mailchimp upsert failed:", err instanceof Error ? err.message : err);
+    console.error("[consultation] Sendy sync failed:", err instanceof Error ? err.message : err);
   }
 
   try {

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const EFFECTIVE = "2026-08-03";
 
 // Written against what this codebase actually does, not a template: every processor listed
-// below corresponds to a real integration (lib/mailchimp.ts, lib/attio.ts, lib/email.ts,
+// below corresponds to a real integration (lib/sendy.ts, lib/attio.ts, lib/email.ts,
 // lib/telegram.ts, lib/sanity.ts, lib/stripe/*, lib/supabase/*, app/api/chat).
 const SECTIONS: LegalSection[] = [
   {
@@ -82,7 +82,7 @@ const SECTIONS: LegalSection[] = [
         rows: [
           ["Supabase", "Account records, authentication sessions, agent configuration, and uploaded files"],
           ["Stripe", "Payment processing and subscription billing"],
-          ["Mailchimp", "Newsletter subscriptions and marketing email"],
+          ["Sendy", "Newsletter subscriptions and marketing email (self-hosted by us)"],
           ["xCloud (Elastic Email relay)", "Transactional email, including confirmations and the PDF summary of your intake form"],
           ["Attio", "Our sales CRM record of your enquiry"],
           ["Anthropic", "Processing messages you send to the site assistant so it can reply"],

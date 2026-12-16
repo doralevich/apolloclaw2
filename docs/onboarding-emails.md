@@ -1,8 +1,13 @@
 # Onboarding emails
 
-Everything except the password receipt is now Mailchimp's. This app sends no onboarding
-sequence, runs no cron for it, and writes no tags. The code that did all that was deleted —
-this document is what is left, and it has the copy in it.
+Everything except the password receipt is now sent by hand from Sendy. This app sends no
+onboarding sequence, runs no cron for it, applies no tags and triggers no journeys. The three
+onboarding emails live as Sendy templates (ids 8, 9, 10) that David sends manually when it makes
+sense. This document keeps the copy.
+
+Every contact the site collects (newsletter signup, booking, intake, setup, checkout, seat
+acceptance) is added to the Sendy list "Apollo Claw: The AI Edge" by `lib/sendy.ts`. That is the
+only marketing-side sync.
 
 ## What this app still sends
 
@@ -17,38 +22,18 @@ That is the entire list.
 It is not a marketing email, it is the key to the account. The link is the only way into
 something the customer has just paid for.
 
-In a Mailchimp journey it would inherit marketing behaviour, and one part of that is fatal:
-**Mailchimp will not deliver to a contact who has ever unsubscribed.** Somebody who opted out
-of a newsletter last year would pay you and then never receive their way in, with no error
-anywhere — it would look like a delivery that simply did not happen. Support finds out when
-they email you, if they bother.
+As a marketing email it would inherit marketing behaviour, and one part of that is fatal:
+a marketing platform will not deliver to a contact who has ever unsubscribed. Somebody who opted
+out of a newsletter last year would pay and then never receive their way in, with no error
+anywhere. Moving it is a customer-lockout bug, not a preference. Leave it where it is.
 
-Moving it is a customer-lockout bug, not a preference. Leave it where it is.
+## Sending the rest from Sendy
 
-## Setting the rest up in Mailchimp
+Manual, by design. Use the three Sendy templates (ids 8, 9, 10) against the AI Edge list, or a
+segment of it, when you want to nudge people. Nothing in this codebase sends them automatically.
 
-The simple version, which needs nothing from this codebase:
-
-1. **Connect Stripe to Mailchimp** so purchases create or update contacts. Mailchimp's Stripe
-   integration handles this; no code involved.
-2. **Build a Customer Journey** starting from the purchase, with a delay before each email.
-3. **Paste the copy below** into the four emails.
-
-### The tradeoff you are accepting
-
-Mailchimp knows that somebody paid. It does not know whether they signed in, finished the
-questionnaire, or have a working agent — that lives in Supabase, and nothing is sending it
-over any more.
-
-So these journeys fire on elapsed time alone. Concretely: **email 2 will go to people who
-already finished the questionnaire, and email 3 will go to people who are already signed in.**
-Roughly a fifth to a half of recipients, depending on how fast customers move.
-
-That is the price of one system instead of two, and it is a reasonable price. It is worth
-knowing in advance rather than discovering from a reply saying "I already did this."
-
-If it starts costing you goodwill, the fix is to send the state back into Mailchimp as tags —
-about eighty lines, and it is in the git history at PR #144.
+Because nothing knows whether a customer signed in or finished the questionnaire, check who still
+needs a nudge before sending, so email 2 does not go to people who already finished it.
 
 ## The copy
 
@@ -105,8 +90,8 @@ get read as one, and the one that survives is the receipt.
 
 ### 3. After 3 days — "You have not been able to get in yet"
 
-Written for someone whose receipt link expired. Since Mailchimp cannot tell who has signed in,
-it now reaches everyone — so it is worded as an offer rather than an accusation. Keep it that
+Written for someone whose receipt link expired. Since nothing tells the list who has signed in,
+it can reach everyone — so it is worded as an offer rather than an accusation. Keep it that
 way.
 
 > **Let us get you into your dashboard.**
@@ -149,13 +134,3 @@ way.
 > you. That is useful to me either way.
 
 ---
-
-## Two customers are mid-sequence
-
-Both had the first email and nothing after it, because sends were switched off between:
-
-- `doralevich@gmail.com` — bought Aug 6
-- `baseline2llc@gmail.com` — bought Aug 7
-
-They will not receive the rest unless a Mailchimp journey picks them up. If you build the
-journey with a start trigger of "tag added", you can add them by hand.
