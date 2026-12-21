@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import PracticeAreaPage, { type PracticeAreaData } from "@/components/PracticeAreaPage";
 import { agentOgImages } from "@/lib/seo";
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 const data: PracticeAreaData = {
   slug: "commercial-litigation",
   name: "Commercial Litigation",
-  updated: "2026-10-19",
+  updated: pageDate("/industries/law-firms/commercial-litigation"),
   badge: "Apollo[Claw] Litigation Edition",
   title: <>The Docket Kept.<br />The Discovery Organized.</>,
   punch: "The Law Agent, set up for business disputes from demand letter to judgment.",

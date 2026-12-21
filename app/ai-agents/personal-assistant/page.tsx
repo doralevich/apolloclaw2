@@ -52,5 +52,5 @@ const uc = {
 };
 
 export default function PersonalPage() {
-  return <UseCaseTemplate uc={uc} />;
+  return <UseCaseTemplate uc={uc} path="/ai-agents/personal-assistant" />;
 }

@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { agentOgImages, ORG_REF } from "@/lib/seo";
@@ -9,7 +10,7 @@ import { LAW_FIRMS_FAQS, faqEntities } from "@/config/faqs";
 
 // The day this page's words last changed. Drives the WebPage dateModified and the visible
 // "Last updated" line at once (components/PageDates.tsx); app/sitemap.ts carries the same day.
-const UPDATED = "2026-10-27";
+const UPDATED = pageDate("/industries/law-firms");
 
 // The write-up the Client Results section points at: three firms, no names, no figures in
 // dollars, no identifying details (app/blog/what-three-law-firms-got-back/page.tsx).

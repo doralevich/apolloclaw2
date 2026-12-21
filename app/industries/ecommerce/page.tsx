@@ -34,5 +34,5 @@ const uc = {
 };
 
 export default function EcommercePage() {
-  return <UseCaseTemplate uc={uc} />;
+  return <UseCaseTemplate uc={uc} path="/industries/ecommerce" />;
 }

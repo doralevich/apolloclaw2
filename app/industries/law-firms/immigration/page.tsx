@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import PracticeAreaPage, { type PracticeAreaData } from "@/components/PracticeAreaPage";
 import { agentOgImages } from "@/lib/seo";
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 const data: PracticeAreaData = {
   slug: "immigration",
   name: "Immigration",
-  updated: "2026-10-19",
+  updated: pageDate("/industries/law-firms/immigration"),
   badge: "Apollo[Claw] Immigration Edition",
   title: <>Every Deadline Tracked.<br />Every Client Informed.</>,
   punch: "The Law Agent, set up for family, employment and humanitarian immigration practice.",

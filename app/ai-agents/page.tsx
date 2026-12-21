@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import { FleetGrid } from "@/components/agents/FleetGrid";
 import { AGENTS } from "@/config/navigation";
@@ -93,7 +94,7 @@ const faqJsonLd = {
 
 // The day this page's words last changed. Drives the WebPage dateModified and the visible
 // "Last updated" line at once (components/PageDates.tsx), and app/sitemap.ts carries the same day.
-const UPDATED = "2026-10-27";
+const UPDATED = pageDate("/ai-agents");
 
 // What every agent shares, and every line here is already a claim the site makes elsewhere
 // (the homepage description and components/home/TwoFoldModel.tsx). A directory page is the

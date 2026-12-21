@@ -18,3 +18,11 @@ git pull origin main
 This used to say Donna pushes SEO and content changes here. She does not. Per DECISIONS.md ("Who owns what: Donna vs Claude") she owns infrastructure - servers, repos, Vercel projects, DNS, domain cutovers - and Sanity content; Claude owns everything inside a repo. Corrected Sep 12, 2026, after the two files were found to contradict each other. The instruction was always right; only the reason was wrong, which is the kind of error that survives for a long time because following it still works.
 
 Deploy is manual: David merges to main and deploys from Vercel dashboard. Do not attempt to trigger deploys.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

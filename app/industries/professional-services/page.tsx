@@ -69,7 +69,7 @@ const uc = {
 export default function ProfessionalServicesPage() {
   return (
     <>
-      <UseCaseTemplate uc={uc} />
+      <UseCaseTemplate uc={uc} path="/industries/professional-services" />
       <CaseStudiesSection industryPath="/industries/professional-services" />
     </>
   );

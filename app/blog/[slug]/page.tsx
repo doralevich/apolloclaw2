@@ -6,9 +6,36 @@ import { sanityClient } from "@/lib/sanity";
 import { POST_BY_SLUG_QUERY, ALL_POST_SLUGS_QUERY, POSTS_QUERY } from "@/lib/sanity-queries";
 import { Button } from "@/components/ui/button";
 import { isBlogMerged, isBlogNoindex } from "@/lib/blog-triage";
-import { ORG_REF, PERSON_REF, breadcrumbJsonLd } from "@/lib/seo";
+import { ORG_REF, PERSON_REF, breadcrumbJsonLd, humanDate } from "@/lib/seo";
 
 export const revalidate = 3600;
+
+type Faq = { question: string; answer: string };
+
+/** An FAQ answer as plain text: a string as given, or the text of Portable Text blocks. The FAQ
+ *  markup must match the visible words exactly, so both read from this. */
+function answerText(answer: unknown): string {
+  if (typeof answer === "string") return answer.trim();
+  if (Array.isArray(answer)) {
+    return answer
+      .map((block: { children?: Array<{ text?: string }> }) => (block.children ?? []).map((c) => c.text ?? "").join(""))
+      .filter(Boolean)
+      .join("\n\n")
+      .trim();
+  }
+  return "";
+}
+
+/** The post's FAQ pairs with both halves present. */
+function postFaqs(raw: unknown): Faq[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((f: { question?: unknown; answer?: unknown }) => ({
+      question: typeof f?.question === "string" ? f.question.trim() : "",
+      answer: answerText(f?.answer),
+    }))
+    .filter((f) => f.question && f.answer);
+}
 
 export async function generateStaticParams() {
   try {
@@ -185,6 +212,15 @@ export default async function BlogPostPage({
     { label: "The CFO Agent", href: "/ai-agents/cfo" },
   ];
 
+  // Answer-first fields (AEO brief, Dec 21, 2026), both optional until Donna fills them in:
+  // `summary` (40 to 80 words) shows under the H1 and is the schema description; `faqs` show
+  // under the article and become FAQPage markup from the same text.
+  const summary: string = typeof post.summary === "string" ? post.summary.trim() : "";
+  const faqs = postFaqs(post.faqs);
+  // The visible "Last updated" is the same instant as dateModified and the sitemap lastmod:
+  // Sanity's _updatedAt.
+  const updatedDay: string = typeof post._updatedAt === "string" ? post._updatedAt.slice(0, 10) : "";
+
   // BlogPosting structured data. Posts carried no schema at all, so Google had no author, no
   // dates and no image to show. dateModified falls back to publishedAt when Sanity gives us
   // nothing newer, so the two dates stay consistent rather than one being blank.
@@ -192,7 +228,7 @@ export default async function BlogPostPage({
   const blogPosting = {
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.seoDescription || post.excerpt || undefined,
+    description: summary || post.seoDescription || post.excerpt || undefined,
     url: postUrl,
     mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
     image: post.featuredImage?.asset?.url || "https://apolloclaw.ai/og-image.png",
@@ -214,6 +250,19 @@ export default async function BlogPostPage({
         { name: "Blog", url: "https://apolloclaw.ai/blog" },
         { name: post.title, url: postUrl },
       ]),
+      ...(faqs.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${postUrl}#faq`,
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
@@ -242,6 +291,9 @@ export default async function BlogPostPage({
             <h1 className="font-display text-3xl md:text-5xl text-foreground leading-tight mb-4">
               {post.title}
             </h1>
+            {summary && (
+              <p className="font-body text-lg md:text-xl text-foreground/85 leading-relaxed mb-6">{summary}</p>
+            )}
             <div className="flex items-center gap-4 text-xs font-mono text-muted-foreground mb-8 pb-6 border-b border-border/40">
               {post.author && <span>By {post.author}</span>}
               {post.publishedAt && (
@@ -252,6 +304,9 @@ export default async function BlogPostPage({
                     day: "numeric",
                   })}
                 </span>
+              )}
+              {updatedDay && (
+                <time dateTime={post._updatedAt}>Last updated: {humanDate(updatedDay)}</time>
               )}
             </div>
 
@@ -266,6 +321,22 @@ export default async function BlogPostPage({
                 )
               )}
             </article>
+
+            {faqs.length > 0 && (
+              <section className="mt-16" aria-labelledby="post-faq">
+                <h2 id="post-faq" className="font-display text-2xl md:text-3xl text-foreground mb-6">
+                  Frequently Asked Questions
+                </h2>
+                <div className="space-y-6">
+                  {faqs.map((f) => (
+                    <div key={f.question}>
+                      <h3 className="font-body text-lg font-semibold text-foreground mb-2">{f.question}</h3>
+                      <p className="font-body text-base text-foreground/80 leading-relaxed whitespace-pre-line">{f.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             <div className="mt-16 bauhaus-card p-8 text-center">
               <h3 className="font-display text-2xl text-foreground mb-3">

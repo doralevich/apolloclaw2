@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,7 @@ const TITLE = "What Three Law Firms Got Back in Their First 30 Days With a Law A
 const DESCRIPTION =
   "A litigation firm, a corporate practice and a family law practice put a private Law Agent on intake, documents and client updates. Here is what each got back.";
 const PUBLISHED = "2026-10-27";
-const UPDATED = "2026-10-27";
+const UPDATED = pageDate("/blog/what-three-law-firms-got-back");
 
 export const metadata: Metadata = {
   // The tag is shortened to fit 60 characters (audit, Nov 14 2026); the H1 keeps the full title.

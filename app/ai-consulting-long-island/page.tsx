@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import SeoLanding, { type SeoLandingData } from "@/components/SeoLanding";
 import PageDates from "@/components/PageDates";
@@ -7,7 +8,7 @@ import { LONG_ISLAND_FAQS, faqEntities } from "@/config/faqs";
 
 // The day this page's words last changed. Drives the WebPage dateModified and the visible
 // "Last updated" line at once (components/PageDates.tsx); app/sitemap.ts carries the same day.
-const UPDATED = "2026-10-27";
+const UPDATED = pageDate("/ai-consulting-long-island");
 
 export const metadata: Metadata = {
   // The SEO brief's copy (Donna, Oct 9 2026). This page is the canonical target for the

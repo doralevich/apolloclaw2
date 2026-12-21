@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import SeoLanding, { type SeoLandingData } from "@/components/SeoLanding";
 import PageDates from "@/components/PageDates";
@@ -12,7 +13,7 @@ import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 // brief's follow-up (Oct 19 2026). Copy approved by David before merge.
 
 const URL = "https://apolloclaw.ai/compare/ai-consultant-vs-in-house";
-const UPDATED = "2026-10-19";
+const UPDATED = pageDate("/compare/ai-consultant-vs-in-house");
 
 export const metadata: Metadata = {
   title: { absolute: "AI Consultant vs In House: Which Is Right? | Apollo Claw" },

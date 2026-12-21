@@ -1110,3 +1110,37 @@ Recovery stays with the existing buttons: Revert defaults (removes our keys and 
 which also brings back a crashed runtime) and Resize (a full disk or too little memory). Not
 added: an automatic restart from the chat route. A restart would hide a full disk or a bad config
 behind a loop; the check says which it is first.
+
+## AEO brief, part 1: description, pricing sentence, schema, dates, blog template (Dec 21, 2026)
+
+From the AEO brief David approved (decisions locked Dec 19, blog section added Dec 21). This PR
+is the structural half; the copy half (hosting words out, answer-first rewrites) is a separate PR
+so the copy can be read on its own.
+
+- **One description, verbatim** (lib/seo.ts CANONICAL_DESCRIPTION): the organization schema, the
+  default and home meta description, the /company intro and the /llms.txt summary. It leads with
+  private and secure and says "HIPAA-ready where needed", never "compliant". The Apollo.io
+  disambiguation (DISAMBIGUATION) is the schema's disambiguatingDescription, a line on /company and
+  a line in /llms.txt. The home meta description runs past 160 characters because the brief asks
+  for the sentence verbatim; the first 160 carry the claim.
+- **Pricing sentence**: PRICING_FAQ_ANSWER is now "Custom agents start at $5K. Pricing is custom
+  per engagement..." on every pricing FAQ and in a "What Does It Cost?" section on /how-it-works
+  and /ai-agent-for-business (components/PricingAnswer.tsx), server-rendered, with the call as the
+  next step. This reverses Nov 12's "no pricing anywhere" for this one sentence, per the brief;
+  deleting its first sentence goes back to no figure. /llms.txt carries no price.
+- **Schema**: Service nodes on the 11 agent and industry pages built on UseCaseTemplate, provider
+  by ORG_REF (the hand-built ones already had them). sameAs drops the share.google link (hasMap
+  keeps it). LinkedIn stays: it refuses automated requests, so a 404 to curl proves nothing.
+- **Dates, one source**: lib/page-dates.ts now lists every static page. The sitemap lastmod, each
+  page's dateModified (PageModified, or the page's own PageDates constant via pageDate()) and a
+  new visible "Last updated: <date>" at the end of the page (components/seo/LastUpdated.tsx) all
+  read the same entry. Before, the home page said Oct 25 in its schema and Oct 19 in the sitemap,
+  and /accessibility Oct 3 and Oct 9. Pages whose words changed here moved to Dec 21.
+- **Blog** (/blog/[slug]): one "live" rule on every post query, list, home strip, post page,
+  static params and sitemap: coalesce(publishedAt, _createdAt) <= now(). A scheduled post 404s
+  until its day and stays out of the sitemap; the two live posts with no publishedAt count from
+  their creation date instead of dropping out of the list. The page shows the optional `summary`
+  under the H1 (and uses it as the schema description), the optional `faqs` under the article with
+  FAQPage markup from the same text, and "Last updated" from _updatedAt, the same instant as
+  dateModified and the sitemap lastmod. The two fields must be added to the post schema in the
+  Sanity Studio, which is not in this repo.

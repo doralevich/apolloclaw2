@@ -66,5 +66,5 @@ const uc = {
 };
 
 export default function ReceptionistAgentPage() {
-  return <UseCaseTemplate uc={uc} />;
+  return <UseCaseTemplate uc={uc} path="/ai-agents/receptionist" />;
 }

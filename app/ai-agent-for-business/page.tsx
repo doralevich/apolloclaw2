@@ -1,3 +1,5 @@
+import { pageDate } from "@/lib/page-dates";
+import PricingAnswer from "@/components/PricingAnswer";
 import type { Metadata } from "next";
 import SeoLanding, { type SeoLandingData } from "@/components/SeoLanding";
 import PageDates from "@/components/PageDates";
@@ -11,7 +13,7 @@ import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 // and comparison page hangs off it. Copy approved by David before merge.
 
 const URL = "https://apolloclaw.ai/ai-agent-for-business";
-const UPDATED = "2026-10-19";
+const UPDATED = pageDate("/ai-agent-for-business");
 
 export const metadata: Metadata = {
   title: { absolute: "AI Agents for Business: A Plain-English Guide | Apollo Claw" },
@@ -157,6 +159,7 @@ export default function AiAgentForBusinessPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageDates url={URL} name="AI Agents for Business" dateModified={UPDATED} />
       <SeoLanding data={data} />
+      <PricingAnswer />
     </>
   );
 }

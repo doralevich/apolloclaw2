@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
 
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
 const EFFECTIVE = "2026-09-07";
 // The wording last changed on Nov 12 2026 (the plan prices came off the page), after the
 // effective date. Both show on the page and the later one is the dateModified.
-const UPDATED = "2026-11-12";
+const UPDATED = pageDate("/terms");
 
 const SECTIONS: LegalSection[] = [
   {

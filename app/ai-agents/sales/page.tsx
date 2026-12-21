@@ -52,5 +52,5 @@ const uc = {
 };
 
 export default function SalesPage() {
-  return <UseCaseTemplate uc={uc} />;
+  return <UseCaseTemplate uc={uc} path="/ai-agents/sales" />;
 }
