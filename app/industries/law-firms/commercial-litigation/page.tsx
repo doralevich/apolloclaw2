@@ -51,7 +51,7 @@ const data: PracticeAreaData = {
   ],
   faqs: [
     { q: "Does the agent replace our docketing software?", a: "It reads from it. If you run a dedicated docketing or conflicts system, the agent reads deadlines from that and the practice system into one brief. If deadlines live in calendars and spreadsheets today, the agent becomes the one list, with a human still entering every court date." },
-    { q: "Can it summarize privileged documents safely?", a: "It runs on a Mac Mini on your network or a private virtual server reserved for your firm, with access only to the systems you connect. Summaries stay inside the firm, with attorneys the only readers, and your confidentiality rules, such as ethical walls between matters, sit on top of the standard privilege protection." },
+    { q: "Can it summarize privileged documents safely?", a: "Yes. It works in a private, secure environment reserved for your firm, with access only to the systems you connect. Summaries stay inside the firm, with attorneys the only readers, and your confidentiality rules, such as ethical walls between matters, sit on top of the standard privilege protection." },
     { q: "Will it write billing narratives our clients will accept?", a: "It drafts them from the day's activity and the client's billing guidelines you load at setup, and the timekeeper edits and approves. Firms use it to catch the unbilled hours and to retire the month-end rewrite, with every entry still the attorney's." },
     { q: "Which systems does it connect to?", a: "Clio, MyCase, PracticePanther, Filevine, NetDocuments, iManage and the document and e-discovery platforms your firm already runs, plus Outlook or Google Workspace. Every engagement is scoped to your stack." },
   ],

@@ -9,7 +9,7 @@ import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 // The category pillar: the one page that says what an AI agent for a business is, who it is
 // for, where it runs, what it does, and which page to read next. Rebuilt around the home
 // page's positioning (David, Oct 19 2026): an agent is built for one person or one department,
-// and runs on a Mac Mini on your network or a private virtual server. Every agent, industry
+// and is private and secure (hardware detail is on /security). Every agent, industry
 // and comparison page hangs off it. Copy approved by David before merge.
 
 const URL = "https://apolloclaw.ai/ai-agent-for-business";
@@ -35,7 +35,7 @@ const jsonLd = {
   "@id": `${URL}#service`,
   name: "AI Agents for Business",
   description:
-    "Apollo Claw designs, builds and runs private AI agents for individuals and departments at businesses and law firms, on a Mac Mini on your network or a private virtual server.",
+    "Apollo Claw designs, builds and runs private, secure AI agents for individuals and departments at businesses and law firms, HIPAA-ready where needed.",
   provider: ORG_REF,
   url: URL,
   serviceType: "AI Agent Design, Deployment and Support",
@@ -48,7 +48,7 @@ const data: SeoLandingData = {
     title: "An AI Agent for Your Business:",
     titleAccent: "The Plain-English Guide",
     description:
-      "An AI agent is a private assistant built for one person or one department. It knows your business, works across the tools you already use, and runs on a Mac Mini on your network or a private virtual server. This page explains what that means, what it does, and where to go next.",
+      "An AI agent is a private, secure assistant built for one person or one department. It knows your business, works across the tools you already use, and does the work: replies drafted in your voice, meetings prepared, invoices chased, with your approval before anything goes out.",
     cta: { label: "Book a Discovery Call", href: SCHEDULE_CONSULT_URL },
   },
   sections: [
@@ -78,17 +78,18 @@ const data: SeoLandingData = {
       ],
     },
     {
-      type: "compare",
-      kicker: "Where It Runs",
-      heading: "A Mac Mini on Your Network or a",
-      headingAccent: "Private Virtual Server",
-      intro: "Same agent either way. The choice is where the data sits and who holds the keys.",
-      columns: ["Mac Mini on your network", "Private virtual server"],
-      rows: [
-        { label: "Where the data lives", a: "In your building, on a machine you own.", b: "On a dedicated server reserved for your agent alone." },
-        { label: "Time to launch", a: "A custom build, first session within two business days.", b: "About 15 minutes online from the questionnaire." },
-        { label: "Access", a: "Yours after hand-over. No inbound connections.", b: "Key-based only, patched and monitored by us." },
-        { label: "Best fit", a: "Data that must stay on premises.", b: "Data that already lives in cloud tools, and a launch this week." },
+      // Was "Where It Runs" (a Mac Mini on your network or a private virtual server). Buyers care
+      // that the agent is private and secure, not where it runs (AEO brief, Dec 22, 2026);
+      // hardware detail is on /security for the buyer who asks.
+      type: "columns",
+      kicker: "Privacy",
+      heading: "Private and Secure",
+      headingAccent: "by Design",
+      items: [
+        { title: "Private to You", desc: "Your agent and everything it learns are reserved for your business alone." },
+        { title: "Secure by Default", desc: "Encrypted, locked down and monitored from the first day, with key-based access only." },
+        { title: "HIPAA-Ready Where Needed", desc: "For medical and legal work, built for HIPAA environments. Before launch we agree what the agent may see and where it may write." },
+        { title: "Your Keys, Your Accounts", desc: "It connects to your tools through their own permissions, so we see only what you grant it. Technical details are on our Security page." },
       ],
     },
     {
@@ -99,7 +100,7 @@ const data: SeoLandingData = {
       steps: [
         { title: "A Discovery Call", desc: "Forty-five minutes on how your week runs and where the time goes. Free, and the scope comes out of it." },
         { title: "The Questionnaire", desc: "Your business, people, tools, voice and the job the agent should own first. About 15 minutes." },
-        { title: "The Build", desc: "Online on a private virtual server in about 15 minutes, or a custom build on a Mac Mini. Tools connected through their own permissions." },
+        { title: "The Build", desc: "Online in about 15 minutes, or a custom build for your organization, private and secure either way. Tools connected through their own permissions." },
         { title: "Rehearsal and Training", desc: "Real scenarios from your business before go-live, then hands-on onboarding with every custom build, with support a message away." },
       ],
     },
@@ -113,18 +114,17 @@ const data: SeoLandingData = {
         "Connections to email, calendar, documents, CRM and the systems your industry runs on",
         "A choice of model underneath: Claude, GPT, Gemini or Grok, switchable from a menu",
         "Approval before anything goes out on your behalf, for as long as you want it",
-        "Hosting, monitoring and updates, on a Mac Mini on your network or a private virtual server",
+        "Hosting, monitoring and updates, private and secure from day one",
         "Support a Telegram message away, and hands-on training with every custom build",
       ],
     },
     {
       type: "links",
       kicker: "Compare",
-      heading: "The Three Decisions Buyers",
+      heading: "The Two Decisions Buyers",
       headingAccent: "Weigh",
       intro: "Each one gets its own page, with the honest cases for the other side.",
       links: [
-        { label: "Mac Mini vs Private Virtual Server", desc: "Where should the agent run? Setup, security, access and who should pick which.", href: "/compare/mac-mini-vs-private-virtual-server" },
         { label: "AI Agent vs Chatbot", desc: "One answers questions. The other does the work. When a chatbot is enough.", href: "/compare/ai-agent-vs-chatbot" },
         { label: "AI Consultant vs In House", desc: "Time to value, what you keep, and when building it yourself is the right call.", href: "/compare/ai-consultant-vs-in-house" },
       ],

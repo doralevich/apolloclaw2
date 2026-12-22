@@ -150,6 +150,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // The hosting comparison page left the site Dec 22, 2026 (AEO brief): marketing copy says
+        // private and secure, and where an agent runs is a detail for /security, the one page
+        // that keeps the hardware. Permanent, so its search history passes to /security.
+        source: "/compare/mac-mini-vs-private-virtual-server",
+        destination: "/security",
+        permanent: true,
+      },
+      {
         // Case Studies folded into Use Cases (David's call); the results live on the hub now.
         source: "/case-studies",
         destination: "/use-cases#results",

@@ -44,7 +44,6 @@ const INDUSTRIES: Record<string, string> = {
 
 // The comparison pages (Oct 19 2026). Their hub is the category pillar, /ai-agent-for-business.
 const COMPARE: Record<string, string> = {
-  "mac-mini-vs-private-virtual-server": "Mac Mini vs Private Virtual Server",
   "ai-agent-vs-chatbot": "AI Agent vs Chatbot",
   "ai-consultant-vs-in-house": "AI Consultant vs In House",
 };

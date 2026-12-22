@@ -55,7 +55,7 @@ const process = [
   {
     phase: "First 15 Minutes",
     title: "Your Agent Is Built",
-    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, on its own private server. Connect your EHR and communication tools and it is set for your practice type and your scheduling workflow. Every technical step is handled for you.",
+    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, private, secure and HIPAA-ready. Connect your EHR and communication tools and it is set for your practice type and your scheduling workflow. Every technical step is handled for you.",
   },
   {
     phase: "Week 1",
@@ -135,10 +135,10 @@ export default function HealthcarePage() {
             The Best Practices Focus on Patients. Not Paperwork.
           </h2>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
-            Your staff is spending hours every day on reminders, intake collection, follow-up calls, and scheduling coordination. Every minute on admin is a minute away from the patient in front of them.
+            The Medical Agent handles the operational layer: scheduling, reminders, follow-up, intake and recall, private, secure and HIPAA-ready, so your team spends time on care, not coordination.
           </p>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "rgba(11,23,41,0.65)" }}>
-            The Medical Agent handles the operational layer, scheduling, reminders, follow-up, intake, recall, so your team spends time on care, not coordination.
+            Your staff is spending hours every day on reminders, intake collection, follow-up calls, and scheduling coordination. Every minute on admin is a minute away from the patient in front of them.
           </p>
         </div>
       </section>

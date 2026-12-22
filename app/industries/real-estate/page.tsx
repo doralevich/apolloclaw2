@@ -55,7 +55,7 @@ const process = [
   {
     phase: "First 15 Minutes",
     title: "Your Agent Is Built",
-    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, on its own private server. Connect your CRM and calendar and it is set for your market, your lead sources, and your workflow. Every technical step is handled for you.",
+    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, private and secure from the start. Connect your CRM and calendar and it is set for your market, your lead sources, and your workflow. Every technical step is handled for you.",
   },
   {
     phase: "Week 1",
@@ -135,10 +135,10 @@ export default function RealEstatePage() {
             The Best Agents Focus on Relationships. Not Repetition.
           </h2>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
-            Leads go cold because follow-up is slow. Deals stall because coordination takes too long. CRM updates fall behind because there are never enough hours in the day.
+            The Real Estate Agent handles the repetitive work, follow-up, scheduling, status updates, CRM maintenance, so you can stay focused on what actually closes deals.
           </p>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "rgba(11,23,41,0.65)" }}>
-            The Real Estate Agent handles the repetitive work, follow-up, scheduling, status updates, CRM maintenance, so you can stay focused on what actually closes deals.
+            Leads go cold because follow-up is slow. Deals stall because coordination takes too long. CRM updates fall behind because there are never enough hours in the day.
           </p>
         </div>
       </section>

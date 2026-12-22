@@ -99,7 +99,7 @@ const data: SeoLandingData = {
         { label: "What it does", a: "Answers questions from a script or a knowledge page.", b: "Does work: triage, drafts, scheduling, follow-ups, documents, reports." },
         { label: "Memory", a: "Forgets the visitor when the window closes.", b: "Keeps a compounding memory of your business, your people and your preferences." },
         { label: "Tools", a: "Usually none. At most a form or a booking link.", b: "Email, calendar, documents, CRM, practice and accounting systems, through their own permissions." },
-        { label: "Where it runs", a: "On the chatbot vendor's servers, shared with their other customers.", b: "On a Mac Mini on your network or a private virtual server reserved for your agent." },
+        { label: "Privacy", a: "On the chatbot vendor's servers, shared with their other customers.", b: "Private and secure, reserved for your agent alone." },
         { label: "Rules", a: "A list of canned answers.", b: "Files you can read: who it is, what it may send on its own, what it drafts for approval, what it leaves alone." },
         { label: "The model underneath", a: "Whatever the vendor chose.", b: "Claude, GPT, Gemini or Grok, switchable from a menu as better ones arrive." },
         { label: "Setup", a: "Paste a script into your site.", b: "A short questionnaire, a build in about 15 minutes online or a custom build, then connections and a rehearsal with real scenarios." },

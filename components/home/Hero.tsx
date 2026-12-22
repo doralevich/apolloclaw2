@@ -25,20 +25,21 @@ export function Hero() {
             </span>
             {/* The H1 and the line under it are David's exact words (Oct 19 2026, his final call
                 closing the SEO brief): who the agents are for (one person or one department, at a
-                business or a law firm) and where each one runs (a Mac Mini on your network or a
-                private virtual server). The title tag and description in app/page.tsx say the
-                same thing. The hosting is never described as the customer's own server. */}
+                business or a law firm). Since Dec 22, 2026 (AEO brief) marketing copy says private and
+                secure rather than where an agent runs; hardware detail lives on /security only. */}
             <h1
               className="font-heading text-[clamp(2rem,3.8vw,3.25rem)] font-extrabold leading-[1.1] tracking-tight"
               style={{ color: INK, textWrap: "balance" }}
             >
               Custom AI Agents, Built for Your Business
             </h1>
-            {/* The subline is the "Who We Are" body text David picked on Oct 25 2026, in place of
-                the hosting sentence from Oct 19. Same words as the meta description. */}
+            {/* Answer first (AEO brief, Dec 22, 2026): what Apollo Claw builds, then what it handles.
+                Was the "Who We Are" text David picked on Oct 25 2026, which said what we handle but
+                never what the product is. */}
             <p className="font-body mt-6 text-[1.125rem] leading-[1.65]" style={{ color: INK_MUTED, maxWidth: 580 }}>
-              We handle the infrastructure, workflows, training, deployment, and ongoing support, so
-              your team can focus on the work that needs human judgment.
+              We build private, secure AI agents for businesses and law firms, trained on your
+              workflows and connected to the tools you already use. Setup, training and ongoing
+              support are handled for you.
             </p>
             <p className="font-body mt-4 text-[14px]" style={{ color: INK_SOFT }}>
               Already running for founders, physicians, and company leaders.

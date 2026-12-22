@@ -53,7 +53,7 @@ const data: PracticeAreaData = {
     { q: "Can the agent handle a caller who is upset or in danger?", a: "It is set up to recognize urgency, such as a request for an order of protection, and to route that caller to a person at once. For everything else it listens, gathers the basics in a calm tone you approve, and books a consultation. It gives no advice." },
     { q: "Does it see the whole file?", a: "Only what you connect it to and only with the permissions you grant. Many family firms start with intake and the calendar, and connect the document system once they have watched it work for a month." },
     { q: "Which practice systems does it connect to?", a: "Clio, MyCase, PracticePanther, Filevine, Smokeball and most major platforms, plus Outlook or Google Workspace for email and calendar. Every engagement is scoped to your stack." },
-    { q: "How do we keep privilege and confidentiality?", a: "Privilege is protected on every Law Agent build, and your own rules sit on top: initials in place of client names in summaries, ethical walls between matters, client consent before AI touches a file. The agent runs on a Mac Mini on your network or a private virtual server reserved for your firm." },
+    { q: "How do we keep privilege and confidentiality?", a: "Privilege is protected on every Law Agent build, and your own rules sit on top: initials in place of client names in summaries, ethical walls between matters, client consent before AI touches a file. The agent works in a private, secure environment reserved for your firm." },
   ],
   ctaHeading: "Built for Family Firms Whose Phones Ring at Night",
   ctaSub: "Bring your intake numbers and your calendar to a discovery call. We will show you where the agent takes the first job.",

@@ -54,7 +54,7 @@ const data: PracticeAreaData = {
     { q: "Does the agent draft legal documents on its own?", a: "It assembles first drafts from your templates and the intake facts, and it flags every place a judgment call belongs to the attorney. Every document reaches a client or a court only after a licensed attorney reviews and signs it." },
     { q: "Can it work from our existing document templates?", a: "Yes. During setup we load your templates and standard positions; the agent fills them from intake and keeps your clause choices. If you use a drafting system such as WealthCounsel or a document assembly tool, we connect to it rather than replace it." },
     { q: "How does it handle probate deadlines?", a: "It reads the matter data from your practice system, keeps one list of every claim period, filing and return date, and sends each attorney a morning brief with what is due in the next two weeks. The court calendar stays in human hands; the agent reminds, early." },
-    { q: "Where does client information live?", a: "On a Mac Mini on your network or a private virtual server reserved for your firm, with least-privilege access to the systems you connect. Privilege is protected on every build, and your confidentiality rules sit on top." },
+    { q: "Where does client information live?", a: "In a private, secure environment reserved for your firm, with least-privilege access to the systems you connect. Privilege is protected on every build, and your confidentiality rules sit on top." },
   ],
   ctaHeading: "Built for Firms That Want Every Plan Signed and Filed",
   ctaSub: "Bring your questionnaire and your templates to a discovery call. We will show you what the agent takes off the desk first.",

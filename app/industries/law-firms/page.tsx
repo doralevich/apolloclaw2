@@ -67,7 +67,7 @@ const process = [
   {
     phase: "First 15 Minutes",
     title: "Your Agent Is Built",
-    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, on its own private server. Connect your case management system and it is set for your practice areas, your intake, and your matter workflow. Every technical step is handled for you.",
+    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, private, secure and HIPAA-ready. Connect your case management system and it is set for your practice areas, your intake, and your matter workflow. Every technical step is handled for you.",
   },
   {
     phase: "Week 1",
@@ -159,10 +159,10 @@ export default function LegalPage() {
             The Best Attorneys Focus on Law. Not Admin.
           </h2>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
-            Client intake takes too long. Deadlines pile up across dozens of matters. Clients call for status updates nobody has time to give. Billing gaps eat into revenue that was already earned.
+            The Law Agent handles the administrative layer: intake, communication, deadline tracking, document routing, so your team spends time on legal work, not operational overhead.
           </p>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "rgba(11,23,41,0.65)" }}>
-            The Law Agent handles the administrative layer: intake, communication, deadline tracking, document routing, so your team spends time on legal work, not operational overhead.
+            Client intake takes too long. Deadlines pile up across dozens of matters. Clients call for status updates nobody has time to give. Billing gaps eat into revenue that was already earned.
           </p>
           <div className="mx-auto mt-10 max-w-7xl rounded-xl p-6 text-left" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.09)" }}>
             <p className="font-body text-base leading-relaxed" style={{ color: "rgba(11,23,41,0.75)" }}>

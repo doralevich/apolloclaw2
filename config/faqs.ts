@@ -13,12 +13,12 @@ export type Faq = { q: string; a: string };
  *  build, custom agent included, takes about 15 minutes; hands-on training is an add-on, or part
  *  of a custom build, so it is kept out of this answer). */
 export const SETUP_TIME_ANSWER =
-  "About 15 minutes. Answer a short questionnaire and your custom agent is built for you online, running on a private virtual server and ready to connect to Telegram or Slack.";
+  "About 15 minutes. Answer a short questionnaire and your custom agent is built for you online, private and secure from the start, and ready to connect to Telegram or Slack.";
 
 export const HOME_FAQS: Faq[] = [
   {
     q: "How is my data protected?",
-    a: "Every agent is built for one person or one department and runs on a Mac Mini on your network or a private virtual server. Your data stays in your environment and your accounts.",
+    a: "Every agent is built for one person or one department, private and secure, and HIPAA-ready where the work needs it. Your data stays in your environment and your accounts.",
   },
   {
     q: "How quickly will my agent be up and running?",
@@ -61,7 +61,7 @@ export const GENERAL_FAQS: Faq[] = [
   },
   {
     q: "Is my data secure?",
-    a: "Yes. Every agent is built for one person or one department and runs on a Mac Mini on your network or a private virtual server, and your data stays in your environment and your accounts. Our Security page has the details.",
+    a: "Yes. Every agent is built for one person or one department, private and secure, and your data stays in your environment and your accounts. Our Security page has the details.",
   },
   {
     q: "How much does it cost?",
@@ -81,7 +81,7 @@ export const GENERAL_FAQS: Faq[] = [
 // that gets asked them, with matching FAQPage markup. Each list renders in full on its page and
 // again on /faq. The data answer says where the data lives in one sentence everywhere.
 const DATA_LIVES_ANSWER =
-  "On a Mac Mini on your network or on a private virtual server reserved for you. Your agent connects to your own accounts, so your email, documents and records stay where they already are, and we see only what you grant it.";
+  "In a private, secure environment reserved for you. Your agent connects to your own accounts, so your email, documents and records stay where they already are, and we see only what you grant it.";
 
 /** /ai-agents, the fleet page. */
 export const FLEET_FAQS: Faq[] = [
@@ -297,7 +297,7 @@ export const MEDICAL_FAQS: Faq[] = [
   },
   {
     q: "How is patient information handled?",
-    a: "Patient information stays on infrastructure you approve, a Mac Mini on your network or a private virtual server, with least-privilege access to the systems you connect. Before launch we agree what the agent may see and where it may write, and your practice keeps control of both.",
+    a: "Patient information stays in a private, secure environment you approve, built for HIPAA environments, with least-privilege access to the systems you connect. Before launch we agree what the agent may see and where it may write, and your practice keeps control of both.",
   },
   {
     q: "Will it replace my front desk staff?",
