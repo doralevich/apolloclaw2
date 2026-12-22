@@ -22,7 +22,7 @@ const uc = {
   title: "AI for",
   subtitle: "PE-Backed Portfolio Companies",
   description:
-    "Value creation plans call for margin improvement without a matching increase in headcount. Apollo[Claw] deploys agents into portfolio companies to take on the manual back-office work, standardize how reporting gets produced, and make the same playbook repeatable at the next company.",
+    "Apollo[Claw] deploys agents into portfolio companies to take on the manual back-office work, standardize how reporting gets produced, and make the same playbook repeatable at the next company. That is margin improvement without a matching increase in headcount.",
   challenges: [
     "Every portfolio company reporting in its own format on its own timeline",
     "Monthly and quarterly reporting packages assembled by hand",

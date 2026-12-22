@@ -82,8 +82,8 @@ const DETAILS = [
     desc: "One owner, one business. Nothing it learns about you goes anywhere else, and it is never a shared product with other users.",
   },
   {
-    title: "Built on a private server",
-    desc: "Your agents run on their own server. Hosting, monitoring and updates are part of every plan, and there is no minimum commitment.",
+    title: "Private and secure",
+    desc: "Each agent is reserved for your business alone. Hosting, monitoring and updates are part of every plan, and there is no minimum commitment.",
   },
   {
     title: "Wired into your real stack",
@@ -326,7 +326,7 @@ export default function CreateAnAgentPage() {
           </div>
 
           <p className="font-body text-sm text-muted-foreground mt-8 mx-auto max-w-3xl text-center leading-relaxed">
-            Need more agents, several users, or your own private server?{" "}
+            Need more agents, several users, or a custom build?{" "}
             <a href={SCHEDULE_CONSULT_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-foreground underline underline-offset-4">
               Book a call about a custom build
             </a>

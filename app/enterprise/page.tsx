@@ -63,8 +63,8 @@ const ROLLOUT: { Icon: LucideIcon; title: string; body: string }[] = [
 const DEPLOY: { Icon: LucideIcon; eyebrow: string; title: string; points: string[] }[] = [
   {
     Icon: Cloud,
-    eyebrow: "Cloud-Hosted",
-    title: "A Dedicated Private Server",
+    eyebrow: "Managed for You",
+    title: "A Dedicated, Private Environment",
     points: [
       "One server per agent, reserved for your organization",
       "Full-volume disk encryption",
@@ -73,11 +73,11 @@ const DEPLOY: { Icon: LucideIcon; eyebrow: string; title: string; points: string
   },
   {
     Icon: Server,
-    eyebrow: "Self-Hosted",
-    title: "A Mac Mini in Your Building",
+    eyebrow: "On Your Premises",
+    title: "Inside Your Own Building",
     points: [
       "Client-owned hardware, assigned to you alone",
-      "FileVault full-disk encryption",
+      "Full-disk encryption",
       "Credentials stay on the device, with outbound traffic limited to an approved list",
     ],
   },

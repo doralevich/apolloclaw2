@@ -102,8 +102,8 @@ const UPDATED = pageDate("/ai-agents");
 // is live rather than written fresh.
 const SHARED = [
   {
-    title: "It runs on its own machine.",
-    body: "Your agent is provisioned onto its own virtual private server, or built inside your own infrastructure if that is where it belongs. It is not a seat on something shared.",
+    title: "It is private and secure.",
+    body: "Your agent works in its own private, secure environment, or inside your own infrastructure if that is where it belongs. It is not a seat on something shared.",
   },
   {
     title: "It connects to your tools.",
