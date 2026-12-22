@@ -9,14 +9,14 @@ import { agentOgImages } from "@/lib/seo";
 const URL = "https://apolloclaw.ai/industries/law-firms/estate-planning";
 
 export const metadata: Metadata = {
-  title: { absolute: "AI Agent for Estate Planning Firms | Apollo Claw" },
+  title: { absolute: "AI for Estate Planning Attorneys and Firms | Apollo Claw" },
   description:
-    "An AI agent for estate planning and probate firms: intake questionnaires, first drafts from your templates, signings scheduled and probate deadlines tracked.",
+    "AI for estate planning attorneys: intake questionnaires, first drafts from your templates, signings scheduled, probate dates tracked and review reminders.",
   alternates: { canonical: URL },
   openGraph: {
     images: agentOgImages("legal"),
-    title: "AI Agent for Estate Planning Firms | Apollo Claw",
-    description: "Intake questionnaires, first drafts from your templates, signings scheduled, review reminders sent.",
+    title: "AI for Estate Planning Attorneys and Firms | Apollo Claw",
+    description: "AI for estate planning attorneys: intake questionnaires, first drafts from your templates, signings scheduled, probate dates tracked and review reminders.",
     url: URL,
     type: "website",
   },
@@ -29,7 +29,7 @@ const data: PracticeAreaData = {
   badge: "Apollo[Claw] Trusts & Estates Edition",
   title: <>From First Call<br />to Signed Plan, Faster.</>,
   punch: "The Law Agent, set up for wills, trusts, probate and administration.",
-  sub: "Apollo Claw's Law Agent for estate planning collects the intake questionnaire, assembles first drafts from your templates for attorney review, schedules the signing, tracks every probate deadline, and reminds clients when life changes call for a review.",
+  sub: "AI for estate planning attorneys should do the work around your legal judgment. Apollo Claw's Law Agent collects the intake questionnaire, assembles first drafts from your templates for attorney review, schedules the signing, tracks probate deadlines and drafts review reminders for your approval.",
   painsKicker: "The Estate Planning Problem",
   painsHeading: "The Work Is Routine Until the One Detail That Is Missing",
   painsIntro:
@@ -50,7 +50,20 @@ const data: PracticeAreaData = {
     { title: "Review Reminders on Life Events", desc: "Three years on, or when a client mentions a marriage, a birth, a sale or a move, the agent drafts the review invitation in your voice for approval. Plans stay current and the firm stays in touch." },
     { title: "Beneficiary and Executor Communication", desc: "Status updates during administration, drafted for approval, so the executor hears from you before the beneficiaries call." },
   ],
+  workflow: {
+    heading: "From Questionnaire to Signed Plan",
+    intro: "How one estate plan moves through the office.",
+    steps: [
+      { title: "Send the Questionnaire", desc: "The agent sends your own questionnaire and answers questions about what each item means." },
+      { title: "Chase the Blanks", desc: "Missing beneficiaries, assets or prior documents are followed up on your schedule." },
+      { title: "Assemble the Drafts", desc: "First drafts come from your templates and the intake facts. Judgment calls are flagged for the attorney." },
+      { title: "Attorney Review", desc: "A licensed attorney reviews every document before a client or a court sees it." },
+      { title: "Schedule the Signing", desc: "The agent finds a time for the client, attorney and witnesses, then sends reminders and a what-to-bring list." },
+      { title: "Follow Through", desc: "Probate dates appear in a brief for each matter. Plan review invitations are drafted for your approval." },
+    ],
+  },
   faqs: [
+    { q: "What can AI do for an estate planning attorney?", a: "It can collect intake, assemble first drafts from your templates, schedule signings, remind you of probate dates and draft client updates. The attorney makes every legal decision and reviews every document." },
     { q: "Does the agent draft legal documents on its own?", a: "It assembles first drafts from your templates and the intake facts, and it flags every place a judgment call belongs to the attorney. Every document reaches a client or a court only after a licensed attorney reviews and signs it." },
     { q: "Can it work from our existing document templates?", a: "Yes. During setup we load your templates and standard positions; the agent fills them from intake and keeps your clause choices. If you use a drafting system such as WealthCounsel or a document assembly tool, we connect to it rather than replace it." },
     { q: "How does it handle probate deadlines?", a: "It reads the matter data from your practice system, keeps one list of every claim period, filing and return date, and sends each attorney a morning brief with what is due in the next two weeks. The court calendar stays in human hands; the agent reminds, early." },

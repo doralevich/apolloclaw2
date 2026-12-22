@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { agentOgImages, ORG_REF } from "@/lib/seo";
+import Link from "next/link";
 import AgentHero from "@/components/AgentHero";
+import WorkflowSteps from "@/components/WorkflowSteps";
+import { LAW_CLUSTER } from "@/components/PracticeAreaPage";
+import { PERSONAL_INJURY_FAQS, faqEntities } from "@/config/faqs";
 import { CaseStudiesSection } from "@/components/CaseStudiesSection";
 
 export const metadata: Metadata = {
@@ -9,7 +13,7 @@ export const metadata: Metadata = {
   // description never said in those words; only the social preview did.
   title: { absolute: "AI Intake Specialist for Personal Injury Law | Apollo Claw" },
   description:
-    "An AI intake specialist for injury law firms: answers every inquiry at any hour, triages the case, keeps clients updated and chases files. Built on Long Island.",
+    "An AI intake agent for personal injury law firms: answers every inquiry at any hour, triages the case, keeps clients updated and chases files.",
   alternates: {
     canonical: "https://apolloclaw.ai/industries/personal-injury-law",
   },
@@ -17,7 +21,7 @@ export const metadata: Metadata = {
     images: agentOgImages("legal"),
     title: "AI Intake Specialist for Personal Injury Law | Apollo Claw",
     description:
-      "An AI intake specialist for injury law firms: answers every inquiry at any hour, triages the case, keeps clients updated and chases files. Built on Long Island.",
+      "An AI intake agent for personal injury law firms: answers every inquiry at any hour, triages the case, keeps clients updated and chases files.",
     url: "https://apolloclaw.ai/industries/personal-injury-law",
     type: "website",
   },
@@ -37,10 +41,12 @@ const jsonLd = {
       serviceType: "AI Client Intake and Case Communication for Personal Injury Law Firms",
       areaServed: "United States",
     },
-    // No FAQPage here. The other agent and industry pages render their FAQ list on the page
-    // and mark it up; this one marked up PERSONAL_INJURY_FAQS while rendering none of them,
-    // which is structured data for content the visitor cannot see (the SEO brief, Donna, Oct 9
-    // 2026). The questions still appear, and are marked up, on /faq.
+    // FAQPage is allowed only because the page renders these same questions below.
+    {
+      "@type": "FAQPage",
+      "@id": "https://apolloclaw.ai/industries/personal-injury-law#faq",
+      mainEntity: faqEntities(PERSONAL_INJURY_FAQS),
+    },
   ],
 };
 
@@ -97,7 +103,7 @@ export default function PersonalInjuryLawPage() {
         badge="Apollo[Claw] Injury Law Edition"
         title={<>Every Injured Client,<br />Answered Within Minutes.</>}
         punch="The Law Agent. More Than AI. Your Intake Operating System."
-        sub="Apollo Claw's AI intake specialist for injury law answers every inquiry the moment it arrives, triages the case, follows up until the retainer is signed, and keeps every client informed from sign-up to settlement."
+        sub="An AI intake agent for a personal injury law firm answers every inquiry, collects the facts, screens them against your case criteria and books the consultation. Apollo Claw builds that agent. This AI intake specialist for injury law also follows up until the retainer is signed and keeps clients informed through settlement."
       />
 
       {/* Pain Points */}
@@ -149,6 +155,38 @@ export default function PersonalInjuryLawPage() {
         </div>
       </section>
 
+      <WorkflowSteps
+        background={CREAM}
+        heading="From First Inquiry to Signed Retainer"
+        intro="What the intake agent does, in order."
+        steps={[
+          { title: "Answer", desc: "A call, form or message arrives, day or night. The agent responds within minutes." },
+          { title: "Collect the Facts", desc: "It gathers the incident details while the inquiry is fresh." },
+          { title: "Screen", desc: "It checks those facts against your case criteria. Your attorneys make the legal judgment." },
+          { title: "Book", desc: "A prospect who fits gets a consultation on the calendar." },
+          { title: "Follow Up", desc: "An unsigned prospect gets a follow-up sequence until they sign or say no." },
+          { title: "Chase the File", desc: "Medical records, police reports and insurance letters are requested and tracked. Your paralegals see what is outstanding." },
+        ]}
+      />
+
+      {/* FAQ */}
+      <section style={{ background: CREAM2 }} className="py-20">
+        <div className="container mx-auto max-w-7xl px-5 md:px-8">
+          <div className="text-center mb-12">
+            <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>FAQ</p>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>Questions Personal Injury Firms Ask</h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {PERSONAL_INJURY_FAQS.map((f) => (
+              <div key={f.q} className="rounded-xl p-7" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.07)" }}>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{f.q}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section style={{ background: CREAM }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8 text-center">
@@ -165,6 +203,25 @@ export default function PersonalInjuryLawPage() {
           </a>
         </div>
       </section>
+      {/* The rest of the legal cluster */}
+      <section style={{ background: CREAM2 }} className="py-20">
+        <div className="container mx-auto max-w-7xl px-5 md:px-8">
+          <div className="text-center mb-12">
+            <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>AI for Law Firms</p>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>Every Practice Area We Build For</h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {LAW_CLUSTER.filter((c) => c.slug !== "personal-injury-law").map((c) => (
+              <Link key={c.href} href={c.href} className="block rounded-xl p-6 transition-transform hover:-translate-y-0.5" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.07)", textDecoration: "none" }}>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{c.label}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{c.desc}</p>
+                <span className="font-body text-sm font-bold mt-3 inline-block" style={{ color: RED }}>Read more →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <CaseStudiesSection industryPath="/industries/personal-injury-law" />
     </>
   );

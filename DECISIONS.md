@@ -1183,3 +1183,18 @@ The copy half of the AEO brief (sections 3 and 4), on top of part 1.
   (already sold), /setup (post-sale) and /onboard (a checkout, not a lead form).
 - No personal data in event parameters. Events use the existing gtag shim and Consent Mode, so
   visitors who have not accepted send cookieless pings only, as page views already do.
+
+## Answer-engine pass on the New York and legal pages (Dec 22, 2026)
+
+David's request: the New York City, law firms, personal injury, family law and estate planning
+pages answer their target question in the first lines, show a step-by-step workflow, and carry a
+short FAQ with matching FAQPage markup.
+
+- The New York page stays at `/ai-consulting-nyc`. It says the office is in Roslyn Heights, not
+  Manhattan.
+- The personal injury page renders PERSONAL_INJURY_FAQS, so it marks them up again (the Oct 12
+  rule is unchanged: markup only where the questions render). Its title keeps "AI Intake
+  Specialist" (Nov 30); "AI intake agent" is in the first lines and the description.
+- Clio and Filevine are described only as the site already did: the agent connects to them, and
+  every engagement is scoped.
+- All new copy is approved by David before merge.

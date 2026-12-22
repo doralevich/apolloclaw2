@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AgentHero from "@/components/AgentHero";
 import PageDates from "@/components/PageDates";
+import WorkflowSteps, { type Workflow } from "@/components/WorkflowSteps";
 import { faqEntities, type Faq } from "@/config/faqs";
 import { ORG_REF } from "@/lib/seo";
 
@@ -31,6 +32,8 @@ export type PracticeAreaData = {
   featuresHeading: string;
   featuresIntro: string;
   features: { title: string; desc: string }[];
+  /** Optional: one job walked through in order. */
+  workflow?: Workflow;
   faqs: Faq[];
   ctaHeading: string;
   ctaSub: string;
@@ -119,6 +122,8 @@ export default function PracticeAreaPage({ data }: { data: PracticeAreaData }) {
           </div>
         </div>
       </section>
+
+      {data.workflow && <WorkflowSteps background={CREAM2} {...data.workflow} />}
 
       {/* The line every Law Agent keeps */}
       <section style={{ background: CREAM }} className="py-16">
