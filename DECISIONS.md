@@ -1190,8 +1190,8 @@ David's request: the New York City, law firms, personal injury, family law and e
 pages answer their target question in the first lines, show a step-by-step workflow, and carry a
 short FAQ with matching FAQPage markup.
 
-- The New York page stays at `/ai-consulting-nyc`. It says the office is in Roslyn Heights, not
-  Manhattan.
+- The New York page stays at `/ai-consulting-nyc`. It says the office is in Roslyn Heights and does not
+  remark that it is not in Manhattan (David, Dec 22).
 - The personal injury page renders PERSONAL_INJURY_FAQS, so it marks them up again (the Oct 12
   rule is unchanged: markup only where the questions render). Its title keeps "AI Intake
   Specialist" (Nov 30); "AI intake agent" is in the first lines and the description.

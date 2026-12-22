@@ -71,7 +71,7 @@ const data: SeoLandingData = {
       intro:
         "In New York, the advantage goes to whoever executes first. We deploy agents that carry real weight from day one, not pilots that sit in a slide deck.",
       items: [
-        { title: "Speed to Value", desc: "Most clients are live in weeks, not quarters. We handle the build, the integration, and the training so you see results fast." },
+        { title: "Speed to Value", desc: "The online build takes about 15 minutes; custom builds take longer. We handle the build, the integration, and the training so you see results fast." },
         { title: "Enterprise-Grade, No Bloat", desc: "The security and rigor a serious business needs, without the enterprise price tag or the year-long rollout." },
         { title: "Hands-On, Not Hands-Off", desc: "We implement with you, in your tools and your workflows. You get a working agent, not a strategy document." },
       ],
@@ -96,7 +96,7 @@ const data: SeoLandingData = {
       intro: "Start with one job. Here is what that looks like by business type.",
       links: [
         { label: "Law Firms", desc: "An inquiry comes in. The agent screens it, collects the facts and routes it to an attorney with a summary.", href: "/industries/law-firms" },
-        { label: "Real Estate", desc: "A listing lead comes in. The agent replies within two minutes and keeps following up.", href: "/industries/real-estate" },
+        { label: "Real Estate", desc: "A listing lead comes in. The agent replies and keeps following up.", href: "/industries/real-estate" },
         { label: "Insurance", desc: "A renewal date gets close. The agent starts outreach and brings in your producer when a decision is needed.", href: "/industries/insurance" },
         { label: "Medical Practices", desc: "The agent collects intake, sends reminders and runs follow-ups by the rules you set.", href: "/industries/medical-practices" },
         { label: "Founders and Executives", desc: "Inbox triaged, meetings prepared, follow-ups drafted for your approval.", href: "/ai-agents/ceo" },
