@@ -1,4 +1,4 @@
-import { sendMandrillEmail } from "@/lib/email";
+import { sendEmail } from "@/lib/email";
 import { json, readJson, route } from "@/lib/http";
 import { enforceRateLimit, LIMITS } from "@/lib/rate-limit";
 import { publicSiteOrigin } from "@/lib/site-url";
@@ -14,7 +14,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 // it.
 //
 // So the server mints the same recovery link Supabase would have mailed
-// (auth.admin.generateLink) and Mandrill delivers it in our name. The link's semantics are
+// (auth.admin.generateLink) and our SMTP relay delivers it in our name. The link's semantics are
 // unchanged: it lands on /auth/callback, signs the holder in, and forwards to /reset-password.
 //
 // ALWAYS 200. The login page deliberately does not reveal whether an address has an account,
@@ -66,7 +66,7 @@ export const POST = route(async (request: Request) => {
   }
   const link = `${origin}/auth/callback?token_hash=${encodeURIComponent(tokenHash)}&type=recovery&next=${encodeURIComponent("/reset-password")}`;
 
-  await sendMandrillEmail({
+  await sendEmail({
     to: email,
     subject: "Reset your ApolloClaw password",
     html:

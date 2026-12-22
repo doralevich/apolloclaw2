@@ -1,5 +1,5 @@
 import { requireAdmin, requireUser } from "@/lib/auth";
-import { sendMandrillEmail } from "@/lib/email";
+import { sendEmail } from "@/lib/email";
 import { ApiError, json, route } from "@/lib/http";
 import { inviteUrl } from "@/lib/invites";
 import { escapeHtml } from "@/lib/onboardingSections";
@@ -47,7 +47,7 @@ export const POST = route(async (request: Request, { params }: Ctx) => {
   const inviterName =
     ((user.user_metadata ?? {}) as { first_name?: string }).first_name || user.email || "A colleague";
 
-  await sendMandrillEmail({
+  await sendEmail({
     to: invite.email,
     subject: "Your ApolloClaw invitation (resent)",
     html:

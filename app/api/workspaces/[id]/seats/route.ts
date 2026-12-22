@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { requireAdmin, requireEntitled, requireUser } from "@/lib/auth";
-import { sendMandrillEmail } from "@/lib/email";
+import { sendEmail } from "@/lib/email";
 import { escapeHtml } from "@/lib/onboardingSections";
 import { publicSiteOrigin } from "@/lib/site-url";
 import { ApiError, json, readJson, route } from "@/lib/http";
@@ -285,7 +285,7 @@ export const POST = route(async (request: Request, { params }: Ctx) => {
     const setupUrl = `${publicSiteOrigin()}/onboard/${encodeURIComponent(type.id)}?ws=${encodeURIComponent(id)}&agent=${encodeURIComponent(agentId)}`;
     after(async () => {
       try {
-        await sendMandrillEmail({
+        await sendEmail({
           to: email,
           subject: "Your new agent is building",
           html:
@@ -343,7 +343,7 @@ export const POST = route(async (request: Request, { params }: Ctx) => {
       `it is yours - a short questionnaire personalizes it to how you work.</p>`;
   after(async () => {
     try {
-      await sendMandrillEmail({
+      await sendEmail({
         to: email,
         subject: customSubject || "An AI agent is waiting for you",
         html:

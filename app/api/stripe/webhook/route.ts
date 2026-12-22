@@ -12,7 +12,7 @@ import { getStripe } from "@/lib/stripe/client";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { graceUntilIso } from "@/lib/entitlement";
 import { sendTelegram } from "@/lib/telegram";
-import { NOTIFY_EMAIL, sendMandrillEmail } from "@/lib/email";
+import { NOTIFY_EMAIL, sendEmail } from "@/lib/email";
 import { subscribe as sendySubscribe, fullName as joinName } from "@/lib/sendy";
 import { escapeHtml } from "@/lib/onboardingSections";
 import { recordPlanPurchase, syncPlanFromSubscription } from "@/lib/plan-billing";
@@ -170,7 +170,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session): Promis
     console.log("[stripe-webhook] provisioned", type.id, agent.id, "for session", session.id);
 
     // Notify the team of the sale — Telegram + email — after the response so a slow
-    // Mandrill/Telegram call never delays Stripe's 200 or risks a retry.
+    // email/Telegram call never delays Stripe's 200 or risks a retry.
     const amount =
       session.amount_total != null
         ? `$${(session.amount_total / 100).toLocaleString("en-US", { minimumFractionDigits: 2 })}`
@@ -368,7 +368,7 @@ async function handleLicensePurchase(session: Stripe.Checkout.Session): Promise<
       ? `$${(session.amount_total / 100).toLocaleString("en-US", { minimumFractionDigits: 2 })}`
       : "";
 
-  // After the response so a slow Mandrill call never delays Stripe's 200 or risks a retry.
+  // After the response so a slow email call never delays Stripe's 200 or risks a retry.
   after(async () => {
     // Into the Sendy AI Edge list. This is the moment the account exists, which makes it the
     // moment they become a contact. Best effort inside (never throws); a Sendy outage must not
@@ -400,7 +400,7 @@ async function sendPurchaseReceiptEmail(email: string, first: string): Promise<v
   // stop, or "Forgot password?" if they skipped it.
   const loginUrl = `${origin}/login`;
   try {
-    await sendMandrillEmail({
+    await sendEmail({
       to: email,
       subject: "Your ApolloClaw account is ready",
       html:
@@ -427,7 +427,7 @@ async function notifyLicensePurchase(o: {
 }): Promise<void> {
   const line = `🟢 New ApolloClaw license purchased${o.amount ? ` (${o.amount})` : ""}`;
   await sendTelegram(`${line}\nBuyer: ${o.name || o.email} <${o.email}>\nAccount created ✅\nOnboarding answers follow when they finish the form.`);
-  await sendMandrillEmail({
+  await sendEmail({
     to: NOTIFY_EMAIL,
     subject: `New ApolloClaw license${o.amount ? ` (${o.amount})` : ""} - ${o.name || o.email}`,
     html:
@@ -460,7 +460,7 @@ async function sendAgentWelcomeEmail(o: {
   setupUrl: string;
 }): Promise<void> {
   try {
-    await sendMandrillEmail({
+    await sendEmail({
       to: o.email,
       subject: `Your ${o.label} is ready`,
       html:
@@ -495,7 +495,7 @@ async function notifyPurchase(o: {
 }): Promise<void> {
   const line = `🟢 New agent purchased: ${o.label}${o.amount ? ` (${o.amount})` : ""}`;
   await sendTelegram(`${line}\nBuyer: ${o.buyer}\nAgent: ${o.agentId}\nProvisioned ✅`);
-  await sendMandrillEmail({
+  await sendEmail({
     to: NOTIFY_EMAIL,
     subject: `New ApolloClaw sale - ${o.label}${o.amount ? ` (${o.amount})` : ""}`,
     html:

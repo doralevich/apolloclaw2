@@ -3,7 +3,8 @@ import "server-only";
 // Shared SMTP sender (xCloud Elastic Email relay, via lib/smtp.ts) - the same transport the
 // intake/pre-call/setup routes use, so storefront notifications (agent purchased, agent setup
 // completed) land in the same inbox with the same from/bcc identity. Best-effort: never throws,
-// returns whether it sent. (The export keeps its old name so no caller had to change.)
+// returns whether it sent. Named sendMandrillEmail until Dec 22, 2026, from before the move off
+// Mandrill; renamed to sendEmail once nothing used Mandrill any more.
 //
 // Requires SMTP_PASS in the environment (set on Vercel). When absent it logs and no-ops so a
 // missing key never breaks a checkout or a setup submission.
@@ -49,7 +50,7 @@ export interface EmailAttachment {
   type?: string;
 }
 
-export async function sendMandrillEmail(opts: {
+export async function sendEmail(opts: {
   to?: string;
   toName?: string;
   subject: string;
