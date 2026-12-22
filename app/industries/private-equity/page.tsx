@@ -66,5 +66,5 @@ const uc = {
 };
 
 export default function PrivateEquityPage() {
-  return <UseCaseTemplate uc={uc} />;
+  return <UseCaseTemplate uc={uc} path="/industries/private-equity" />;
 }

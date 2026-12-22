@@ -1,6 +1,7 @@
 import ScrollReveal from "@/components/ScrollReveal";
 import AgentHero from "@/components/AgentHero";
 import { CheckCircle } from "lucide-react";
+import { ORG_REF } from "@/lib/seo";
 
 interface UseCase {
   /** No longer rendered. Hero banners carry no category tag per David's call. */
@@ -23,9 +24,27 @@ interface UseCase {
 }
 
 // Hero is headline + description only: no category pill, no sub-brand wordmark.
-export default function UseCaseTemplate({ uc }: { uc: UseCase }) {
+//
+// `path` (Dec 21, 2026, AEO brief): the page's own path, for a Service node that names Apollo Claw
+// as the provider by reference (lib/seo.ts ORG_REF). The agent and industry pages built on this
+// template had none, while the hand-built ones did. Optional, so a page without it renders as
+// before.
+export default function UseCaseTemplate({ uc, path }: { uc: UseCase; path?: string }) {
+  const service = path
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `https://apolloclaw.ai${path}#service`,
+        name: `${uc.title} ${uc.subtitle}`,
+        description: uc.description,
+        provider: ORG_REF,
+        url: `https://apolloclaw.ai${path}`,
+        areaServed: "United States",
+      }
+    : null;
   return (
     <>
+      {service && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />}
       {/* HERO - the agent's own brand when there is one, plain dark navy otherwise */}
       {uc.agent ? (
         <AgentHero

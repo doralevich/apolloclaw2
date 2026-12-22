@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import {
   Ban,
@@ -20,7 +21,7 @@ import { OG_IMAGES } from "@/lib/seo";
 
 // The day these words last changed: the cloud card's title, from "your own" VPS to the hosting
 // wording the site uses everywhere (a private virtual server), David's call Oct 19 2026.
-const UPDATED = "2026-10-19";
+const UPDATED = pageDate("/security");
 
 export const metadata: Metadata = {
   title: { absolute: "AI Data Security & Privacy | Apollo Claw" },

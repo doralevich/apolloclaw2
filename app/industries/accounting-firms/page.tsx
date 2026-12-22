@@ -46,5 +46,5 @@ const uc = {
 };
 
 export default function AccountingPage() {
-  return <UseCaseTemplate uc={uc} />;
+  return <UseCaseTemplate uc={uc} path="/industries/accounting-firms" />;
 }

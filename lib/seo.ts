@@ -20,6 +20,18 @@ export const OG_IMAGE_URL = "/og-image.png";
 // near-duplicate organizations with three different names and had to guess which was the real
 // one (the SEO brief, Donna, Oct 9 2026). A page that needs to name the business as provider or
 // publisher spreads ORG_REF; the facts live in one place.
+/** What Apollo Claw is, in one sentence, used verbatim wherever the site describes itself: the
+ *  organization schema, the home page's meta description, the /company intro and /llms.txt. From
+ *  the AEO brief David approved (Dec 19, 2026). It leads with private and secure, and names no
+ *  hosting (where the agent runs is a detail for /security). "HIPAA-ready", never "compliant". */
+export const CANONICAL_DESCRIPTION =
+  "Apollo Claw builds custom, private, persistent AI agents for businesses and law firms, private and secure, HIPAA-ready where needed, trained on each client's workflows and connected to the tools they already use.";
+
+/** Told apart from Apollo.io, which answer engines confuse it with. Schema disambiguatingDescription
+ *  and the /company intro. Same brief. */
+export const DISAMBIGUATION =
+  "Apollo Claw is an independent AI consulting firm in Roslyn Heights, New York. It is not affiliated with Apollo.io, the sales intelligence platform.";
+
 export const ORG_ID = "https://apolloclaw.ai/#organization";
 export const ORG_REF = { "@id": ORG_ID } as const;
 

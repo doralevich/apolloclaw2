@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import PracticeAreaPage, { type PracticeAreaData } from "@/components/PracticeAreaPage";
 import { agentOgImages } from "@/lib/seo";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 const data: PracticeAreaData = {
   slug: "estate-planning",
   name: "Estate Planning",
-  updated: "2026-10-19",
+  updated: pageDate("/industries/law-firms/estate-planning"),
   badge: "Apollo[Claw] Trusts & Estates Edition",
   title: <>From First Call<br />to Signed Plan, Faster.</>,
   punch: "The Law Agent, set up for wills, trusts, probate and administration.",

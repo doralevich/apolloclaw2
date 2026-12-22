@@ -46,5 +46,5 @@ const uc = {
 };
 
 export default function NonprofitPage() {
-  return <UseCaseTemplate uc={uc} />;
+  return <UseCaseTemplate uc={uc} path="/industries/nonprofit" />;
 }

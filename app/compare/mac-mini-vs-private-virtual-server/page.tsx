@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import SeoLanding, { type SeoLandingData } from "@/components/SeoLanding";
 import PageDates from "@/components/PageDates";
@@ -12,7 +13,7 @@ import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 // David before merge.
 
 const URL = "https://apolloclaw.ai/compare/mac-mini-vs-private-virtual-server";
-const UPDATED = "2026-10-19";
+const UPDATED = pageDate("/compare/mac-mini-vs-private-virtual-server");
 
 export const metadata: Metadata = {
   title: { absolute: "Mac Mini vs Private Virtual Server: AI Agents | Apollo Claw" },

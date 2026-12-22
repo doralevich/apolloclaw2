@@ -1,7 +1,8 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import ScrollReveal from "@/components/ScrollReveal";
 import PageDates from "@/components/PageDates";
-import { OG_IMAGES, PERSON_REF, breadcrumbJsonLd } from "@/lib/seo";
+import { OG_IMAGES, PERSON_REF, breadcrumbJsonLd, CANONICAL_DESCRIPTION, DISAMBIGUATION } from "@/lib/seo";
 import { COMPANY_FAQS, faqEntities } from "@/config/faqs";
 
 // The page is about David: an AboutPage whose main entity is his Person node (app/layout.tsx).
@@ -25,7 +26,7 @@ const graphJsonLd = {
 };
 
 // The day this page's words last changed; app/sitemap.ts carries the same day.
-const UPDATED = "2026-10-27";
+const UPDATED = pageDate("/company");
 
 export const metadata: Metadata = {
   // The SEO brief's copy (Donna, Oct 9 2026). /about redirects here permanently.
@@ -126,6 +127,10 @@ export default function CompanyPage() {
               margin: "28px auto 0",
             }}
           >
+            {/* Answer first (AEO brief, Dec 21, 2026): what Apollo Claw is, in the canonical words
+                used everywhere (lib/seo.ts), and that it is not Apollo.io. */}
+            <p style={{ marginBottom: 18, color: "#ffffff" }}>{CANONICAL_DESCRIPTION}</p>
+            <p style={{ marginBottom: 18, fontSize: "0.9em" }}>{DISAMBIGUATION}</p>
             <p style={{ marginBottom: 18 }}>
               Most businesses are using AI like a search engine. Apollo[Claw] builds something
               different: custom AI agents tailored to your operation, connected to your existing

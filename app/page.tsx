@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { WhatWeDo } from "@/components/home/WhatWeDo";
@@ -9,12 +10,12 @@ import { HomeFaq } from "@/components/home/HomeFaq";
 import { HOME_FAQS } from "@/config/faqs";
 import { FinalCta } from "@/components/home/FinalCta";
 import PageDates from "@/components/PageDates";
-import { OG_IMAGES } from "@/lib/seo";
+import { OG_IMAGES, CANONICAL_DESCRIPTION } from "@/lib/seo";
 
 // The day the home page's words last changed (the subline, Oct 25 2026). The WebPage node
 // below carries it as dateModified; app/sitemap.ts carries the same day. No visible line here:
 // the hero is the hero.
-const UPDATED = "2026-10-25";
+const UPDATED = pageDate("/");
 
 // The title and description match the hero (components/home/Hero.tsx), David's final call on
 // Oct 19 2026 closing the SEO brief: the H1 in the title. Oct 25: the description is the "Who We
@@ -22,8 +23,9 @@ const UPDATED = "2026-10-25";
 // stands alone in a search snippet. Root layout's default title and description say the same
 // thing.
 const TITLE = "Custom AI Agents Built for Your Business | Apollo Claw";
-const DESCRIPTION =
-  "Apollo Claw handles the infrastructure, workflows, training, deployment and ongoing support, so your team can focus on the work that needs human judgment.";
+// Dec 21, 2026: the canonical sentence (lib/seo.ts), AEO brief. Longer than the 160 characters a
+// snippet shows; the brief asks for it verbatim, and the first 160 carry the whole claim.
+const DESCRIPTION = CANONICAL_DESCRIPTION;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

@@ -6,7 +6,7 @@ import RootShell from "@/components/layout/RootShell";
 import { Toaster } from "sonner";
 import PageViewTracker from "@/components/GoogleAnalytics";
 import CookieConsent from "@/components/CookieConsent";
-import { OG_IMAGES, ORG_ID, ORG_REF, PERSON_ID, PERSON_REF } from "@/lib/seo";
+import { OG_IMAGES, ORG_ID, ORG_REF, PERSON_ID, PERSON_REF, CANONICAL_DESCRIPTION, DISAMBIGUATION } from "@/lib/seo";
 
 // The GA4 property the site actually reports into.
 //
@@ -47,8 +47,8 @@ export const metadata: Metadata = {
     default: "Custom AI Agents Built for Your Business | Apollo Claw",
     template: "%s | Apollo Claw",
   },
-  description:
-    "Apollo Claw handles the infrastructure, workflows, training, deployment and ongoing support, so your team can focus on the work that needs human judgment.",
+  // The canonical sentence (lib/seo.ts), AEO brief Dec 19, 2026.
+  description: CANONICAL_DESCRIPTION,
   keywords: [
     "AI consulting firm",
     "AI consulting company",
@@ -123,8 +123,8 @@ const jsonLd = {
         height: 630,
       },
       image: "https://apolloclaw.ai/og-image.png",
-      description:
-        "AI consulting and implementation for owner-led businesses and law firms: private AI agents that run on a Mac Mini on your network or a private virtual server, with hands-on training and support after launch.",
+      description: CANONICAL_DESCRIPTION,
+      disambiguatingDescription: DISAMBIGUATION,
       serviceType: "AI Strategy and Implementation",
       // No priceRange: it read as "$$$$" in search results, which says "expensive" and
       // nothing else (the SEO brief's follow-up, Oct 19 2026). Checked again Oct 27 2026.
@@ -164,13 +164,15 @@ const jsonLd = {
         url: "https://apolloclaw.ai/contact",
       },
       founder: PERSON_REF,
-      // Profiles that exist. Crunchbase added Oct 27 2026 from David's URL; Clutch and GoodFirms
-      // go in the day he sends their URLs (none could be verified from the build environment).
+      // Profiles that exist. Crunchbase added Oct 27 2026 from David's URL. The share.google
+      // link came out Dec 21, 2026 (AEO brief): a Google redirect is not a profile, and hasMap
+      // above already carries it. Wikidata, GoodFirms, Composio, Clutch and G2 go in the day
+      // their URLs are confirmed live; none can be checked from the build environment, and
+      // LinkedIn refuses automated requests, so its 404 to curl is not proof either way.
       sameAs: [
         "https://www.linkedin.com/company/apolloclaw/",
         "https://www.crunchbase.com/organization/apollo-claw",
         "https://designsbydaveo.com",
-        "https://share.google/sUIIUP3FJ8Bje10qJ",
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",

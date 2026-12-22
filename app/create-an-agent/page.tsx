@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -112,7 +113,7 @@ function Check() {
 
 // The day this page's words last changed (the plan cards lost their buttons' price line Nov 12 and
 // gained the discovery call button Nov 14 2026); app/sitemap.ts carries the same day.
-const UPDATED = "2026-11-14";
+const UPDATED = pageDate("/create-an-agent");
 
 export default function CreateAnAgentPage() {
   const jsonLd = {

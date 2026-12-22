@@ -1,3 +1,4 @@
+import { CANONICAL_DESCRIPTION, DISAMBIGUATION } from "@/lib/seo";
 // /llms.txt: the site in plain text for AI crawlers and assistants (the llmstxt.org
 // convention), the way robots.txt is for search crawlers. One screen of what Apollo Claw is,
 // who an agent is for, where it runs, and which pages answer what. Kept to facts the pages
@@ -45,7 +46,10 @@ export function GET() {
   const lines = [
     "# Apollo Claw",
     "",
-    "> Apollo Claw designs, builds and runs private AI agents for individuals and departments at businesses and law firms. Each one runs on a Mac Mini on your network or a private virtual server, working across the tools you already use.",
+    // The canonical sentence and the Apollo.io disambiguation (lib/seo.ts), AEO brief Dec 21, 2026.
+    `> ${CANONICAL_DESCRIPTION}`,
+    "",
+    DISAMBIGUATION,
     "",
     "Apollo Claw is an AI consulting and implementation firm in Roslyn Heights, New York, founded by David Oralevich. It serves Long Island, New York City and businesses across the United States.",
     "",

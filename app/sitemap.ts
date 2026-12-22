@@ -1,17 +1,18 @@
 import { MetadataRoute } from "next";
 import { sanityClient } from "@/lib/sanity";
+import { SITEMAP_POSTS_QUERY } from "@/lib/sanity-queries";
 import { USE_CASES } from "@/config/useCases";
 import { isBlogMerged, isBlogNoindex } from "@/lib/blog-triage";
 import { PODCAST_VIDEOS, videoDay } from "@/lib/podcast";
+import { PAGE_DATES } from "@/lib/page-dates";
 
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let posts: Array<{ slug: string; _updatedAt: string }> = [];
   try {
-    posts = await sanityClient.fetch(
-      `*[_type == "post"]{ "slug": slug.current, _updatedAt }`,
-    );
+    // Live posts only (lib/sanity-queries.ts): a scheduled post is not listed before its day.
+    posts = await sanityClient.fetch(SITEMAP_POSTS_QUERY);
   } catch {
     // Sanity fetch may fail at build time without network — that's fine
   }
@@ -100,7 +101,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ].map(({ path, priority, changed }) => ({
     url: `https://apolloclaw.ai${path}`,
-    lastModified: new Date(`${changed}T12:00:00Z`),
+    // lib/page-dates.ts wins for every page it lists (Dec 21, 2026), so lastmod matches the
+    // page's dateModified and its visible "Last updated". `changed` above is the fallback for
+    // pages it does not list (the podcast, whose dates come from the uploads).
+    lastModified: new Date(`${PAGE_DATES[path]?.modified ?? changed}T12:00:00Z`),
     changeFrequency: "monthly" as const,
     priority,
   }));

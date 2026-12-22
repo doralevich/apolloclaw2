@@ -1,10 +1,11 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import ScrollReveal from "@/components/ScrollReveal";
 import PageHero from "@/components/PageHero";
 import PageDates from "@/components/PageDates";
 
 // The day these words last changed. Metadata edits since (Oct 9 and 12, 2026) leave it alone.
-const UPDATED = "2026-10-03";
+const UPDATED = pageDate("/accessibility");
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://apolloclaw.ai/accessibility" },

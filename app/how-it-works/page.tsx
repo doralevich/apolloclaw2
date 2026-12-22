@@ -1,3 +1,4 @@
+import PricingAnswer from "@/components/PricingAnswer";
 import type { Metadata } from "next";
 import ScrollReveal from "@/components/ScrollReveal";
 import PageHero from "@/components/PageHero";
@@ -79,6 +80,7 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
+      <PricingAnswer />
     </>
   );
 }

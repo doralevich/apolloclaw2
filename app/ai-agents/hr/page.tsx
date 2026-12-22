@@ -66,5 +66,5 @@ const uc = {
 };
 
 export default function HrAgentPage() {
-  return <UseCaseTemplate uc={uc} />;
+  return <UseCaseTemplate uc={uc} path="/ai-agents/hr" />;
 }

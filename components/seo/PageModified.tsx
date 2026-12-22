@@ -13,7 +13,9 @@ export default function PageModified() {
   const pathname = usePathname() || "/";
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const page = PAGE_DATES[path];
-  if (!page) return null;
+  // A page marked ownNode builds its own WebPage node (components/PageDates.tsx); a second one
+  // here would give crawlers two.
+  if (!page || page.ownNode) return null;
   const node = {
     "@context": "https://schema.org",
     ...webPageJsonLd({
