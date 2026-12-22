@@ -1167,3 +1167,7 @@ The copy half of the AEO brief (sections 3 and 4), on top of part 1.
 - **FAQ markup** was checked on every page the brief names: each visible FAQ block has FAQPage
   JSON-LD with the same words, built from the same data.
 - /security's nine em dashes are gone.
+
+- **Dec 22, 2026: David confirmed the $5K figure stays** ("keep"), so PRICING_FAQ_ANSWER keeps
+  its first sentence. Part 2 reached main as its own PR because #473 had been stacked on #472's
+  branch and merged there, not into main.
