@@ -1,7 +1,7 @@
 import "server-only";
 import { after } from "next/server";
 import type { AgentType } from "@/config/agent-types";
-import { NOTIFY_EMAIL, sendMandrillEmail } from "@/lib/email";
+import { NOTIFY_EMAIL, sendEmail } from "@/lib/email";
 import { ApiError } from "@/lib/http";
 import { buildIntakeSections, escapeHtml, sectionsToHtml } from "@/lib/onboardingSections";
 import { renderSectionsPdf } from "@/lib/pdf";
@@ -344,7 +344,7 @@ export async function storeAgentSetup(input: SetupInput): Promise<SetupResult> {
       console.error("[agent-setup] PDF generation failed:", err);
     }
 
-    await sendMandrillEmail({
+    await sendEmail({
       to: NOTIFY_EMAIL,
       subject: `${type.label} setup - ${businessName || buyerEmail}`,
       html:

@@ -83,7 +83,7 @@ export default function LoginPage() {
 
     // Our own route, not supabase.auth.resetPasswordForEmail - the difference is whose name is
     // on the email. Supabase's mailer sends as Supabase; /api/auth/reset-password mints the
-    // same recovery link and Mandrill delivers it as Apollo Claw, from a domain whose DKIM and
+    // same recovery link and our SMTP relay delivers it as Apollo Claw, from a domain whose DKIM and
     // SPF we control. Same link, same /reset-password landing, our envelope.
     setResetLoading(true);
     try {

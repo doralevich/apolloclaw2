@@ -9,7 +9,7 @@ import {
 } from "@/lib/credit-settings";
 import * as telegramChannel from "@/lib/channels/telegram";
 import { getChannelConfig } from "@/lib/channels/store";
-import { sendMandrillEmail } from "@/lib/email";
+import { sendEmail } from "@/lib/email";
 import { usd } from "@/lib/format";
 import { creditPackForCatalogKey, type CreditPack } from "@/lib/pricing/catalog";
 import { getStripe } from "@/lib/stripe/client";
@@ -170,7 +170,7 @@ async function warn(ctx: AgentContext, balance: number, autorechargeOffered: boo
     `threshold or switch it off from the same page.</p>`;
 
   for (const to of ownerEmails) {
-    await sendMandrillEmail({ to, subject: `${agentName} is low on credits (${usd(balance)} left)`, html });
+    await sendEmail({ to, subject: `${agentName} is low on credits (${usd(balance)} left)`, html });
   }
 
   // And in the chat app they actually use.
@@ -296,7 +296,7 @@ async function recharge(ctx: AgentContext, pack: CreditPack, balance: number): P
       `<p style="font-family:sans-serif;font-size:13px;color:#6b7280">` +
       `Auto-recharge is on for this agent. Turn it off or change the amount on the Credits page.</p>`;
     for (const to of ownerEmails) {
-      await sendMandrillEmail({ to, subject: `${agentName}: credits topped up automatically`, html });
+      await sendEmail({ to, subject: `${agentName}: credits topped up automatically`, html });
     }
     await sendTelegram(`💳 Auto-recharge - ${agentName}\nCharged ${usd(pack.amountCents * 10_000)} (balance was ${usd(balance)})`);
     return true;
@@ -328,7 +328,7 @@ async function recharge(ctx: AgentContext, pack: CreditPack, balance: number): P
         `auto-recharge back on from the same place.</p>` +
         `<p style="font-family:sans-serif;font-size:13px;color:#6b7280">Stripe said: ${reason}</p>`;
       for (const to of ownerEmails) {
-        await sendMandrillEmail({ to, subject: `Action needed: auto-recharge is off for ${agentName}`, html });
+        await sendEmail({ to, subject: `Action needed: auto-recharge is off for ${agentName}`, html });
       }
       await sendTelegram(`🚫 Auto-recharge disabled - ${agentName}\nAfter ${failures} failed charges: ${reason}`);
     }

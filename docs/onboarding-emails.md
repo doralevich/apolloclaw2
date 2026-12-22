@@ -11,7 +11,7 @@ only marketing-side sync.
 
 ## What this app still sends
 
-One email, from the Stripe webhook, through Mandrill, at the moment somebody pays:
+One email, from the Stripe webhook, over SMTP (lib/email.ts), at the moment somebody pays:
 
 > **Your ApolloClaw account is ready** — carries a set-your-password link.
 
