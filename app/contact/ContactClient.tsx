@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { trackEvent } from "@/lib/analytics";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const companySizeOptions = ["Just me", "2-5", "6-25", "26-100", "100+"];
@@ -64,6 +65,7 @@ export default function ContactClient() {
       });
       if (!res.ok) throw new Error(`Server error: ${res.status}`);
       setSubmitted(true);
+      trackEvent("generate_lead", { form_name: "contact" });
       toast.success("Message sent! We'll be in touch soon.");
     } catch {
       toast.error("Something went wrong. Please try again or email us directly.");

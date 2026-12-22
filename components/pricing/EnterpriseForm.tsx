@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 // "Contact us" on the Enterprise strip of /pricing: a button that opens a short form in place.
 // Posts to /api/enterprise-contact, which files the lead in Attio and pings David. Light, to sit
@@ -48,6 +49,7 @@ export function EnterpriseForm() {
         throw new Error(body?.error?.message || "That did not send. Please try again.");
       }
       setState("sent");
+      trackEvent("generate_lead", { form_name: "enterprise" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "That did not send. Please try again.");
       setState("idle");

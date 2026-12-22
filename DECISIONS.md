@@ -1171,3 +1171,15 @@ The copy half of the AEO brief (sections 3 and 4), on top of part 1.
 - **Dec 22, 2026: David confirmed the $5K figure stays** ("keep"), so PRICING_FAQ_ANSWER keeps
   its first sentence. Part 2 reached main as its own PR because #473 had been stacked on #472's
   branch and merged there, not into main.
+
+## GA4 lead events (Dec 22, 2026)
+
+- **`book_call_click`**: any link to cal.com, caught by one delegated listener
+  (components/BookCallTracking.tsx). public/hello.html is static and carries its own copy of the
+  tag, consent defaults and listener. A click is not a booking.
+- **`generate_lead`** with `form_name` = `contact`, `enterprise`, `chat` (the name and email form
+  in the bubble and on /demo) or `newsletter`, fired only after the server accepts the submission.
+- **Not counted:** /pre-call (emailed to people who already booked), /white-glove-onboarding
+  (already sold), /setup (post-sale) and /onboard (a checkout, not a lead form).
+- No personal data in event parameters. Events use the existing gtag shim and Consent Mode, so
+  visitors who have not accepted send cookieless pings only, as page views already do.

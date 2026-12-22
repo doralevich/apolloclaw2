@@ -320,5 +320,37 @@
       </div>
     </footer>
   </div>
+<!-- GA4 for this static page, which is served outside app/layout.tsx. Same measurement id and
+     same Consent Mode defaults as the layout: change one, change both. There is no banner here;
+     a choice made elsewhere on the site is replayed, otherwise analytics storage stays denied.
+     No personal data in event parameters. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-54RFVNJSSN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+  try {
+    if (localStorage.getItem('ac-cookie-consent') === 'accepted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-54RFVNJSSN');
+
+  function trackBookCall(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var link = e.target instanceof Element ? e.target.closest('a[href]') : null;
+    if (link && (link.hostname === 'cal.com' || link.hostname.endsWith('.cal.com'))) {
+      gtag('event', 'book_call_click');
+    }
+  }
+  document.addEventListener('click', trackBookCall, true);
+  document.addEventListener('auxclick', trackBookCall, true);
+</script>
 </body>
 </html>

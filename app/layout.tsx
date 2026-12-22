@@ -6,6 +6,7 @@ import RootShell from "@/components/layout/RootShell";
 import { Toaster } from "sonner";
 import PageViewTracker from "@/components/GoogleAnalytics";
 import CookieConsent from "@/components/CookieConsent";
+import BookCallTracking from "@/components/BookCallTracking";
 import { OG_IMAGES, ORG_ID, ORG_REF, PERSON_ID, PERSON_REF, CANONICAL_DESCRIPTION, DISAMBIGUATION } from "@/lib/seo";
 
 // The GA4 property the site actually reports into.
@@ -290,6 +291,7 @@ export default function RootLayout({
           gtag('config', '${GA_MEASUREMENT_ID}');
         `}</Script>
         <PageViewTracker />
+        <BookCallTracking />
         {/* CHAT_API_TOKEN travels from here to Donna, in both places she renders. Read in one
             spot so the value the browser sends and the value app/api/chat/route.ts checks are
             the same variable and cannot drift; unset, both sides go quiet together. */}
