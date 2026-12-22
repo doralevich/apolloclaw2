@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 // Donna's conversation, independent of where it is drawn.
 //
@@ -193,6 +194,7 @@ export function useDonnaChat(token: string) {
     const thanks = `Thanks ${name}! Got your info. What else can I help you with?`;
     try {
       const reply = await post(forServer, token);
+      if (reply.ok) trackEvent("generate_lead", { form_name: "chat" });
       // An empty answer here used to render as an empty bubble. Whatever went wrong, the
       // visitor handed over their details and is owed a reply to them.
       setMessages([...shown, { role: "assistant", content: reply.ok ? reply.text : thanks }]);

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { RED, TAN_INK } from "@/components/home/ui";
+import { trackEvent } from "@/lib/analytics";
 
 // Posts to /api/subscribe, which subscribes the address to the Sendy list "Apollo Claw: The AI Edge". This is
 // the real signup, not a placeholder. Lives in the footer as one compact row (David's call: the
@@ -26,6 +27,8 @@ export function NewsletterForm() {
       const data = await res.json();
       if (res.ok && data.success) {
         setStatus("success");
+        // Someone already on the list is not a new lead.
+        if (!data.alreadySubscribed) trackEvent("generate_lead", { form_name: "newsletter" });
         setEmail("");
       } else {
         setStatus("error");
