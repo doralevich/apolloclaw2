@@ -55,7 +55,7 @@ const process = [
   {
     phase: "First 15 Minutes",
     title: "Your Agent Is Built",
-    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, on its own private server. Connect your AMS and communication tools and it is set for your book of business and your agency's workflow. Every technical step is handled for you.",
+    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, private and secure from the start. Connect your AMS and communication tools and it is set for your book of business and your agency's workflow. Every technical step is handled for you.",
   },
   {
     phase: "Week 1",
@@ -135,10 +135,10 @@ export default function InsurancePage() {
             The Best Agencies Win on Follow-Up. Not Just Price.
           </h2>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
-            Renewals slip through because outreach starts too late. Quotes go cold because follow-up falls off after two attempts. Claims clients call constantly because nobody updated them.
+            The Insurance Agent handles renewal sequences, quote follow-up, claims updates and certificate requests, so your producers stay in front of buyers instead of behind on admin.
           </p>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "rgba(11,23,41,0.65)" }}>
-            The Insurance Agent handles all of it automatically: renewal sequences, quote follow-up, claims updates, certificate requests, so your producers stay in front of buyers instead of behind on admin.
+            Renewals slip through because outreach starts too late. Quotes go cold because follow-up falls off after two attempts. Claims clients call constantly because nobody updated them.
           </p>
         </div>
       </section>

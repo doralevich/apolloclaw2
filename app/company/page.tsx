@@ -207,7 +207,7 @@ export default function CompanyPage() {
                   first became usable with us. Each agent is built for one person, one division, or a whole
                   company or firm on a customized, controlled plan. It holds a compounding memory of that
                   person&apos;s or team&apos;s context and preferences, acts on its own across the tools they
-                  already use, and runs on a private server built to hold real business data. It is a
+                  already use, and keeps that data private and secure. It is a
                   different thing from a chat tool, an automation platform or an assistant service staffed by
                   people. It is software that knows who you are, acts before you ask, and works inside a
                   private environment that can handle your real business data.

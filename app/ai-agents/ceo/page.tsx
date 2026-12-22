@@ -69,7 +69,7 @@ const process = [
   {
     phase: "First 15 Minutes",
     title: "Your Bot Is Built",
-    desc: "Answer a short questionnaire and your custom bot is built online in about 15 minutes, on its own private server. Connect your inbox and calendar and it learns your communication style, with every technical step handled for you.",
+    desc: "Answer a short questionnaire and your custom bot is built online in about 15 minutes, private and secure from the start. Connect your inbox and calendar and it learns your communication style, with every technical step handled for you.",
   },
   {
     phase: "Week 1",
@@ -149,10 +149,10 @@ export default function CeoPage() {
             The Best CEOs Focus on What Only They Can Do
           </h2>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
-            Imagine walking into every day already briefed, every meeting already prepped, every follow-up already handled. Your team moves. Decisions get made. Nothing falls through.
+            The CEO Agent briefs you every morning, preps every meeting and handles every follow-up, across every system you use. Your team moves. Decisions get made. Nothing falls through.
           </p>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "rgba(11,23,41,0.65)" }}>
-            That is what a great executive assistant makes possible. The CEO Bot delivers that at a level no human EA can match, running 24 hours a day, across every system you use, without ever needing to be asked twice.
+            That is what a great executive assistant makes possible, and the CEO Agent does it 24 hours a day, without needing to be asked twice.
           </p>
         </div>
       </section>

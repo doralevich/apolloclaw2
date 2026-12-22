@@ -279,9 +279,9 @@ const READINESS: { label: string; done: boolean | "partial" }[] = [
   { label: "Incident response plan + breach-notification commitment", done: true },
   { label: "Data deletion (written runbook) + export on request", done: true },
   { label: "Encryption in transit and at rest, on both deployment layers", done: true },
-  { label: "Per-user data isolation (Postgres RLS) — verified live", done: true },
+  { label: "Per-user data isolation (Postgres RLS), verified live", done: true },
   { label: "Security headers, CSP, and per-IP rate limiting", done: true },
-  { label: "Payment security — card data handled entirely by Stripe", done: true },
+  { label: "Payment security: card data handled entirely by Stripe", done: true },
   { label: "MFA on every admin and infrastructure account", done: true },
   { label: "Enforced in-app admin second factor (TOTP / AAL2 step-up)", done: true },
   { label: "Secrets management + automated dependency & secret scanning", done: true },
@@ -298,7 +298,7 @@ export default function SecurityPage() {
         label="Security & Privacy"
         title="Security"
         titleAccent="You Can Verify"
-        description="Enterprise-grade protection, in plain language. Here is exactly how we protect your business."
+        description="Every agent is private and secure: encrypted, reserved for your business, with access only to the systems you connect and your approval before anything goes out. HIPAA-ready where the work needs it."
       />
       <div style={{ background: CREAM }}>
         <div className="container mx-auto max-w-7xl px-5 pt-8 md:px-8">
@@ -313,8 +313,8 @@ export default function SecurityPage() {
       <section style={{ background: CREAM }}>
         <div className="container mx-auto px-5 md:px-8 py-16 md:py-20 max-w-7xl">
           <SectionIntro kicker="[ Deployment ]" title="How Your Agent Actually Runs">
-            Every Apollo[Claw] agent lands on one of two infrastructures. Which one is a decision
-            you make at setup, not a black box you have to take our word for.
+            Your agent runs on a dedicated private virtual server reserved for you, or on a Mac Mini
+            in your own building. You choose at setup, and here is exactly what each one means.
           </SectionIntro>
           <div className="grid gap-6 md:grid-cols-2">
             <ScrollReveal delay={0}>
@@ -323,12 +323,12 @@ export default function SecurityPage() {
                 eyebrow="Cloud-Hosted"
                 title="A Dedicated Private Virtual Server"
                 points={[
-                  "One VPS per agent — never shared, multi-tenant compute",
+                  "One VPS per agent: dedicated compute, shared with no one",
                   "Full-volume LUKS2 disk encryption",
                   "Key-based SSH only; password authentication disabled",
                   "Firewall restricts inbound traffic to required ports only",
-                  "Public-facing only — webhooks and hosted assets. No client credentials live here",
-                  "Canceling stops the VPS first — nothing is destroyed until the retention window closes",
+                  "Public-facing only for webhooks and hosted assets. No client credentials live here",
+                  "Canceling stops the VPS first; nothing is destroyed until the retention window closes",
                 ]}
                 footer="Encrypted, isolated, and inspectable. Your IT team can verify every line of this with us on a call."
               />
@@ -340,11 +340,11 @@ export default function SecurityPage() {
                 title="A Dedicated Mac Mini in Your Building"
                 points={[
                   "One Mac mini, client-owned, assigned to you and no one else",
-                  "Full-disk encryption — FileVault, AES-128-XTS",
+                  "Full-disk encryption: FileVault, AES-128-XTS",
                   "Key-based SSH only; password authentication disabled",
-                  "Firewall in stealth mode — invisible to network probes",
+                  "Firewall in stealth mode, invisible to network probes",
                   "Credentials isolated on-device; never transmitted to the cloud",
-                  "No inbound access or VPN — outbound HTTPS only, to a named allowlist",
+                  "No inbound access or VPN: outbound HTTPS only, to a named allowlist",
                 ]}
                 footer="We hold physical access only during setup. After that, the device is entirely yours."
               />
@@ -433,7 +433,7 @@ export default function SecurityPage() {
         <div className="container mx-auto px-5 md:px-8 py-16 md:py-20 max-w-7xl">
           <SectionIntro kicker="[ Infrastructure ]" title="Built on Trusted Infrastructure">
             This is the infrastructure behind the Apollo[Claw] dashboard, billing, and account
-            data, not where your agent itself runs — see &ldquo;How Your Agent Actually
+            data, not where your agent itself runs; see &ldquo;How Your Agent Actually
             Runs&rdquo; above for that. Where we do host or manage a component, we build on
             providers the enterprise already trusts, each with its own mature security program
             and independent attestations.

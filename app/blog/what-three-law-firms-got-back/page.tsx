@@ -79,7 +79,7 @@ const firms = [
     title: "The Deal Team That Started From a Blank Page",
     paragraphs: [
       "A corporate practice handling mergers and acquisitions spends its weeks in due diligence, and due diligence means hundreds of documents per deal. Associates opened each one cold, categorized it by hand, and built the issues list from scratch. The work was careful and slow, and every deal timeline carried that slowness.",
-      "The agent now pre-processes the data room as documents land. It categorizes each file, flags the clauses and dates that match the firm's own diligence checklist, and hands the associate a starting point: a sorted set, a first issues list and the open questions. Every flag is a draft for an attorney to confirm, and the agent runs on a private server reserved for the firm, so the data room stays where the firm keeps it.",
+      "The agent now pre-processes the data room as documents land. It categorizes each file, flags the clauses and dates that match the firm's own diligence checklist, and hands the associate a starting point: a sorted set, a first issues list and the open questions. Every flag is a draft for an attorney to confirm, and the agent works in a private, secure environment reserved for the firm, so the data room stays where the firm keeps it.",
       "What came back: shorter deal timelines, because associates began each review with the sorting already done. The partner's phrase was that his associates now start from a starting point instead of a blank page.",
     ],
   },
@@ -198,8 +198,8 @@ export default function WhatThreeLawFirmsGotBackPost() {
             </h2>
             <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
               Each firm gave the agent one job, the one that was eating the most hours, and let it
-              earn the second. Each agent runs on a Mac Mini on the firm&apos;s network or on a private
-              virtual server reserved for the firm, connected to the practice system the firm already
+              earn the second. Each agent works in a private, secure environment reserved for the firm,
+              connected to the practice system the firm already
               uses, so client files stay where the firm keeps them. And in each case an attorney or
               paralegal approves what goes out. The agent drafts, sorts, flags and reminds; the firm
               decides.

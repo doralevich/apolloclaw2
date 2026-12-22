@@ -53,7 +53,7 @@ const data: PracticeAreaData = {
     { q: "Which languages can the agent handle?", a: "Any language the firm serves clients in. It is set up with the languages you choose at intake, and it keeps the client's language through checklists and updates. A paralegal who reads the language approves anything that goes out." },
     { q: "Does it fill USCIS forms?", a: "It prepares first drafts and supporting letters from the file for the attorney to review, and it keeps the checklist that feeds them. Filing, signatures and anything submitted to USCIS or a court stay with a licensed attorney." },
     { q: "Which case management systems does it connect to?", a: "Clio, MyCase, PracticePanther, Filevine and the major immigration platforms, plus Outlook or Google Workspace for email and calendar. Every engagement is scoped to your stack." },
-    { q: "Where does client information live?", a: "On a Mac Mini on your network or a private virtual server reserved for your firm, with least-privilege access to the systems you connect. Privilege is protected on every build, and your confidentiality rules sit on top." },
+    { q: "Where does client information live?", a: "In a private, secure environment reserved for your firm, with least-privilege access to the systems you connect. Privilege is protected on every build, and your confidentiality rules sit on top." },
   ],
   ctaHeading: "Built for Firms That Want the Checklist Complete and the Client Calm",
   ctaSub: "Bring your case types and your intake volume to a discovery call. We will show you which job the agent takes first.",

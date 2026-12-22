@@ -23,7 +23,7 @@ const uc = {
   title: "AI for",
   subtitle: "Professional Services Firms",
   description:
-    "When your product is your people's time, every hour spent on admin is an hour you cannot bill. Apollo[Claw] agents take the coordination, follow-up, and project overhead off your consultants and advisors so more of the week goes to client work.",
+    "Apollo[Claw] agents take the coordination, follow-up, and project overhead off your consultants and advisors, so more of the week goes to client work. When your product is your people's time, every hour spent on admin is an hour you cannot bill.",
   challenges: [
     "Senior people spending billable hours on scheduling and status updates",
     "Inbound inquiries sitting unanswered while the team is deep in delivery",

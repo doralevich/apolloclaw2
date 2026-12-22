@@ -55,7 +55,7 @@ const process = [
   {
     phase: "First 15 Minutes",
     title: "Your Agent Is Built",
-    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, on its own private server. Load your templates and standard positions, connect the tools your documents live in, and set the rules for what it drafts, reviews, and escalates. Every technical step is handled for you.",
+    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, private and secure from the start. Load your templates and standard positions, connect the tools your documents live in, and set the rules for what it drafts, reviews, and escalates. Every technical step is handled for you.",
   },
   {
     phase: "Week 1",
@@ -124,10 +124,10 @@ export default function LegalPage() {
             Good Lawyers Make Judgment Calls. Not First Drafts.
           </h2>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
-            Contracts sit in an inbox for a week. Every NDA starts from scratch. Nobody is quite sure what renews when. The routine drafting and review that fills the day is exactly the work that does not need a legal mind, only a legal template.
+            The Law Agent handles the routine legal production: drafting from your templates, redlining against your positions, and tracking every deadline, on schedule. Your team, or your counsel, shows up to review and decide, not to retype.
           </p>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "rgba(11,23,41,0.65)" }}>
-            The Law Agent handles that production, drafting from your templates, redlining against your positions, and tracking every deadline, on schedule. Your team, or your counsel, shows up to review and decide, not to retype.
+            Contracts sit in an inbox for a week. Every NDA starts from scratch. Nobody is quite sure what renews when. The routine drafting and review that fills the day is exactly the work that does not need a legal mind, only a legal template.
           </p>
         </div>
       </section>
