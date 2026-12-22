@@ -1144,3 +1144,30 @@ so the copy can be read on its own.
   FAQPage markup from the same text, and "Last updated" from _updatedAt, the same instant as
   dateModified and the sitemap lastmod. The two fields must be added to the post schema in the
   Sanity Studio, which is not in this repo.
+
+## AEO brief, part 2: private and secure instead of where it runs; answers first (Dec 22, 2026)
+
+The copy half of the AEO brief (sections 3 and 4), on top of part 1.
+
+- **Hosting words are off the marketing pages.** "Private server", "virtual server", "VPS" and
+  "Mac Mini" are gone from every public page except /security, which keeps the hardware for the
+  buyer who asks (its section now opens with the plain fact: a dedicated private virtual server,
+  or a Mac Mini in your own building, chosen at setup). In their place: "private and secure", and
+  "HIPAA-ready" or "built for HIPAA environments" on medical and law-firm pages. Nothing says
+  "compliant". The dashboard, /setup and admin keep their wording; they are the product, not
+  marketing.
+- **/compare/mac-mini-vs-private-virtual-server is gone**, 308 to /security, the one page the
+  brief keeps hardware on. It is out of the sitemap, page-dates, /llms.txt and the business page's
+  comparison links ("The Two Decisions Buyers Weigh" now).
+- **Answers first.** Where a section opened with a scene or the pain before saying what the agent
+  does, the "The X Agent handles..." sentence moved to the front: the CEO, CFO and Law Agents, and
+  insurance, law firms, medical and real estate. The private equity and professional services
+  heroes, the consultant-vs-in-house intro, the home hero subline ("We build private, secure AI
+  agents for businesses and law firms...") and /security's intro now lead with the answer too.
+- **FAQ markup** was checked on every page the brief names: each visible FAQ block has FAQPage
+  JSON-LD with the same words, built from the same data.
+- /security's nine em dashes are gone.
+
+- **Dec 22, 2026: David confirmed the $5K figure stays** ("keep"), so PRICING_FAQ_ANSWER keeps
+  its first sentence. Part 2 reached main as its own PR because #473 had been stacked on #472's
+  branch and merged there, not into main.

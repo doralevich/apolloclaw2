@@ -12,8 +12,8 @@ export function WhatWeDo() {
           <p className="font-body text-[clamp(1.125rem,1.5vw,1.3rem)] leading-[1.65]" style={{ color: TAN_INK }}>
             Apollo[Claw] creates customized, private, persistent agents, built for one person, a division, or a
             whole company or firm on a controlled plan. Each one holds a compounding memory of your context and
-            preferences, acts on its own across the tools you already use, and runs on a private server that can
-            hold your real business data.
+            preferences, acts on its own across the tools you already use, and keeps your real business data
+            private and secure.
           </p>
           <p className="font-body mt-5 text-[1.0625rem] leading-[1.65]" style={{ color: TAN_INK_MUTED }}>
             Chat tools reset, automation platforms leave the logic to you, and assistant services scale with

@@ -43,7 +43,7 @@ const team = PLANS_ON_SALE.find((p) => p.id === "team");
 export const metadata: Metadata = {
   title: { absolute: "Plans | Apollo Claw" },
   description:
-    "Apollo Claw plans for one agent, a small team or an executive bench: month to month, setup included, hosting and updates built in. Private servers on a call.",
+    "Apollo Claw plans for one agent, a small team or an executive bench: month to month, setup included, hosting and updates built in. Custom builds on a call.",
   alternates: { canonical: "https://apolloclaw.ai/pricing" },
   openGraph: {
     images: OG_IMAGES,
@@ -122,7 +122,7 @@ const FAQS = [
   },
   {
     q: "Do you build custom agents?",
-    a: "Yes. Custom corporate builds start with a call, are scoped with you, and can run on your own private server.",
+    a: "Yes. Custom corporate builds start with a call, are scoped with you, and are built private and secure for your organization.",
   },
   {
     q: "What happens after I sign up?",
@@ -267,12 +267,12 @@ export default function PricingPage() {
         <section className="mt-6 rounded-2xl border bg-white p-6 md:p-8" style={{ borderColor: RULE, boxShadow: "0 1px 2px rgba(26,26,26,0.04)" }}>
           <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
             <div>
-              <h2 className="font-heading text-[1.5rem] font-extrabold leading-tight">Custom Private Servers</h2>
+              <h2 className="font-heading text-[1.5rem] font-extrabold leading-tight">Custom Builds</h2>
               <p className="font-body mt-1.5 text-[1.125rem] font-semibold" style={{ color: INK }}>
                 Built upon your request.
               </p>
               <p className="font-body mt-2 text-[15px] leading-[1.55]" style={{ color: INK_MUTED }}>
-                Your own private server, scoped and built with you for a company, a firm or a division.
+                A private, secure build, scoped and built with you for a company, a firm or a division.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row md:flex-col md:w-52">

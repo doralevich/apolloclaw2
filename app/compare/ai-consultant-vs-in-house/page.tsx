@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "If we hire you, do we end up dependent on you?",
-    a: "The agent runs on hardware reserved for you, and every file that defines it is plain text you can read and change. If you leave, the agent stays. We would rather be the people you call for the next job than the people you cannot leave.",
+    a: "The agent is reserved for you, and every file that defines it is plain text you can read and change. If you leave, the agent stays. We would rather be the people you call for the next job than the people you cannot leave.",
   },
   {
     q: "Can our IT person work alongside you?",
@@ -74,7 +74,7 @@ const data: SeoLandingData = {
     title: "AI Consultant or Build It",
     titleAccent: "In House?",
     description:
-      "Somebody has to scope the job, set up the runtime, write the agent's files, connect the tools, rehearse it and train the team. The question is whether that somebody already works for you. Here is how the two routes compare for an owner-led business.",
+      "Bring in a consultant when you want an agent working this month and nobody on staff has the time to build it; build in house when you have an IT team with room on its roadmap. Either way, somebody scopes the job, sets up the runtime, connects the tools and trains the team.",
     cta: { label: "Book a Discovery Call", href: SCHEDULE_CONSULT_URL },
   },
   sections: [
@@ -100,7 +100,7 @@ const data: SeoLandingData = {
         { label: "Time to a useful agent", a: "Weeks to months, most of it learning the runtime and deciding scope.", b: "The first week for a scoped job: about 15 minutes to build online, then rehearsal and training." },
         { label: "Scope", a: "Often everything at once, which is how an agent ends up doing each job poorly.", b: "One job first, named rules, then the second and third jobs on a schedule." },
         { label: "The agent's files", a: "Written by whoever installed it, in whatever shape they chose.", b: "Written from your intake in your words, and yours to read and change." },
-        { label: "Where it runs", a: "Wherever your person put it. Often a laptop at first.", b: "A Mac Mini on your network or a private virtual server, encrypted and locked down from day one." },
+        { label: "Privacy and security", a: "Wherever your person put it. Often a laptop at first.", b: "Private and secure from day one: encrypted, locked down and reserved for your business." },
         { label: "Permissions and rules", a: "Decided as you go, usually after something goes out that should have been a draft.", b: "Decided before anything is connected, written down, and enforced by the runtime." },
         { label: "The first 30 days", a: "Whatever time your person has left over.", b: "Hands-on onboarding and co-training with every custom build, with support a message away after." },
         { label: "When something breaks", a: "Your person reads the logs, if they still work for you.", b: "We read the logs; it is the job." },

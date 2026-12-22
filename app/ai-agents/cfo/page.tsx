@@ -58,7 +58,7 @@ const process = [
   {
     phase: "First 15 Minutes",
     title: "Your Agent Is Built",
-    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, on its own private server. Connect your accounting and reporting tools and it is set for your close cycle and reporting cadence. Every technical step is handled for you.",
+    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, private and secure from the start. Connect your accounting and reporting tools and it is set for your close cycle and reporting cadence. Every technical step is handled for you.",
   },
   {
     phase: "Week 1",
@@ -138,10 +138,10 @@ export default function CfoPage() {
             The Best CFOs Drive Strategy. Not Spreadsheets.
           </h2>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
-            Your finance team is spending too much time producing information and not enough time acting on it. Monthly close drags. Board prep is a scramble. Cash visibility lags by days.
+            The CFO Agent handles the production work, reports, forecasts, reconciliations, deck assembly, automatically and on schedule. Your team shows up to review, not to build.
           </p>
           <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "rgba(11,23,41,0.65)" }}>
-            The CFO Agent handles the production work, reports, forecasts, reconciliations, deck assembly, automatically and on schedule. Your team shows up to review, not to build.
+            Your finance team is spending too much time producing information and not enough time acting on it. Monthly close drags. Board prep is a scramble. Cash visibility lags by days.
           </p>
         </div>
       </section>

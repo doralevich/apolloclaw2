@@ -13,7 +13,6 @@ const SITE = "https://apolloclaw.ai";
 const PAGES: [string, string][] = [
   ["/", "Custom AI agents built for your business: what Apollo Claw does and who it is for."],
   ["/ai-agent-for-business", "The category guide: what an AI agent for a business is, who it is for, where it runs and what it does on day one."],
-  ["/compare/mac-mini-vs-private-virtual-server", "Where the agent runs: a Mac Mini on your network compared with a private virtual server."],
   ["/compare/ai-agent-vs-chatbot", "A chatbot answers questions; an agent does the work. When each is the right buy."],
   ["/compare/ai-consultant-vs-in-house", "Hire a consultant or build in house: time to value, what you keep, and when each is right."],
   ["/how-it-works", "The four steps from a discovery call to an agent in production."],
@@ -32,7 +31,7 @@ const PAGES: [string, string][] = [
   ["/industries/real-estate", "AI for realtors and property managers: listing inquiries, leads and showings."],
   ["/industries/accounting-firms", "AI for accounting firms and CPAs: document collection and deadline reminders."],
   ["/use-cases", "Client results grouped by industry, and one page per job an agent does."],
-  ["/security", "How an agent runs: a private virtual server, or a Mac Mini on your network. Encryption, access and what we never see."],
+  ["/security", "How an agent stays private and secure: encryption, access, where it runs and what we never see."],
   ["/ai-consulting-long-island", "AI consulting for Long Island businesses, from Roslyn Heights, NY."],
   ["/ai-consulting-nyc", "AI consulting for New York City businesses."],
   ["/company", "David Oralevich and Apollo Claw."],
