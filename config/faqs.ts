@@ -347,8 +347,8 @@ export const REAL_ESTATE_FAQS: Faq[] = [
     a: "We connect to Follow Up Boss, kvCORE, BoomTown, HubSpot, Salesforce, and most major real estate CRMs. We also work with spreadsheet-based systems. Every engagement is scoped individually.",
   },
   {
-    q: "How fast does it follow up with a lead?",
-    a: "Within two minutes of a lead coming in, regardless of time of day. Speed to lead is one of the highest-leverage improvements most agents see immediately.",
+    q: "When does it follow up with a lead?",
+    a: "When a lead comes in, regardless of time of day. Speed to lead is one of the highest-leverage improvements most agents see immediately.",
   },
   {
     q: "Will it sound like me or like a robot?",
