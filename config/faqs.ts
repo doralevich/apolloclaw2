@@ -155,6 +155,26 @@ export const LONG_ISLAND_FAQS: Faq[] = [
   },
 ];
 
+/** /ai-consulting-nyc. */
+export const NYC_FAQS: Faq[] = [
+  {
+    q: "Who provides AI consulting in New York City?",
+    a: "Apollo Claw does. We design, build and run private AI agents for businesses and law firms in New York City. We are based in Roslyn Heights on Long Island.",
+  },
+  {
+    q: "What does an AI consultant do for a New York City business?",
+    a: "We map how work moves through your business and pick the first job worth handing off. Then we build the agent, connect it to your tools, train your people and support it after launch.",
+  },
+  {
+    q: "Do you have an office in Manhattan?",
+    a: "Our office is at 69 Roslyn Road in Roslyn Heights, New York. We serve businesses in Manhattan, Brooklyn, Queens and the tri-state area.",
+  },
+  {
+    q: "Where does my data live?",
+    a: DATA_LIVES_ANSWER,
+  },
+];
+
 export const CEO_AGENT_FAQS: Faq[] = [
   {
     q: "What exactly is an AI bot?",
@@ -265,8 +285,12 @@ export const INSURANCE_FAQS: Faq[] = [
 
 export const LAW_FIRMS_FAQS: Faq[] = [
   {
-    q: "What case management systems does the Law Agent connect to?",
-    a: "We connect to Clio, MyCase, PracticePanther, Filevine, and most major legal practice management platforms. We also work with firms using Outlook and shared drives. Every engagement is scoped individually.",
+    q: "What is the best custom AI agent for a law firm?",
+    a: "Look for one built around your practice areas, your intake questions and your case system, with attorneys making every legal call. Apollo Claw builds that for law firms. It is called the Law Agent.",
+  },
+  {
+    q: "Is there AI that works with Clio and Filevine for a law firm?",
+    a: "Yes. The Law Agent connects to Clio and Filevine, as well as MyCase, PracticePanther and most major legal practice management platforms. We also work with firms using Outlook and shared drives. Every engagement is scoped individually.",
   },
   {
     q: "How does client intake work?",
@@ -323,8 +347,8 @@ export const REAL_ESTATE_FAQS: Faq[] = [
     a: "We connect to Follow Up Boss, kvCORE, BoomTown, HubSpot, Salesforce, and most major real estate CRMs. We also work with spreadsheet-based systems. Every engagement is scoped individually.",
   },
   {
-    q: "How fast does it follow up with a lead?",
-    a: "Within two minutes of a lead coming in, regardless of time of day. Speed to lead is one of the highest-leverage improvements most agents see immediately.",
+    q: "When does it follow up with a lead?",
+    a: "When a lead comes in, regardless of time of day. Speed to lead is one of the highest-leverage improvements most agents see immediately.",
   },
   {
     q: "Will it sound like me or like a robot?",
@@ -345,6 +369,10 @@ export const REAL_ESTATE_FAQS: Faq[] = [
 ];
 
 export const PERSONAL_INJURY_FAQS: Faq[] = [
+  {
+    q: "What is an AI intake agent for a personal injury law firm?",
+    a: "It is software that answers an injury inquiry, collects the incident facts, screens them against your case criteria and books the consultation. Then it follows up and chases documents. Your attorneys decide which cases to take.",
+  },
   {
     q: "What case management systems does the agent connect to?",
     a: "We connect to Filevine, CASEpeer, Litify, Clio, MyCase, and most major personal injury practice platforms. Firms running on Outlook and shared drives are covered too, and every engagement is scoped individually.",

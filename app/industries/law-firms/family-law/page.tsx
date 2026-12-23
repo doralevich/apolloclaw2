@@ -8,14 +8,14 @@ import { agentOgImages } from "@/lib/seo";
 const URL = "https://apolloclaw.ai/industries/law-firms/family-law";
 
 export const metadata: Metadata = {
-  title: { absolute: "AI Agent for Family Law Firms | Apollo Claw" },
+  title: { absolute: "AI for Family Law Firms: Intake and Deadlines | Apollo Claw" },
   description:
-    "An AI agent for family law firms: sensitive intake screened within minutes, financial disclosures chased, hearing dates tracked and clients kept informed.",
+    "AI for family law firms that handles client intake and deadlines: inquiries screened, disclosures chased, hearing dates tracked and clients kept informed.",
   alternates: { canonical: URL },
   openGraph: {
     images: agentOgImages("legal"),
-    title: "AI Agent for Family Law Firms | Apollo Claw",
-    description: "Sensitive intake screened within minutes, disclosures chased, hearing dates tracked, clients kept informed.",
+    title: "AI for Family Law Firms: Intake and Deadlines | Apollo Claw",
+    description: "AI for family law firms that handles client intake and deadlines: inquiries screened, disclosures chased, hearing dates tracked and clients kept informed.",
     url: URL,
     type: "website",
   },
@@ -28,7 +28,7 @@ const data: PracticeAreaData = {
   badge: "Apollo[Claw] Family Law Edition",
   title: <>Every Call Answered.<br />Every Date Kept.</>,
   punch: "The Law Agent, set up for divorce, custody and support matters.",
-  sub: "Apollo Claw's Law Agent for family law answers every inquiry with care the moment it arrives, screens it against your criteria, collects the disclosures, tracks every hearing and mediation date, and keeps anxious clients informed between them.",
+  sub: "AI for a family law firm should handle client intake and keep every date in view. Apollo Claw's Law Agent does both. It answers inquiries with care, screens them against your criteria and books the consultation. It tracks hearings, mediation and response dates, chases disclosures and drafts client updates for approval.",
   painsKicker: "The Family Law Problem",
   painsHeading: "Family Law Is Won on Responsiveness and Lost in the Paperwork",
   painsIntro:
@@ -49,7 +49,21 @@ const data: PracticeAreaData = {
     { title: "Client Updates, Drafted for Approval", desc: "A status update per active matter on the cadence you choose, in your voice, from what changed in the file. A paralegal approves each one; clients hear from you before they have to ask." },
     { title: "Time Captured Before It Fades", desc: "An end-of-day prompt listing the matters each timekeeper touched, so the calls and emails of a custody week are billed rather than forgotten." },
   ],
+  workflow: {
+    heading: "Client Intake and Deadlines, Step by Step",
+    intro: "How one family matter moves from first call to the court date.",
+    steps: [
+      { title: "First Contact", desc: "A call, form or message arrives. The agent replies in a tone you approve and gathers the basics." },
+      { title: "Urgency Check", desc: "A request such as an order of protection goes to a person at once." },
+      { title: "Screen and Book", desc: "The agent collects the names on both sides, prompts your conflict check and books the consultation." },
+      { title: "Disclosures", desc: "A checklist from your templates goes to the client. Missing items are chased on your schedule." },
+      { title: "Deadlines", desc: "Hearings, conferences, mediation and response dates are read from your practice system into a morning brief for each attorney." },
+      { title: "Updates", desc: "The agent drafts a status note from what changed. A paralegal approves it." },
+    ],
+  },
   faqs: [
+    { q: "How does AI handle client intake for a family law firm?", a: "The agent answers the inquiry, gathers the basics, flags urgency, screens against your criteria and books a consultation. It collects both parties' names for your conflict check. It gives no advice." },
+    { q: "Can AI track family law deadlines?", a: "Yes. The agent reads hearing, mediation and response dates from your practice system and sends each attorney a morning brief with early alerts. It reminds. Your attorneys still own the calendar." },
     { q: "Can the agent handle a caller who is upset or in danger?", a: "It is set up to recognize urgency, such as a request for an order of protection, and to route that caller to a person at once. For everything else it listens, gathers the basics in a calm tone you approve, and books a consultation. It gives no advice." },
     { q: "Does it see the whole file?", a: "Only what you connect it to and only with the permissions you grant. Many family firms start with intake and the calendar, and connect the document system once they have watched it work for a month." },
     { q: "Which practice systems does it connect to?", a: "Clio, MyCase, PracticePanther, Filevine, Smokeball and most major platforms, plus Outlook or Google Workspace for email and calendar. Every engagement is scoped to your stack." },

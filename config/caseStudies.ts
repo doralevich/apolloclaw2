@@ -87,7 +87,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "/industries/real-estate",
     sector: "Residential",
     result: "Lead conversion from 12% to over 20%.",
-    quote: "I was losing leads because I couldn't follow up fast enough. The Real Estate Agent follows up within two minutes of an inquiry, qualifies the buyer, and schedules the showing. I went from converting 12% of leads to over 20% in the first month.",
+    quote: "I was losing leads because I couldn't follow up fast enough. The Real Estate Agent follows up, qualifies the buyer, and schedules the showing. I went from converting 12% of leads to over 20% in the first month.",
     role: "Licensed Real Estate Agent",
     detail: "Boutique residential brokerage, Northeast",
   },

@@ -6,6 +6,7 @@ import AgentHero from "@/components/AgentHero";
 import { CaseStudiesSection } from "@/components/CaseStudiesSection";
 import { LAW_CLUSTER } from "@/components/PracticeAreaPage";
 import PageDates from "@/components/PageDates";
+import WorkflowSteps from "@/components/WorkflowSteps";
 import { LAW_FIRMS_FAQS, faqEntities } from "@/config/faqs";
 
 // The day this page's words last changed. Drives the WebPage dateModified and the visible
@@ -17,17 +18,17 @@ const UPDATED = pageDate("/industries/law-firms");
 const RESULTS_POST = "/blog/what-three-law-firms-got-back";
 
 export const metadata: Metadata = {
-  title: { absolute: "Law Agent | AI for Law Firms & Attorneys | Apollo Claw" },
+  title: { absolute: "Custom AI Agent for Law Firms: Clio, Filevine | Apollo Claw" },
   description:
-    "The Law Agent handles client intake, case follow-ups, deadline tracking and billing reminders for law firms, so attorneys spend their hours on billable work.",
+    "A custom AI agent for law firms that works with Clio, Filevine and other practice systems: client intake, deadlines, client updates and billing prompts.",
   alternates: {
     canonical: "https://apolloclaw.ai/industries/law-firms",
   },
   openGraph: {
     images: agentOgImages("legal"),
-    title: "AI for Law Firms | Client Intake & Case Follow-Up Automation | Apollo Claw",
+    title: "Custom AI Agent for Law Firms: Clio, Filevine | Apollo Claw",
     description:
-      "The Law Agent automates client intake, deadline tracking, document summaries, and billing follow-up so your attorneys focus on billable work, not admin.",
+      "A custom AI agent for law firms that works with Clio, Filevine and other practice systems: client intake, deadlines, client updates and billing prompts.",
     url: "https://apolloclaw.ai/industries/law-firms",
     type: "website",
   },
@@ -137,7 +138,7 @@ export default function LegalPage() {
         badge="Apollo[Claw] Law Edition"
         title={<>Bill More Hours.<br />Miss Zero Deadlines.</>}
         punch="The Law Agent. More Than AI. Your Firm's Operating System."
-        sub="The Law Agent handles client intake, deadline tracking, document summaries, and client communication so your attorneys stay focused on billable work."
+        sub="The best custom AI agent for a law firm is built around your practice areas, your intake and your case system. Apollo Claw builds that agent. It works with Clio, Filevine and other practice systems, and it handles client intake, deadlines, document summaries and client updates."
       />
 
       {/* Value Prop */}
@@ -171,6 +172,12 @@ export default function LegalPage() {
                 See how our AI intake specialist for injury law handles intake and case management.
               </a>
             </p>
+            <p className="font-body text-base leading-relaxed mt-3" style={{ color: "rgba(11,23,41,0.75)" }}>
+              Firm in New York City?{" "}
+              <a href="/ai-consulting-nyc" className="font-bold underline underline-offset-4" style={{ color: RED }}>
+                See our AI consulting for New York City.
+              </a>
+            </p>
           </div>
         </div>
       </section>
@@ -195,6 +202,20 @@ export default function LegalPage() {
           </div>
         </div>
       </section>
+
+      <WorkflowSteps
+        background={CREAM2}
+        heading="How One Matter Moves Through the Law Agent"
+        intro="From first inquiry to captured time. Your attorneys make every legal call."
+        steps={[
+          { title: "An Inquiry Arrives", desc: "It comes in by intake form, website or email. The agent pre-screens it for your practice areas and collects the key facts." },
+          { title: "The Right Attorney Gets a Summary", desc: "A qualified prospect is routed with a summary already written. The agent prompts your conflict check before the consultation is booked." },
+          { title: "Documents Get Chased", desc: "The agent requests what the matter needs, tracks what arrives and follows up on what is missing." },
+          { title: "Dates Stay in View", desc: "Court dates and filing deadlines are tracked, with alerts early enough to act. Attorneys still own the calendar." },
+          { title: "Clients Hear From You", desc: "Status updates are drafted from what changed. Your team approves what goes out." },
+          { title: "Time Gets Captured", desc: "An end-of-day prompt lists the matters each timekeeper touched." },
+        ]}
+      />
 
       {/* Process */}
       <section style={{ background: CREAM }} className="py-20">

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     images: agentOgImages("realestate"),
     title: "AI Follow-Up for Realtors | Client Communication & Lead Automation",
     description:
-      "AI client communication and follow-up for real estate agents. Responds to leads in under 2 minutes, manages your CRM, and coordinates showings automatically.",
+      "AI client communication and follow-up for real estate agents. Responds to leads, manages your CRM, and coordinates showings automatically.",
     url: "https://apolloclaw.ai/industries/real-estate",
     type: "website",
   },
@@ -72,7 +72,7 @@ const process = [
 const testimonials = [
   {
     industry: "Residential",
-    quote: "I was losing leads because I couldn't follow up fast enough. The Real Estate Agent follows up within two minutes of an inquiry, qualifies the buyer, and schedules the showing. I went from converting 12% of leads to over 20% in the first month.",
+    quote: "I was losing leads because I couldn't follow up fast enough. The Real Estate Agent follows up, qualifies the buyer, and schedules the showing. I went from converting 12% of leads to over 20% in the first month.",
     role: "Licensed Real Estate Agent",
     detail: "Boutique residential brokerage, Northeast",
   },
