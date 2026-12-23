@@ -214,7 +214,7 @@ export default function Footer() {
               </a>
               <div className="mt-4" />
               <a
-                href="https://www.linkedin.com/company/apolloclaw/"
+                href="https://www.linkedin.com/company/apollo-claw/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center"

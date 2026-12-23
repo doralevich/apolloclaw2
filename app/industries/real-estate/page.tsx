@@ -72,7 +72,7 @@ const process = [
 const testimonials = [
   {
     industry: "Residential",
-    quote: "I was losing leads because I couldn't follow up fast enough. The Real Estate Agent follows up, qualifies the buyer, and schedules the showing. I went from converting 12% of leads to over 20% in the first month.",
+    quote: "I was losing leads because I couldn't follow up fast enough. The Real Estate Agent follows up, qualifies the buyer, and schedules the showing.",
     role: "Licensed Real Estate Agent",
     detail: "Boutique residential brokerage, Northeast",
   },

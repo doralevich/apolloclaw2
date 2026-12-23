@@ -19,9 +19,11 @@ export function CaseStudyCard({ study: c }: { study: CaseStudy }) {
           </span>
         )}
       </span>
-      <p className="font-display mb-4 text-base font-bold" style={{ color: NAVY }}>
-        {c.result}
-      </p>
+      {c.result && (
+        <p className="font-display mb-4 text-base font-bold" style={{ color: NAVY }}>
+          {c.result}
+        </p>
+      )}
       <p className="font-body mb-6 flex-1 text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.65)" }}>
         {/* A client quote gets quotation marks; an example scenario is a description. */}
         {c.example ? c.quote : <>&ldquo;{c.quote}&rdquo;</>}
