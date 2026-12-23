@@ -171,7 +171,7 @@ const jsonLd = {
       // their URLs are confirmed live; none can be checked from the build environment, and
       // LinkedIn refuses automated requests, so its 404 to curl is not proof either way.
       sameAs: [
-        "https://www.linkedin.com/company/apolloclaw/",
+        "https://www.linkedin.com/company/apollo-claw/",
         "https://www.crunchbase.com/organization/apollo-claw",
         "https://designsbydaveo.com",
       ],
