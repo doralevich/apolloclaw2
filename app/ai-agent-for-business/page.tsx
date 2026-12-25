@@ -1,6 +1,7 @@
 import { pageDate } from "@/lib/page-dates";
 import PricingAnswer from "@/components/PricingAnswer";
 import type { Metadata } from "next";
+import { LEGAL_COMPARISONS } from "@/components/LegalCompare";
 import SeoLanding, { type SeoLandingData } from "@/components/SeoLanding";
 import PageDates from "@/components/PageDates";
 import { OG_IMAGES, ORG_REF } from "@/lib/seo";
@@ -121,12 +122,13 @@ const data: SeoLandingData = {
     {
       type: "links",
       kicker: "Compare",
-      heading: "The Two Decisions Buyers",
+      heading: "The Decisions Buyers",
       headingAccent: "Weigh",
       intro: "Each one gets its own page, with the honest cases for the other side.",
       links: [
         { label: "AI Agent vs Chatbot", desc: "One answers questions. The other does the work. When a chatbot is enough.", href: "/compare/ai-agent-vs-chatbot" },
         { label: "AI Consultant vs In House", desc: "Time to value, what you keep, and when building it yourself is the right call.", href: "/compare/ai-consultant-vs-in-house" },
+        ...LEGAL_COMPARISONS,
       ],
     },
     {

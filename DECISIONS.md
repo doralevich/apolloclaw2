@@ -417,6 +417,23 @@ components/SeoLanding.tsx gained three section types for this: `compare` (a two-
 `faq` (details and summary, with the FAQPage node built from the same list) and `links` (hub
 cards). Any later landing page can use them.
 
+## Comparing ourselves with a named product (Dec 25, 2026)
+
+David asked for pages on Harvey and LexisNexis: /compare/harvey-alternative-for-law-firms and
+/compare/lexis-ai-vs-ai-agent-for-law-firms, the first pages that name another product.
+Both are components/LegalCompare.tsx plus their own facts. Rules for these and any page like them:
+
+- **Say what the other product is for, from its own website**, with links and the month it was
+  checked. Never say what it lacks: we cannot verify that and it goes out of date.
+- **No prices on either side.** Third-party figures for Harvey ($1,200 a seat, 25-seat minimums)
+  disagree with Harvey's own pages, which say several hundred dollars a user and welcome small firms.
+- Say when the other product is the right choice, and that we are independent of it.
+- Recheck the facts when a page is next edited. These products change quickly. Lexis+ AI is now sold
+  as Lexis+ with Protégé; the page uses both names because people still search for the first.
+- SeoLanding gained `heroNode` (a page's own hero) and `note` (small print under a table).
+- **On phones the comparison table puts both columns on screen**, each row's label over its two
+  answers. It used to scroll sideways, which hid our column on every comparison page.
+
 ## The legal cluster under the law firms hub (Oct 19, 2026)
 
 Group 3 of the SEO brief's follow-up. /industries/law-firms is the hub, and four practice pages

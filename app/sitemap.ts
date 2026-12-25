@@ -70,6 +70,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // The comparison pages under the pillar (Oct 19 2026).
     { path: "/compare/ai-agent-vs-chatbot",                priority: 0.7, changed: "2026-10-19" },
     { path: "/compare/ai-consultant-vs-in-house",          priority: 0.7, changed: "2026-10-19" },
+    { path: "/compare/harvey-alternative-for-law-firms", priority: 0.8, changed: "2026-12-25" },
+    { path: "/compare/lexis-ai-vs-ai-agent-for-law-firms", priority: 0.8, changed: "2026-12-25" },
     { path: "/ai-consulting-long-island",     priority: 0.8, changed: "2026-10-27" },
     { path: "/ai-consulting-nyc",             priority: 0.8, changed: "2026-09-22" },
     { path: "/contact",      priority: 0.7, changed: "2026-09-21" },
