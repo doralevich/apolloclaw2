@@ -1008,6 +1008,15 @@ David: "trim the industry ones too, make them the same format" as the CEO Agent.
   endpoint still accepts a key from a tab opened earlier, and the team email, CRM note and Attio
   note list it only when one was sent.
 
+## A Careers page (Dec 25, 2026)
+
+David: "Let's add a careers page", with three positions: AI Agent Engineer, Client Onboarding Lead and
+Business Development. They are listed as open because David confirmed being ready to interview and hire
+for them. Take a role down when it is filled. Location, hours and pay are not on the page because David
+has not given them; pay ranges are due before it goes live, since New York's pay disclosure law may
+apply. JobPosting markup waits for a location. Applications go to hello@apolloclaw.ai. Linked in the
+footer under Company.
+
 ## No pricing on any public page (Nov 12, 2026)
 
 David: "I don't want to show any pricing anywhere." This reverses the Oct 4 decision (plans priced
@@ -1334,11 +1343,11 @@ page has one line and a link (components/FaqLink.tsx) to its group on /faq, whic
 every one of those questions. This replaces the Oct 27 rule that those pages show their own list.
 Pages for one agent, one industry or one comparison keep theirs.
 
-## A Careers page (Dec 25, 2026)
+## No agent price on marketing pages (Dec 25, 2026)
 
-David: "Let's add a careers page", with three positions: AI Agent Engineer, Client Onboarding Lead and
-Business Development. They are listed as open because David confirmed being ready to interview and hire
-for them. Take a role down when it is filled. Location, hours and pay are not on the page because David
-has not given them; pay ranges are due before it goes live, since New York's pay disclosure law may
-apply. JobPosting markup waits for a location. Applications go to hello@apolloclaw.ai. Linked in the
-footer under Company.
+David: "Cost is OK in general, but not the cost of agents." This reverses the Dec 22 decision to
+keep the $5K figure. PRICING_FAQ_ANSWER, components/PricingAnswer.tsx and every "What does it
+cost?" question about our agents are gone, from the pages, /faq and the FAQ JSON-LD, along with the
+cost starter on /demo and the cost mentions in two meta descriptions and on the CFO Agent page.
+Marketing and content pages state no agent price. General cost topics stay. /pricing, plan data,
+checkout, billing, Stripe and the signed-in app are unchanged.

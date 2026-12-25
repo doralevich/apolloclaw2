@@ -1,5 +1,4 @@
 import { pageDate } from "@/lib/page-dates";
-import PricingAnswer from "@/components/PricingAnswer";
 import type { Metadata } from "next";
 import { LEGAL_COMPARISONS } from "@/components/LegalCompare";
 import SeoLanding, { type SeoLandingData } from "@/components/SeoLanding";
@@ -161,7 +160,6 @@ export default function AiAgentForBusinessPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageDates url={URL} name="AI Agents for Business" dateModified={UPDATED} />
       <SeoLanding data={data} />
-      <PricingAnswer />
     </>
   );
 }
