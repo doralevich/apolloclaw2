@@ -5,7 +5,6 @@
 // The answers follow the site's copy rules (positive framing, no em dashes, no "actually" or
 // "new"); rewritten to them Oct 4 2026. Setup time is one answer everywhere: SETUP_TIME_ANSWER.
 
-
 export type Faq = { q: string; a: string };
 
 /** The one answer to "how long does setup take?", everywhere (David, Dec 25 2026: no

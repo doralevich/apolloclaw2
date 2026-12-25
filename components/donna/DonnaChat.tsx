@@ -18,7 +18,7 @@ import { useDonnaChat } from "@/components/donna/useDonnaChat";
 const RED = "#E8342A";
 
 /**
- * Three ways in, for the visitor who opens a chat and has nothing ready.
+ * Two ways in, for the visitor who opens a chat and has nothing ready.
  *
  * They fill the composer rather than sending - the difference matters here, because a stranger's
  * first message to a company should be one they chose to send, and a starter they can edit first
@@ -26,7 +26,6 @@ const RED = "#E8342A";
  */
 const STARTERS = [
   "What could an AI agent actually do for my business?",
-  "Which tools does an agent connect to?",
   "I run a small team. Where would you start?",
 ];
 
