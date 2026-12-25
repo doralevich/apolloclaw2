@@ -1227,6 +1227,9 @@ home page was about 1,100 words and 19 cards with one large image. It is now und
   with a pause button. Visitors who ask for reduced motion press play themselves.
 - **Agents:** large robots on their own brand colours, one short line each. A swipeable row on
   phones. The tenth tile, "Your Agent", goes to /create-an-agent.
+- **Robot files:** the home page uses public/agents/robots/*.webp, made from David's full-size
+  originals in Google Drive (Apollo Claw, one folder per agent). The small PNGs in
+  public/agents/mascots stay: customers' agents save those paths as their avatars.
 - **Results:** three outcomes, using figures the four stories already carried.
 - **Blog:** picture, title and date. **Close:** a red band with the thumbs-up robot.
 - **What came off** has a page of its own: the steps on /how-it-works, the questions and their

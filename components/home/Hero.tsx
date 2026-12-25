@@ -40,12 +40,12 @@ export function Hero() {
             <Bracket side="right" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/agents/mascots/ceo.png"
+              src="/agents/robots/ceo.webp"
               alt="An Apollo Claw agent, a white and red robot standing with its arms crossed"
-              width={240}
-              height={520}
+              width={450}
+              height={975}
               fetchPriority="high"
-              className="relative h-[360px] w-auto md:h-[clamp(420px,42vw,540px)]"
+              className="relative h-[420px] w-auto md:h-[clamp(440px,46vw,620px)]"
             />
           </div>
         </div>
