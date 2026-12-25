@@ -143,15 +143,15 @@ export default function CreateAnAgentPage() {
               href={SCHEDULE_CONSULT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center font-bold uppercase transition-all hover:brightness-110"
-              style={{ background: "#D72B2B", color: "#fff", fontSize: 13, letterSpacing: "0.1em", padding: "14px 30px", borderRadius: 4, textDecoration: "none", boxShadow: "0 8px 24px rgba(215,43,43,0.28)" }}
+              className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110"
+              style={{ background: "#D72B2B", color: "#fff", fontSize: 15, padding: "14px 30px", borderRadius: 8, textDecoration: "none" }}
             >
               Book a Discovery Call
             </a>
             <Link
               href="/onboard"
-              className="inline-flex items-center justify-center font-bold uppercase transition-all hover:bg-foreground/5"
-              style={{ background: "transparent", color: "#1A1A1A", fontSize: 13, letterSpacing: "0.1em", padding: "14px 30px", borderRadius: 4, textDecoration: "none", border: "1px solid rgba(26,26,26,0.25)" }}
+              className="inline-flex items-center justify-center font-bold transition-all hover:bg-foreground/5"
+              style={{ background: "transparent", color: "#1A1A1A", fontSize: 15, padding: "14px 30px", borderRadius: 8, textDecoration: "none", border: "1px solid rgba(26,26,26,0.25)" }}
             >
               Start now
             </Link>
@@ -309,8 +309,8 @@ export default function CreateAnAgentPage() {
                     href={SCHEDULE_CONSULT_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-8 flex w-full items-center justify-center font-bold uppercase transition-all hover:brightness-110"
-                    style={{ background: "#D72B2B", color: "#fff", fontSize: 13, letterSpacing: "0.08em", padding: "14px 28px", borderRadius: 4, textDecoration: "none", boxShadow: "0 8px 24px rgba(215,43,43,0.28)" }}
+                    className="mt-8 flex w-full items-center justify-center font-bold transition-all hover:brightness-110"
+                    style={{ background: "#D72B2B", color: "#fff", fontSize: 15, padding: "14px 28px", borderRadius: 8, textDecoration: "none" }}
                   >
                     Book a discovery call
                   </a>

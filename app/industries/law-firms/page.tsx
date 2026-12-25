@@ -289,8 +289,8 @@ export default function LegalPage() {
           <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "rgba(11,23,41,0.65)" }}>
             Every Law Agent deployment is set up around your firm. Book a discovery call and we will scope yours with you.
           </p>
-          <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-bold uppercase transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 13, letterSpacing: "0.1em", padding: "14px 32px", borderRadius: 4, textDecoration: "none", boxShadow: "0 8px 24px rgba(215,43,43,0.35)" }}>
-            Schedule Your Consultation
+          <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 15, padding: "14px 32px", borderRadius: 8, textDecoration: "none" }}>
+            Book a Discovery Call
           </a>
         </div>
       </section>

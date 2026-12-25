@@ -226,16 +226,14 @@ function Button({
     alignItems: "center",
     justifyContent: "center",
     fontWeight: 700,
-    fontSize: 12.5,
-    letterSpacing: "0.08em",
-    textTransform: "uppercase",
-    padding: "13px 26px",
-    borderRadius: 4,
+    fontSize: 15,
+    padding: "14px 30px",
+    borderRadius: 8,
     textDecoration: "none",
   };
   const style: React.CSSProperties =
     variant === "primary"
-      ? { ...base, background: RED, color: "#ffffff", boxShadow: "0 6px 18px rgba(215,43,43,0.28)" }
+      ? { ...base, background: RED, color: "#ffffff" }
       : { ...base, background: "transparent", color: INK, border: `1px solid rgba(0,0,0,0.25)` };
   return (
     <a

@@ -17,8 +17,8 @@ export function FinalCta() {
             href={SCHEDULE_CONSULT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center justify-center whitespace-nowrap rounded-[8px] bg-white px-7 py-4 text-[14px] font-bold tracking-[0.02em] transition-opacity hover:opacity-90"
-            style={{ color: "#0B1729" }}
+            className="mt-8 inline-flex items-center justify-center whitespace-nowrap rounded-[8px] px-8 py-4 text-[17px] font-bold text-white transition-opacity hover:opacity-90"
+            style={{ background: "#0B1729" }}
           >
             Book a Discovery Call
           </a>

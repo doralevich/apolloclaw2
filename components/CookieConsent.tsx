@@ -87,7 +87,7 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={() => decide("declined")}
-            className="font-mono rounded-[6px] border px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.08em] transition-colors hover:bg-white/[0.06]"
+            className="font-body rounded-[8px] border px-5 py-2.5 text-[14px] font-bold transition-colors hover:bg-white/[0.06]"
             style={{ borderColor: "rgba(245,246,248,0.2)", color: PAPER }}
           >
             Decline
@@ -95,7 +95,7 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={() => decide("accepted")}
-            className="font-mono rounded-[6px] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.08em] text-white transition-all hover:brightness-110"
+            className="font-body rounded-[8px] px-5 py-2.5 text-[14px] font-bold text-white transition-all hover:brightness-110"
             style={{ background: RED }}
           >
             Accept

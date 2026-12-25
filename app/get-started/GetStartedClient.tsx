@@ -23,7 +23,7 @@ export default function GetStartedClient() {
             className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground shadow-sm shadow-primary/25 transition-shadow hover:shadow-md hover:shadow-primary/30"
           >
             <CalendarClock className="w-4 h-4" />
-            Schedule Your Consultation
+            Book a Discovery Call
           </a>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
