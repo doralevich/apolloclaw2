@@ -99,7 +99,7 @@ const data: SeoLandingData = {
       heading: "From a Conversation to an Agent at",
       headingAccent: "Work",
       steps: [
-        { title: "A Discovery Call", desc: "Forty-five minutes on how your week runs and where the time goes. Free, and the scope comes out of it." },
+        { title: "A Discovery Call", desc: "Thirty minutes to an hour on how your week runs and where the time goes. Free, and the scope comes out of it." },
         { title: "The Questionnaire", desc: "Your business, people, tools, voice and the job the agent should own first." },
         { title: "The Build", desc: "We build it around those answers, private and secure. Tools connected through their own permissions." },
         { title: "Rehearsal and Training", desc: "Real scenarios from your business before go-live, then hands-on onboarding with every custom build, with support a message away." },

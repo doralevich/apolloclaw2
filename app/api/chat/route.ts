@@ -17,7 +17,7 @@ LEAD CAPTURE - CRITICAL:
 - Once you see [LEAD: name, email] in the conversation:
   1. Acknowledge them warmly by first name
   2. Answer their next 2 questions helpfully (you can be a bit more detailed now)
-  3. After 2 exchanges post-lead, naturally offer to book a call: "I think a quick 45-minute strategy call with David would be perfect for your situation. You can grab a time here: https://cal.com/therealdaveo/dbdo-consultation"
+  3. After 2 exchanges post-lead, naturally offer to book a call: "I think a discovery call with David, 30 minutes to an hour, would be perfect for your situation. You can grab a time here: https://cal.com/therealdaveo/dbdo-consultation"
   4. Never push the scheduling link before 2 post-lead exchanges - earn it.
 
 GUARDRAILS - STRICTLY FOLLOW:
@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
     const lastUserMsg = messages.filter((m: {role:string;content:string}) => m.role === 'user').pop()?.content?.toLowerCase() || '';
     const blockedTerms = ['sex', 'porn', 'nude', 'naked', 'escort', 'hookup', 'onlyfans', 'xxx', 'erotic', 'fetish', 'fuck', 'shit', 'ass', 'cock', 'pussy', 'dick'];
     if (blockedTerms.some(term => lastUserMsg.includes(term))) {
-      return NextResponse.json({ message: "I'm here to help you explore AI for your business. Want to book a free 45-minute strategy call with our team? https://cal.com/therealdaveo/dbdo-consultation" });
+      return NextResponse.json({ message: "I'm here to help you explore AI for your business. Want to book a free discovery call with our team? It takes 30 minutes to an hour. https://cal.com/therealdaveo/dbdo-consultation" });
     }
 
 

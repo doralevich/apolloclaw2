@@ -384,7 +384,7 @@ export default async function BlogPostPage({
             <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 text-center">
               <div className="font-mono text-xs text-primary uppercase tracking-widest mb-2">Free Consultation</div>
               <h3 className="font-display text-base text-foreground mb-2">See AI working in your business</h3>
-              <p className="font-body text-xs text-muted-foreground mb-4">30 minutes. No obligation.</p>
+              <p className="font-body text-xs text-muted-foreground mb-4">30 minutes to an hour. No obligation.</p>
               <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer" className="block">
                 <Button variant="cta" size="sm" className="w-full">Book a Discovery Call</Button>
               </a>

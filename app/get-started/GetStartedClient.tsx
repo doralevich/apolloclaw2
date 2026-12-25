@@ -12,7 +12,7 @@ export default function GetStartedClient() {
             Let&apos;s <span className="text-primary">Talk.</span>
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed font-light max-w-md mx-auto mb-6">
-            Book a 45-minute AI Strategy Consultation - pick a time that works and we&apos;ll come
+            Book a free discovery call, 30 minutes to an hour. Pick a time that works and we&apos;ll come
             prepared.
           </p>
           <a

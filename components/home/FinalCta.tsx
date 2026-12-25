@@ -11,7 +11,7 @@ export function FinalCta() {
         <div>
           <H2>Your Chief of Staff Is Ready When You Are.</H2>
           <p className="font-body mt-4 text-[1.125rem] leading-[1.6] text-white">
-            30 relaxed minutes. You&apos;ll walk away with real ideas either way.
+            A relaxed 30 minutes to an hour. You&apos;ll walk away with real ideas either way.
           </p>
           <a
             href={SCHEDULE_CONSULT_URL}
