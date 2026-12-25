@@ -91,7 +91,7 @@ export const PAGE_DATES: Record<string, PageDate> = {
   "/use-cases/month-end-close": { name: "Month-End Close & Reporting | AI Use Case", modified: "2026-10-04" },
   "/use-cases/recruiting-pipeline": { name: "Recruiting & Candidate Pipeline | AI Use Case", modified: "2026-10-04" },
   "/use-cases/renewal-outreach": { name: "Renewal & Retention Outreach | AI Use Case", modified: "2026-10-04" },
-  "/what-we-do": { name: "AI Strategy, Agents and Org-Wide Rollout", modified: "2026-09-27" },
+  "/what-we-do": { name: "What We Do: AI Agents That Do the Work", modified: "2026-12-25" },
 };
 
 /** A listed page's date. Throws at build time for a path that is not listed, so a page that reads

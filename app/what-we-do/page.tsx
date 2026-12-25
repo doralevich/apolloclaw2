@@ -1,114 +1,168 @@
 import type { Metadata } from "next";
-import ScrollReveal from "@/components/ScrollReveal";
-import PageHero from "@/components/PageHero";
+import Link from "next/link";
+import { Bracket } from "@/components/Bracket";
+import {
+  BodyLarge, H2, NAVY, PAPER, PAPER_MUTED, PrimaryButton, RED, Section, SoftLink, TAN, TAN_INK,
+  TAN_INK_MUTED, TextureBackground,
+} from "@/components/home/ui";
+import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
+import { USE_CASES } from "@/config/useCases";
+import { OG_IMAGES } from "@/lib/seo";
+
+const TITLE = "What We Do: AI Agents That Do the Work | Apollo Claw";
+const DESCRIPTION =
+  "We build AI agents that clear the inbox, answer every lead, draft the paperwork and chase the invoices, connected to the tools your business already uses.";
 
 export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: { canonical: "https://apolloclaw.ai/what-we-do" },
-  title: { absolute: "AI Strategy, Agents and Org-Wide Rollout | Apollo Claw" },
-  description: "We sit across the table from your leadership team, map your operations, and build an AI strategy that pays for itself. No vendor fluff. No generic playbooks.",
+  openGraph: { images: OG_IMAGES, title: TITLE, description: DESCRIPTION, url: "https://apolloclaw.ai/what-we-do" },
+  twitter: { title: TITLE, description: DESCRIPTION },
 };
 
-const services = [
+// Left to right. Phones show the middle three.
+const LINEUP = ["medical", "cfo", "ceo", "law", "sales"];
+
+// The work, as four jobs (rebuilt Dec 25 2026, David: "What we do is a horrible page"). It was
+// twelve text cards and four logo strips. Each job is one line, one robot and one example of the
+// message the agent sends; the detail lives on the job pages under /use-cases.
+const JOBS: { title: string; body: string; robot: string; message: string; slugs: string[] }[] = [
   {
-    category: "Communication",
-    logos: ["WhatsApp","Gmail","Outlook","Office 365","Calendly","Telegram","Zoom","Google Meet"],
-    slugs:  ["whatsapp/25D366","gmail/EA4335","microsoftoutlook/0078D4","microsoftoffice/D83B01","calendly/006BFF","telegram/26A5E4","zoom/2D8CFF","googlemeet/00897B"],
-    items: [
-      { name: "Email Management", desc: "AI reads, sorts, prioritizes, and drafts replies to your inbox. Handles follow-ups, flags what needs attention, and archives the rest." },
-      { name: "Calendar & Scheduling", desc: "Checks availability, sends invites, reschedules conflicts, and sends reminders. Connects to Google Calendar, Outlook, and Calendly." },
-      { name: "SMS & WhatsApp", desc: "Two-way messaging automation for client follow-ups, appointment reminders, and lead nurturing via SMS or WhatsApp Business." },
-    ],
+    title: "It Clears the Inbox.",
+    body: "Your agent sorts what came in, drafts the replies, and keeps the calendar straight. You read what needs you.",
+    robot: "ceo",
+    message: "Your 10:00 moved to 2:00. Four replies are drafted and ready for your OK.",
+    slugs: ["inbox-triage", "meeting-prep", "follow-up"],
   },
   {
-    category: "Sales & CRM",
-    logos: ["HubSpot","Salesforce","Pipedrive","Zoho","Monday.com","Notion"],
-    slugs:  ["hubspot/FF7A59","salesforce/00A1E0","pipedrive/1A1F36","zoho/E42527","mondaydotcom/F62B54","notion/000000"],
-    items: [
-      { name: "CRM Updates", desc: "Automatically logs calls, meetings, and emails. Updates deal stages, adds notes, and keeps your pipeline current without manual entry." },
-      { name: "Lead Qualification", desc: "AI engages incoming leads, asks qualifying questions, scores them, and routes hot leads to you immediately." },
-      { name: "Outreach Sequences", desc: "Personalized outreach at scale. AI writes and sends follow-up sequences based on prospect behavior and engagement." },
-    ],
+    title: "It Answers Every Lead.",
+    body: "Calls, forms and messages get a reply within minutes, day or night, and the good ones land on your calendar.",
+    robot: "sales",
+    message: "A lead came in at 9:14 last night. I answered their questions and booked them for Tuesday at 11:00.",
+    slugs: ["lead-follow-up", "front-desk", "appointment-reminders"],
   },
   {
-    category: "Operations",
-    logos: ["QuickBooks","DocuSign","Google Drive","Dropbox","Notion","Adobe"],
-    slugs:  ["intuit/2CA01C","docusign/FFCC22","googledrive/4285F4","dropbox/0061FF","notion/000000","adobeacrobatreader/EC1C24"],
-    items: [
-      { name: "Document Processing", desc: "Reads contracts, invoices, and reports. Extracts key data, summarizes findings, and flags action items." },
-      { name: "Research & Intelligence", desc: "Searches the web, analyzes competitors, monitors news, and delivers structured briefings on any topic." },
-      { name: "Invoice & Billing", desc: "Generates invoices, tracks payment status, sends reminders, and reconciles billing records automatically." },
-    ],
+    title: "It Drafts the Paperwork.",
+    body: "Contracts, letters and intake files start from your own templates, and every date that matters gets tracked.",
+    robot: "law",
+    message: "The office lease renews in 60 days. I drafted the notice from your template. Ready to review?",
+    slugs: ["document-drafting", "client-intake", "renewal-outreach"],
   },
   {
-    category: "Integrations",
-    logos: ["Shopify","Slack","Zapier","Make","Stripe","OpenAI","Twilio"],
-    slugs:  ["shopify/96BF48","slack/4A154B","zapier/FF4A00","make/6D00CC","stripe/635BFF","openai/412991","twilio/F22F46"],
-    items: [
-      { name: "API Connections", desc: "Connects your bot to any platform with an API - Shopify, QuickBooks, HubSpot, Salesforce, Slack, and hundreds more." },
-      { name: "Workflow Automation", desc: "Custom multi-step workflows triggered by events. A lead coming in triggers a CRM entry, a follow-up email, and a Slack alert - all automatically." },
-      { name: "Custom Reporting", desc: "Daily, weekly, or on-demand reports delivered to your inbox or Telegram. Metrics, trends, and actionable summaries." },
-    ],
+    title: "It Chases the Money.",
+    body: "Invoices go out on time, late ones get a polite nudge, and the numbers are ready before you ask.",
+    robot: "cfo",
+    message: "Three invoices are past due. The reminders are drafted, and your cash report is ready.",
+    slugs: ["invoicing-collections", "month-end-close"],
   },
 ];
+
+const TOOLS = ["Gmail", "Outlook", "Google Calendar", "Slack", "HubSpot", "Salesforce", "QuickBooks", "DocuSign", "Google Drive", "Dropbox", "Zoom", "Stripe"];
+
+function jobLink(slug: string) {
+  const uc = USE_CASES.find((u) => u.slug === slug);
+  if (!uc) throw new Error(`/what-we-do: no use case "${slug}"`);
+  return { href: `/use-cases/${slug}`, label: uc.label };
+}
 
 export default function WhatWeDoPage() {
   return (
     <>
-      <PageHero
-        label="What We Do"
-        title="Everything Your"
-        titleAccent="Bot Can Do"
-        description="Every Apollo[Claw] bot is built from a menu of proven integrations. We pick the right combination for your business and wire it all together."
-        cta={{ label: "Book a Discovery Call", href: "https://cal.com/therealdaveo/dbdo-consultation" }}
-      />
-
-      {(services as any[]).map((group, gi) => (
-        <div key={gi}>
-          <section className={`py-16 ${gi % 2 === 0 ? "bg-surface-alt" : "bg-background"}`}>
-            <div className="container mx-auto px-4 md:px-8 max-w-7xl">
-              <ScrollReveal>
-                <div className="flex items-center gap-4 mb-10">
-                  <div className="w-8 h-[3px] bg-primary rounded-full" />
-                  <span className="font-mono text-xs uppercase tracking-widest text-primary font-bold">{group.category}</span>
-                </div>
-              </ScrollReveal>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {group.items.map((item: {name:string;desc:string}, ii: number) => (
-                  <ScrollReveal key={ii} delay={ii * 100}>
-                    <div className="bauhaus-card p-8 h-full flex flex-col">
-                      <h2 className="font-display text-xl text-foreground mb-3">{item.name}</h2>
-                      <p className="font-body text-sm text-muted-foreground leading-relaxed flex-1">{item.desc}</p>
-                    </div>
-                  </ScrollReveal>
-                ))}
-              </div>
-
-              {/* Logo Strip */}
-              <div className="mt-12 pt-8 border-t border-border/40">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-6 text-center">Works With</p>
-                <div className="flex flex-wrap justify-center gap-x-10 gap-y-6">
-                  {group.logos.map((logoName: string, li: number) => (
-                    <div key={li} className="flex flex-col items-center gap-1.5">
-                      <img
-                        src={`https://cdn.simpleicons.org/${group.slugs[li]}/9ca3af`}
-                        alt={logoName}
-                        width={28}
-                        height={28}
-                        className="opacity-80 hover:opacity-100 transition-opacity"
-                      />
-                      <span className="font-mono text-[9px] text-muted-foreground text-center whitespace-nowrap">{logoName}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-          {gi < services.length - 1 && <div className="section-divider" />}
+      <section style={{ background: NAVY }} className="relative overflow-hidden">
+        <TextureBackground />
+        <div className="container relative z-10 mx-auto max-w-7xl px-5 pt-14 text-center md:px-8 md:pt-16">
+          <h1
+            className="font-heading mx-auto max-w-[56rem] text-[clamp(2.4rem,5.1vw,4.25rem)] font-extrabold leading-[1.02] tracking-tight"
+            style={{ color: PAPER, textWrap: "balance" }}
+          >
+            We Build AI Agents That Do the Work.
+          </h1>
+          <p className="font-body mx-auto mt-5 max-w-[40rem] text-[1.2rem] leading-[1.55]" style={{ color: PAPER_MUTED }}>
+            Show us where the hours go. We build an agent for that job, connect it to your tools,
+            and look after it from there.
+          </p>
+          <div className="mt-8">
+            <PrimaryButton href={SCHEDULE_CONSULT_URL} external>
+              Book a Discovery Call
+            </PrimaryButton>
+          </div>
+          <div className="mt-10 flex items-end justify-center">
+            {LINEUP.map((r, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={r}
+                src={`/agents/robots/${r}.webp`}
+                alt=""
+                fetchPriority={i === 2 ? "high" : undefined}
+                className={`relative h-[230px] w-auto md:h-[clamp(250px,27vw,350px)] ${i === 0 || i === 4 ? "hidden md:block" : ""} ${i === 2 ? "z-10" : ""} ${i > 1 ? "-ml-6 md:-ml-3" : i === 1 ? "md:-ml-3" : ""}`}
+              />
+            ))}
+          </div>
         </div>
+      </section>
+
+      {JOBS.map((job, i) => (
+        <Section key={job.title} bg={i % 2 === 0 ? "#FFFFFF" : TAN}>
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+            <div className={i % 2 === 0 ? "" : "md:order-2"}>
+              <H2 light>{job.title}</H2>
+              <div className="mt-5 max-w-[30rem]">
+                <BodyLarge light>{job.body}</BodyLarge>
+              </div>
+              <ul className="mt-7 max-w-[30rem]">
+                {job.slugs.map(jobLink).map(({ href, label }) => (
+                  <li key={href} className="border-t" style={{ borderColor: "rgba(11,23,41,0.14)" }}>
+                    <Link
+                      href={href}
+                      className="font-heading flex items-center justify-between py-3.5 text-[17px] font-bold transition-opacity hover:opacity-70"
+                      style={{ color: TAN_INK }}
+                    >
+                      {label}
+                      <span aria-hidden style={{ color: RED }}>→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="relative mx-auto flex w-full max-w-[440px] justify-center">
+              <Bracket side="left" />
+              <Bracket side="right" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/agents/robots/${job.robot}.webp`}
+                alt=""
+                loading="lazy"
+                className="relative h-[400px] w-auto md:h-[500px]"
+              />
+              <figure
+                className="absolute bottom-[4.5rem] left-1/2 w-[88%] -translate-x-1/2 rounded-2xl bg-white p-5 md:bottom-24"
+                style={{ boxShadow: "0 18px 50px rgba(11,23,41,0.22)", color: TAN_INK }}
+              >
+                <blockquote className="font-body text-[16px] leading-[1.5]">{job.message}</blockquote>
+                <figcaption className="font-body mt-2 text-[13px]" style={{ color: TAN_INK_MUTED }}>
+                  Example message from your agent
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </Section>
       ))}
 
-      <div className="section-divider" />
-
+      <Section bg={NAVY}>
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <H2>It Works in the Tools You Already Use.</H2>
+          <SoftLink href="/integrations">See All Integrations →</SoftLink>
+        </div>
+        <ul className="mt-9 flex flex-wrap gap-x-8 gap-y-3 md:gap-x-10">
+          {TOOLS.map((t) => (
+            <li key={t} className="font-heading text-[clamp(1.35rem,2.4vw,2rem)] font-bold leading-[1.25]" style={{ color: PAPER_MUTED }}>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </Section>
     </>
   );
 }
