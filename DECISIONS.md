@@ -1198,3 +1198,20 @@ short FAQ with matching FAQPage markup.
 - Clio and Filevine are described only as the site already did: the agent connects to them, and
   every engagement is scoped.
 - All new copy is approved by David before merge.
+
+## Custom Software page, Blog back in the nav and on the home page (Dec 25, 2026)
+
+- **/custom-software** (David): software we build for clients, starting with law firms' case
+  management, billing and CRM systems. Those three client builds are in progress, so they show as
+  "In Progress" cards with no firm names and no numbers; each gets a full case study once it is
+  live and the firm approves it. The "Built In-House" section is the proof available today, and
+  every line of it is true of this repository: the platform (storefront, onboarding, dashboard,
+  seats), Stripe billing with credit monitoring and auto top-ups, the Command Center CRM that
+  website forms feed, and the agent admin tools. No price; the FAQ says it is quoted per project.
+  Service and FAQPage JSON-LD, built from the same array as the visible FAQ.
+- **Top nav** (David): Custom Software after Enterprise, Blog after Case Studies. The full menu
+  still fits at 1280px, where it starts showing; narrower screens get the menu button. Footer
+  carries Custom Software too.
+- **From the Blog on the home page** (David): the three newest posts, between Proof and the FAQ.
+  If Sanity is down or empty the section renders nothing rather than an empty shelf. The home
+  page now revalidates hourly, like /blog.

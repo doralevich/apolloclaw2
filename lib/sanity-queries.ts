@@ -23,9 +23,10 @@ export const POSTS_QUERY = `*[_type == "post" && ${LIVE}] | order(coalesce(publi
   }
 }`;
 
-// The home page's three newest posts. Same published filter and order as POSTS_QUERY, sliced in
-// the query so the home page never pulls the whole archive.
-export const RECENT_POSTS_QUERY = `*[_type == "post" && ${LIVE}] | order(coalesce(publishedAt, _createdAt) desc)[0...3] {
+// The home page's newest posts (HomeBlog shows three). Same published filter and order as
+// POSTS_QUERY, sliced in the query so the home page never pulls the whole archive; six, so three
+// remain after HomeBlog skips merged posts.
+export const RECENT_POSTS_QUERY = `*[_type == "post" && ${LIVE}] | order(coalesce(publishedAt, _createdAt) desc)[0...6] {
   _id,
   title,
   slug,

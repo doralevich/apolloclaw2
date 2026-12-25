@@ -63,6 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/blog",         priority: 0.8, changed: "2026-09-27" },
     { path: "/use-cases", priority: 0.8, changed: "2026-10-20" },
     { path: "/enterprise", priority: 0.8, changed: "2026-10-04" },
+    { path: "/custom-software", priority: 0.8, changed: "2026-12-25" },
     ...USE_CASES.map((u) => ({ path: `/use-cases/${u.slug}`, priority: 0.7, changed: "2026-10-04" })),
     { path: "/ai-consulting-education",       priority: 0.8, changed: "2026-10-04" },
     { path: "/ai-agent-for-business",   priority: 0.9, changed: "2026-10-19" },

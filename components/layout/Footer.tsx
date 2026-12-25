@@ -16,6 +16,7 @@ const navLinks = [
   { label: "How It Works", to: "/how-it-works" },
   { label: "Case Studies", to: "/use-cases" },
   { label: "Enterprise", to: "/enterprise" },
+  { label: "Custom Software", to: "/custom-software" },
   // "Blog", not "Insights". The page was always here under the old label and read as missing,
   // because nobody scanning a footer for a blog looks for the word Insights.
   { label: "Blog", to: "/blog" },

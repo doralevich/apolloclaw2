@@ -59,6 +59,7 @@ export const PAGE_DATES: Record<string, PageDate> = {
   "/blog": { name: "AI Agent Guides & Insights", modified: "2026-09-27" },
   "/contact": { name: "Contact Apollo Claw | Book a Discovery Call", modified: "2026-09-21" },
   "/demo": { name: "Try our AI assistant", modified: "2026-09-26" },
+  "/custom-software": { name: "Custom Software Development for Law Firms", modified: "2026-12-25" },
   "/enterprise": { name: "Enterprise AI Agents", modified: "2026-12-25" },
   "/faq": { name: "FAQ | AI Consulting Questions Answered", modified: "2026-12-25" },
   "/get-started": { name: "Get Started with Custom AI Implementation", modified: "2026-09-04" },

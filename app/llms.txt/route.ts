@@ -30,6 +30,7 @@ const PAGES: [string, string][] = [
   ["/industries/insurance", "AI for insurance agencies and brokers: renewals, quotes and claims status."],
   ["/industries/real-estate", "AI for realtors and property managers: listing inquiries, leads and showings."],
   ["/industries/accounting-firms", "AI for accounting firms and CPAs: document collection and deadline reminders."],
+  ["/custom-software", "Custom software for law firms and businesses: case management systems, billing software and CRMs, connected to the firm's AI agent."],
   ["/use-cases", "Client results grouped by industry, and one page per job an agent does."],
   ["/security", "How an agent stays private and secure: encryption, access, where it runs and what we never see."],
   ["/ai-consulting-long-island", "AI consulting for Long Island businesses, from Roslyn Heights, NY."],
