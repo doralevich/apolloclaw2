@@ -1277,6 +1277,15 @@ home page was about 1,100 words and 19 cards with one large image. It is now und
 - **Menus:** Security and Integrations moved out of the top menu; both are in the footer under
   Resources. The footer columns lost the gap between links.
 
+## The Enterprise page, rebuilt (Dec 25, 2026)
+
+David: "Does the enterprise page make sense?", then "Rebuild Enterprise". Four card grids for four kinds
+of organization became three parts: the rollout (one robot, then three, then five), what a security
+review gets, and five departments with their agents. "Live in about two weeks" came out with the rest of
+the site's build times, and "Trusted Across Leadership, Portfolios, and Campuses" because nothing backs it.
+Hosting is described only as a private environment or hardware in the client's building; the detail is on
+/security.
+
 ## The Company page, shorter (Dec 25, 2026)
 
 David asked for a review: no mention of Apollo.io, the redundant sections merged, "Let's Find Out What
