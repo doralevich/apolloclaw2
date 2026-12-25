@@ -1,17 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { findOrCreateCrmEntity } from "@/lib/crm";
+import { saveWebLead } from "@/lib/crm";
 import { sendTelegram } from "@/lib/telegram";
 import { checkRateLimit, LIMITS } from "@/lib/rate-limit";
-
-// CRM writes go to the separate "Brain" Supabase project. Prefer a dedicated
-// CRM_SUPABASE_SERVICE_KEY — the shared SUPABASE_SERVICE_ROLE_KEY is the dashboard
-// project's key and 401s against the Brain.
-const SUPA_URL  = process.env.CRM_SUPABASE_URL || process.env.SUPABASE_URL || "https://moubzvpffhqvumipbnfj.supabase.co";
-const SUPA_KEY  = process.env.CRM_SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || "";
-
-function supaHeaders() {
-  return { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}`, "Content-Type": "application/json", Prefer: "return=representation" };
-}
 
 // Rate limiting now goes through the shared Postgres limiter (lib/rate-limit.ts). The previous
 // in-memory Map reset on cold start and was not shared between concurrent serverless instances,
@@ -47,55 +37,19 @@ export async function POST(req: NextRequest) {
       data.challenge    ? `Message: ${data.challenge}`         : null,
     ].filter(Boolean).join("\n");
 
-    // Create kanban card (status=new_lead → Discovery column)
-    let entityId: string | null = null;
-    try {
-      entityId = await findOrCreateCrmEntity(name, data.email, "new_lead", notesLines);
-    } catch (e) {
-      console.error("[submit-contact] entity creation failed:", e);
-    }
-
-    // Log interaction so the timeline has a record of the form submission
-    if (entityId && SUPA_KEY) {
-      try {
-        await fetch(`${SUPA_URL}/rest/v1/interactions`, {
-          method: "POST",
-          headers: supaHeaders(),
-          body: JSON.stringify({
-            client_id: entityId,
-            business_id: "apolloclaw",
-            type: "note",
-            summary: `Contact form submitted via apolloclaw.ai`,
-            notes: notesLines,
-          }),
-        });
-      } catch (e) {
-        console.error("[submit-contact] interaction log failed:", e);
-      }
-    }
-
-    // Create follow-up task
-    if (entityId && SUPA_KEY) {
-      try {
-        await fetch(`${SUPA_URL}/rest/v1/tasks`, {
-          method: "POST",
-          headers: supaHeaders(),
-          body: JSON.stringify({
-            client_id: entityId,
-            business_id: "apolloclaw",
-            title: `Follow up - ${name} (contact form)`,
-            status: "pending",
-            priority: "high",
-            due_date: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
-          }),
-        });
-      } catch (e) {
-        console.error("[submit-contact] task creation failed:", e);
-      }
-    }
+    const saved = await saveWebLead({
+      contactName: name,
+      cardName: name,
+      email: data.email,
+      source: "Contact form on apolloclaw.ai",
+      details: notesLines,
+    }).catch((e) => {
+      console.error("[submit-contact] Command Center save failed:", e);
+      return false;
+    });
 
     await sendTelegram(
-      `<b>New Contact Form - Apollo Claw</b>\n<b>Name:</b> ${name}\n<b>Email:</b> ${data.email}${data.company ? `\n<b>Company:</b> ${data.company}` : ""}${data.challenge ? `\n<b>Message:</b> ${data.challenge.substring(0, 200)}` : ""}`,
+      `<b>New Contact Form - Apollo Claw</b>\n<b>Name:</b> ${name}\n<b>Email:</b> ${data.email}${data.company ? `\n<b>Company:</b> ${data.company}` : ""}${data.challenge ? `\n<b>Message:</b> ${data.challenge.substring(0, 200)}` : ""}${saved ? "" : "\n<b>NOT fully saved to the Command Center. Add it by hand.</b>"}`,
     );
 
     return NextResponse.json({ ok: true });
