@@ -173,7 +173,7 @@ const jsonLd = {
       sameAs: [
         "https://www.linkedin.com/company/apollo-claw/",
         "https://www.crunchbase.com/organization/apollo-claw",
-        "https://designsbydaveo.com",
+        "https://www.designsbydaveo.com",
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -203,7 +203,7 @@ const jsonLd = {
       image: "https://apolloclaw.ai/david-oralevich.png",
       worksFor: ORG_REF,
       email: "david@apolloclaw.ai",
-      sameAs: ["https://designsbydaveo.com"],
+      sameAs: ["https://www.designsbydaveo.com"],
     },
     {
       "@type": "WebSite",
