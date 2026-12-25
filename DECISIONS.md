@@ -1288,6 +1288,14 @@ After the home page went out, the same large robots went onto every page with th
   line were all but unreadable on the navy hero.
 - Marketing and College have no large file yet, so they fall back to `mascot`.
 
+## What We Do, rebuilt (Dec 25, 2026)
+
+David: "What we do is a horrible page. It needs to be updated completely." It was twelve text cards
+about a "bot" and four strips of tool logos. It is now a lineup of the robots and four jobs (the
+inbox, leads, paperwork, money), each with one robot, one sentence, links to the job pages and one
+message labeled as an example. About 300 words. The logo host it used, cdn.simpleicons.org, came out
+of the content security policy with it.
+
 ## No setup time, and no "month to month, setup included" (Dec 25, 2026)
 
 David: "we need to remove the 15 minute sale throughout the site. That's just for VPS." The claim
