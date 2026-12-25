@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   // The SEO brief's copy (Donna, Oct 9 2026). /about redirects here permanently.
   title: { absolute: "About Apollo Claw | AI Consulting & Implementation" },
   description:
-    "Meet David Oralevich and Apollo Claw: AI consulting and implementation from Roslyn Heights, NY. Private agents, hands-on setup and 30 days of support.",
+    "Meet David Oralevich and Apollo Claw: AI consulting and implementation from Roslyn, NY. Private agents, hands-on setup and 30 days of support.",
   alternates: {
     canonical: "https://apolloclaw.ai/company",
   },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     images: OG_IMAGES,
     title: "About Apollo Claw | AI Consulting & Implementation",
     description:
-      "Meet David Oralevich and Apollo Claw: AI consulting and implementation from Roslyn Heights, NY. Private agents, hands-on setup and 30 days of support.",
+      "Meet David Oralevich and Apollo Claw: AI consulting and implementation from Roslyn, NY. Private agents, hands-on setup and 30 days of support.",
     url: "https://apolloclaw.ai/company",
   },
 };
@@ -166,7 +166,7 @@ export default function CompanyPage() {
             <PageDates
               url="https://apolloclaw.ai/company"
               name="About Apollo Claw"
-              description="Meet David Oralevich and Apollo Claw: AI consulting and implementation from Roslyn Heights, NY."
+              description="Meet David Oralevich and Apollo Claw: AI consulting and implementation from Roslyn, NY."
               type="AboutPage"
               mainEntity={PERSON_REF}
               dateModified={UPDATED}
