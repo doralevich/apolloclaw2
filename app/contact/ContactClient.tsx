@@ -241,8 +241,8 @@ export default function ContactClient() {
                       <MapPin className="w-4 h-4 text-primary" />
                     </div>
                     <div>
-                      <p className="font-body text-sm font-medium text-foreground">Long Island, NY</p>
-                      <p className="font-body text-xs text-muted-foreground">Serving NYC Metro and beyond</p>
+                      <p className="font-body text-sm font-medium text-foreground">HQ: Roslyn Heights, NY</p>
+                      <p className="font-body text-xs text-muted-foreground">Serving New York City, Long Island and businesses across the United States</p>
                     </div>
                   </div>
                 </div>

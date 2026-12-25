@@ -172,7 +172,7 @@ export const NYC_FAQS: Faq[] = [
   },
   {
     q: "Do you have an office in Manhattan?",
-    a: "Our office is at 69 Roslyn Road in Roslyn Heights, New York. We serve businesses in Manhattan, Brooklyn, Queens and the tri-state area.",
+    a: "Our office is at 69 Roslyn Road in Roslyn Heights, New York. We serve businesses in Manhattan, Brooklyn, Queens, the tri-state area and across the United States.",
   },
   {
     q: "Where does my data live?",
