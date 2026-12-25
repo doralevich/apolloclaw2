@@ -22,8 +22,12 @@ export type AgentBrand = {
   color: string;
   /** Same colour as an "r, g, b" triplet, for the soft glow behind the masthead. */
   colorRgb: string;
-  /** Transparent PNG, or undefined for agents with no mascot yet. */
+  /** Transparent PNG, or undefined for agents with no mascot yet. Small, and saved by path as the
+   *  avatar of customers' agents, so these files stay where they are. */
   mascot?: string;
+  /** The same robot large (from David's originals), for pages that show it big. Agents without one
+   *  fall back to `mascot`. */
+  robot?: string;
 };
 
 const BRANDS: Record<string, AgentBrand> = {
@@ -31,16 +35,19 @@ const BRANDS: Record<string, AgentBrand> = {
     color: "#0F8743",
     colorRgb: "15, 135, 67",
     mascot: "/agents/mascots/real-estate.png",
+    robot: "/agents/robots/real-estate.webp",
   },
   cfo: {
     color: "#1E305F",
     colorRgb: "30, 48, 95",
     mascot: "/agents/mascots/cfo.png",
+    robot: "/agents/robots/cfo.webp",
   },
   ceo: {
     color: "#E12E30",
     colorRgb: "225, 46, 48",
     mascot: "/agents/mascots/ceo.png",
+    robot: "/agents/robots/ceo.webp",
   },
 
   // Colours below read directly off each agent's wordmark SVG fill (law, sales, medical,
@@ -51,21 +58,25 @@ const BRANDS: Record<string, AgentBrand> = {
     color: "#8E192A",
     colorRgb: "142, 25, 42",
     mascot: "/agents/mascots/legal.png",
+    robot: "/agents/robots/law.webp",
   },
   sales: {
     color: "#6459A6",
     colorRgb: "100, 89, 166",
     mascot: "/agents/mascots/sales.png",
+    robot: "/agents/robots/sales.webp",
   },
   recruiting: {
     color: "#D82929",
     colorRgb: "216, 41, 41",
     mascot: "/agents/mascots/recruiting.png",
+    robot: "/agents/robots/recruiting.webp",
   },
   medical: {
     color: "#158C90",
     colorRgb: "21, 140, 144",
     mascot: "/agents/mascots/medical.png",
+    robot: "/agents/robots/medical.webp",
   },
   marketing: {
     color: "#CE0247",
@@ -80,6 +91,7 @@ const BRANDS: Record<string, AgentBrand> = {
     color: "#3C5BAA",
     colorRgb: "60, 91, 170",
     mascot: "/agents/mascots/insurance.png",
+    robot: "/agents/robots/insurance.webp",
   },
 
   // Wordmark SVG fill sampled directly, same as the rest. Added Sept 8, 2026 alongside
@@ -88,6 +100,7 @@ const BRANDS: Record<string, AgentBrand> = {
     color: "#61169D",
     colorRgb: "97, 22, 157",
     mascot: "/agents/mascots/personal.png",
+    robot: "/agents/robots/personal.webp",
   },
 
   // SAMPLED FROM THE MASCOT, NOT A WORDMARK - the one entry here that is, so treat the colour
@@ -168,6 +181,33 @@ export function onDarkCard(color: string): string {
     const lifted = rgb.map((c) => Math.round(c + (255 - c) * mix)) as [number, number, number];
     if (contrast(lifted, CARD_GROUND) >= 4.5) {
       return `#${lifted.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+    }
+  }
+  return "#FFFFFF";
+}
+
+/**
+ * The brand colour raised in lightness only, hue and saturation kept, until it reaches `ratio`
+ * against the dark cards. onDarkCard blends toward white, which is right for 11px text but turns
+ * large shapes pastel: the CFO's navy came out gray and Law's maroon pink. Use 4.5 for text and 3
+ * for shapes.
+ */
+export function vividOnDark(color: string, ratio: number): string {
+  const [r, g, b] = parseHex(color).map((c) => c / 255);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const d = max - min;
+  const l = (max + min) / 2;
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  const h = d === 0 ? 0 : max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  for (let light = l; light < 1; light += 0.01) {
+    const a = s * Math.min(light, 1 - light);
+    const rgb = [0, 8, 4].map((n) => {
+      const k = (n + h * 2) % 12;
+      return Math.round(255 * (light - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+    }) as [number, number, number];
+    if (contrast(rgb, CARD_GROUND) >= ratio) {
+      return `#${rgb.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
     }
   }
   return "#FFFFFF";

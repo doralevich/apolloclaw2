@@ -44,7 +44,7 @@ export function FleetGrid({ items = AGENTS }: { items?: NavItem[] }) {
             {/* Brand wash behind the mascot. The colour is the agent's own, read off its
                 wordmark, so the card matches the site the customer may have arrived from. */}
             <div
-              className={`relative flex h-[168px] justify-center ${brand.mascot ? "items-end" : "items-center"}`}
+              className={`relative flex h-[290px] justify-center ${brand.mascot ? "items-end" : "items-center"}`}
               style={{
                 background: `linear-gradient(180deg, rgba(${brand.colorRgb},0.22) 0%, rgba(${brand.colorRgb},0.05) 100%)`,
                 borderBottom: `1px solid rgba(${brand.colorRgb},0.25)`,
@@ -53,11 +53,12 @@ export function FleetGrid({ items = AGENTS }: { items?: NavItem[] }) {
               {brand.mascot ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={brand.mascot}
+                  src={brand.robot ?? brand.mascot}
                   alt=""
                   aria-hidden="true"
                   className="transition-transform duration-300 group-hover:-translate-y-1"
-                  style={{ height: 150, width: "auto", display: "block" }}
+                  loading="lazy"
+                  style={{ height: 260, width: "auto", display: "block" }}
                 />
               ) : (
                 // The documented fallback for an agent with no artwork yet (lib/agentBrand.ts):
