@@ -5,9 +5,8 @@ import { sendTelegram } from "@/lib/telegram";
 
 // POST /api/enterprise-contact - the "Custom corporate builds. Contact us." form on /pricing.
 //
-// A lead into the Attio pipeline (a deal at Prospect, the person and company attached, what they
-// wrote as a note), and a ping to David so a corporate inquiry is never found a week later. Public
-// and rate limited like every other form here; nothing is created but the lead.
+// Today this is a Telegram alert to David only, so a corporate inquiry is never found a week later;
+// the lead is not filed anywhere. Public and rate limited like every other form here.
 
 function clean(v: unknown, max: number): string {
   return typeof v === "string" ? v.trim().slice(0, max) : "";

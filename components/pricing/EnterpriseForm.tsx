@@ -4,7 +4,7 @@ import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 
 // "Contact us" on the Enterprise strip of /pricing: a button that opens a short form in place.
-// Posts to /api/enterprise-contact, which files the lead in Attio and pings David. Light, to sit
+// Posts to /api/enterprise-contact, which sends David a Telegram alert. Light, to sit
 // on the white strip (David, Oct 4 2026: the dark strip "gets lost").
 
 const INK = "#1A1A1A";
