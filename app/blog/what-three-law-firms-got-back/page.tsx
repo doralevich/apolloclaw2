@@ -1,6 +1,7 @@
 import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Button } from "@/components/ui/button";
 import { FOUNDER_BYLINE, OG_IMAGES, ORG_REF, PERSON_REF, breadcrumbJsonLd, humanDate } from "@/lib/seo";
 
@@ -151,6 +152,7 @@ export default function WhatThreeLawFirmsGotBackPost() {
               <time dateTime={UPDATED}>Last updated: {humanDate(UPDATED)}</time>
             </p>
           </div>
+          <ShareLinks url={URL} title={TITLE} tone="dark" className="mt-6" />
         </div>
       </section>
 
@@ -210,6 +212,8 @@ export default function WhatThreeLawFirmsGotBackPost() {
               that fell to a fraction. Your firm&apos;s first job will be different, and the discovery
               call is where we find it.
             </p>
+
+            <ShareLinks url={URL} title={TITLE} className="mt-12" />
 
             <div className="mt-16 p-8 text-center rounded-2xl" style={{ background: CREAM, border: "1px solid rgba(11,23,41,0.08)" }}>
               <p className="font-mono text-xs uppercase tracking-widest mb-3" style={{ color: RED }}>

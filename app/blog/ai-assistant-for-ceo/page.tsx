@@ -1,22 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Button } from "@/components/ui/button";
 import { OG_IMAGES } from "@/lib/seo";
 
+const URL = "https://apolloclaw.ai/blog/ai-assistant-for-ceo";
+const TITLE = "What an AI Assistant for CEOs Actually Does (and Doesn't Do)";
+
 export const metadata: Metadata = {
   // Absolute, without the brand: with the layout template this ran to 74 characters (audit, Nov 12 2026).
-  title: { absolute: "What an AI Assistant for CEOs Actually Does (and Doesn't Do)" },
+  title: { absolute: TITLE },
   description:
     "Learn how a CEO agent AI handles briefings, research, and follow-up, and where the CEO still makes the calls. CEO productivity AI, explained plainly.",
   alternates: {
-    canonical: "https://apolloclaw.ai/blog/ai-assistant-for-ceo",
+    canonical: URL,
   },
   openGraph: {
     images: OG_IMAGES,
-    title: "What an AI Assistant for CEOs Actually Does (and Doesn't Do)",
+    title: TITLE,
     description:
       "Learn how a CEO agent AI handles briefings, research, and follow-up, and where the CEO still makes the calls. CEO productivity AI, explained plainly.",
-    url: "https://apolloclaw.ai/blog/ai-assistant-for-ceo",
+    url: URL,
     type: "article",
   },
 };
@@ -97,6 +101,7 @@ export default function AiAssistantForCeoPost() {
             The honest breakdown: where a CEO agent AI takes the wheel, and where you still need to be
             in the room.
           </p>
+          <ShareLinks url={URL} title={TITLE} tone="dark" className="mt-8" />
         </div>
       </section>
 
@@ -281,6 +286,8 @@ export default function AiAssistantForCeoPost() {
             </p>
 
             {/* CTA Card */}
+            <ShareLinks url={URL} title={TITLE} className="mt-12" />
+
             <div
               className="mt-16 p-8 text-center rounded-2xl"
               style={{ background: CREAM, border: "1px solid rgba(11,23,41,0.08)" }}

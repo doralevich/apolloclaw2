@@ -4,9 +4,10 @@ import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import { sanityClient } from "@/lib/sanity";
 import { POST_BY_SLUG_QUERY, ALL_POST_SLUGS_QUERY, POSTS_QUERY } from "@/lib/sanity-queries";
+import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Button } from "@/components/ui/button";
 import { isBlogMerged, isBlogNoindex } from "@/lib/blog-triage";
-import { ORG_REF, PERSON_REF, breadcrumbJsonLd, humanDate } from "@/lib/seo";
+import { OG_IMAGES, ORG_REF, PERSON_REF, breadcrumbJsonLd, humanDate } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -89,29 +90,28 @@ export async function generateMetadata({
     const post = await sanityClient.fetch(POST_BY_SLUG_QUERY, { slug });
     if (!post) return { title: "Post Not Found" };
     // Use the post's own featured image for link previews (LinkedIn, Telegram, iMessage).
-    // Falls back to the site-wide image from the root layout when a post has none.
+    // A post without one shows the site-wide image, but always under its own title: left out, a
+    // shared link would carry the home page's title and address from the root layout.
     const ogImageUrl: string | undefined = post.featuredImage?.asset?.url;
     const ogImages = ogImageUrl
       ? [{ url: ogImageUrl, width: 1200, height: 627, alt: post.featuredImage?.alt || post.title }]
-      : undefined;
+      : OG_IMAGES;
     return {
       title: { absolute: postTitle(post.seoTitle || post.title || "") },
       description: snippet(post.seoDescription || post.excerpt || ""),
-      ...(ogImages && {
-        openGraph: {
-          type: "article",
-          title: post.seoTitle || post.title,
-          description: post.seoDescription || post.excerpt || "",
-          url: `https://apolloclaw.ai/blog/${slug}`,
-          images: ogImages,
-        },
-        twitter: {
-          card: "summary_large_image",
-          title: post.seoTitle || post.title,
-          description: post.seoDescription || post.excerpt || "",
-          images: [ogImageUrl as string],
-        },
-      }),
+      openGraph: {
+        type: "article",
+        title: post.seoTitle || post.title,
+        description: post.seoDescription || post.excerpt || "",
+        url: `https://apolloclaw.ai/blog/${slug}`,
+        images: ogImages,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: post.seoTitle || post.title,
+        description: post.seoDescription || post.excerpt || "",
+        images: ogImages,
+      },
       // Without this every post inherits the root layout's canonical, which points at the
       // homepage - so each post told Google it was a duplicate of apolloclaw.ai and none of
       // them could rank on their own.
@@ -292,7 +292,7 @@ export default async function BlogPostPage({
             {summary && (
               <p className="font-body text-lg md:text-xl text-foreground/85 leading-relaxed mb-6">{summary}</p>
             )}
-            <div className="flex items-center gap-4 text-xs font-mono text-muted-foreground mb-8 pb-6 border-b border-border/40">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-muted-foreground">
               {post.author && <span>By {post.author}</span>}
               {post.publishedAt && (
                 <span>
@@ -307,6 +307,7 @@ export default async function BlogPostPage({
                 <time dateTime={post._updatedAt}>Last updated: {humanDate(updatedDay)}</time>
               )}
             </div>
+            <ShareLinks url={postUrl} title={post.title} className="mt-5 mb-8 pb-6 border-b border-border/40" />
 
             <article className="prose-content">
               {post.body ? (
@@ -335,6 +336,8 @@ export default async function BlogPostPage({
                 </div>
               </section>
             )}
+
+            <ShareLinks url={postUrl} title={post.title} className="mt-12" />
 
             <div className="mt-16 bauhaus-card p-8 text-center">
               <h2 className="font-display text-2xl text-foreground mb-3">

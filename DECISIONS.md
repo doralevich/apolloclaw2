@@ -1066,6 +1066,13 @@ formats (.doc, .xls, .ppt) get a note asking for .docx/.xlsx/.pptx or PDF; a dam
 the existing "couldn't read it" note and the rest of the upload carries on. The documents step's
 help line now names the formats.
 
+## Share icons on blog posts (Dec 25, 2026)
+
+David: "I don't see share icons on the Apollo Claw website by the blog". Every post has them under the title
+and again after the last paragraph: LinkedIn, X, Facebook, email and copy link
+(components/blog/ShareLinks.tsx). They are plain links, with no third-party script or tracking. Posts
+without a featured image used to share under the home page's title; they now carry their own.
+
 ## Blog triage, Organization schema and the map pin (Nov 14, 2026)
 
 David approved the blog triage CSV as written ("just post it and do it"). The posts live in
