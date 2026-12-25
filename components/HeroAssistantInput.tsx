@@ -32,6 +32,7 @@ export default function HeroAssistantInput({ placeholder = "Type your message…
         placeholder={placeholder}
         style={{
           flex: 1,
+          minWidth: 0,
           background: "transparent",
           border: "none",
           outline: "none",

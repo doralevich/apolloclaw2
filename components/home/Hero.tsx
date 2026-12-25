@@ -15,7 +15,7 @@ export function Hero() {
       <TextureBackground />
       <div className="container relative z-20 mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-          <div>
+          <div className="min-w-0">
             <span
               className="font-mono mb-5 inline-block text-[12px] font-bold uppercase tracking-[0.16em]"
               style={{ color: RED }}
@@ -56,7 +56,7 @@ export function Hero() {
           {/* Donna, the hero chat persona (components/HeroAssistantInput.tsx +
               components/ChatWidget.tsx), shown as a dark glass card to the right of the copy. */}
           <div
-            className="flex flex-col rounded-2xl border p-5"
+            className="flex min-w-0 flex-col rounded-2xl border p-5"
             style={{
               background: "rgba(7,15,28,0.8)",
               borderColor: "rgba(225,46,48,0.2)",
