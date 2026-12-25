@@ -78,7 +78,7 @@ const DEPLOY: { Icon: LucideIcon; eyebrow: string; title: string; points: string
     points: [
       "Client-owned hardware, assigned to you alone",
       "Full-disk encryption",
-      "Credentials stay on the device, with outbound traffic limited to an approved list",
+      "Credentials are stored on the device",
     ],
   },
 ];

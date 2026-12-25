@@ -340,13 +340,12 @@ export default function SecurityPage() {
                 title="A Dedicated Mac Mini in Your Building"
                 points={[
                   "One Mac mini, client-owned, assigned to you and no one else",
-                  "Full-disk encryption: FileVault, AES-128-XTS",
-                  "Key-based SSH only; password authentication disabled",
-                  "Firewall in stealth mode, invisible to network probes",
-                  "Credentials isolated on-device; never transmitted to the cloud",
-                  "No inbound access or VPN: outbound HTTPS only, to a named allowlist",
+                  "Full-disk encryption: FileVault",
+                  "Your agent credentials are stored on the device",
+                  "We keep remote admin access for support and maintenance, over an encrypted private network (Tailscale)",
+                  "Client devices cannot reach one another on that network",
                 ]}
-                footer="We hold physical access only during setup. After that, the device is entirely yours."
+                footer="The Mac mini is yours. We keep remote access so we can support and maintain your agent."
               />
             </ScrollReveal>
           </div>
