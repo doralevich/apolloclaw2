@@ -61,6 +61,8 @@ export interface CompareSection {
   intro?: string;
   columns: [string, string];
   rows: { label: string; a: string; b: string }[];
+  /** Small print under the table: where the other side's facts came from. */
+  note?: React.ReactNode;
 }
 // Questions and answers rendered on the page. A page that uses this section is the only kind
 // that may carry FAQPage structured data (DECISIONS.md: FAQPage only where FAQs render).
@@ -93,7 +95,9 @@ export type Section =
   | LinksSection;
 
 export interface SeoLandingData {
-  hero: {
+  /** A hero of the page's own, in place of the plain one below. */
+  heroNode?: React.ReactNode;
+  hero?: {
     label?: string;
     title: string;
     titleAccent?: string;
@@ -143,14 +147,7 @@ export default function SeoLanding({ data }: { data: SeoLandingData }) {
 
   return (
     <>
-      <PageHero
-        label={data.hero.label}
-        title={data.hero.title}
-        titleAccent={data.hero.titleAccent}
-        accentFirst={data.hero.accentFirst}
-        description={data.hero.description}
-        cta={data.hero.cta}
-      />
+      {data.heroNode ?? (data.hero ? <PageHero {...data.hero} /> : null)}
 
       {data.afterHero ? (
         <div style={{ background: CREAM[0] }}>
@@ -352,34 +349,56 @@ export default function SeoLanding({ data }: { data: SeoLandingData }) {
                   <div
                     style={{ marginTop: 40, overflowX: "auto", background: "#FFFFFF", border: "1px solid rgba(0,0,0,0.08)", borderRadius: 10 }}
                   >
-                    <table style={{ width: "100%", minWidth: 640, borderCollapse: "collapse" }}>
-                      <thead>
-                        <tr>
-                          <th scope="col" style={{ width: "22%", padding: "16px 20px", textAlign: "left", fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: LABEL, borderBottom: "1px solid rgba(0,0,0,0.1)" }} />
+                    <table role="table" className="w-full border-collapse max-sm:block sm:table-fixed">
+                      <thead role="rowgroup" className="max-sm:block">
+                        <tr role="row" className="max-sm:grid max-sm:grid-cols-2">
+                          <td role="cell" className="w-[22%] border-b border-black/10 max-sm:hidden" />
                           {section.columns.map((c) => (
                             <th
                               key={c}
+                              role="columnheader"
                               scope="col"
-                              style={{ padding: "16px 20px", textAlign: "left", fontFamily: "var(--font-body), Inter, sans-serif", fontSize: 17, fontWeight: 800, color: NAVY, borderBottom: `3px solid ${RED}` }}
+                              className="px-4 py-4 text-left align-bottom text-[15px] sm:px-5 sm:text-[17px]"
+                              style={{ fontFamily: "var(--font-body), Inter, sans-serif", fontWeight: 800, color: NAVY, borderBottom: `3px solid ${RED}` }}
                             >
                               {c}
                             </th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody>
+                      {/* On phones each row is its label over the two answers side by side, so both
+                          columns are on screen. The table used to scroll sideways and hid ours. */}
+                      <tbody role="rowgroup" className="max-sm:block">
                         {section.rows.map((r) => (
-                          <tr key={r.label}>
-                            <th scope="row" style={{ padding: "16px 20px", textAlign: "left", verticalAlign: "top", fontSize: 14, fontWeight: 700, color: INK, borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
+                          <tr key={r.label} role="row" className="border-b border-black/[0.07] last:border-b-0 max-sm:grid max-sm:grid-cols-2">
+                            <th
+                              role="rowheader"
+                              scope="row"
+                              className="px-4 pt-4 text-left align-top text-[14px] font-bold max-sm:col-span-2 sm:px-5 sm:py-4"
+                              style={{ color: INK }}
+                            >
                               {r.label}
                             </th>
-                            <td style={{ padding: "16px 20px", verticalAlign: "top", fontSize: 14.5, lineHeight: 1.6, color: MUTED, borderBottom: "1px solid rgba(0,0,0,0.07)" }}>{r.a}</td>
-                            <td style={{ padding: "16px 20px", verticalAlign: "top", fontSize: 14.5, lineHeight: 1.6, color: MUTED, borderBottom: "1px solid rgba(0,0,0,0.07)" }}>{r.b}</td>
+                            {[r.a, r.b].map((cell, k) => (
+                              <td
+                                key={k}
+                                role="cell"
+                                className="px-4 pb-4 pt-1.5 align-top text-[13.5px] leading-[1.6] sm:px-5 sm:py-4 sm:text-[14.5px]"
+                                style={{ color: MUTED }}
+                              >
+                                {cell}
+                              </td>
+                            ))}
                           </tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
+                  {section.note && (
+                    <p className="font-body" style={{ fontSize: 13, lineHeight: 1.7, color: MUTED, margin: "16px 0 0" }}>
+                      {section.note}
+                    </p>
+                  )}
                 </ScrollReveal>
               )}
 

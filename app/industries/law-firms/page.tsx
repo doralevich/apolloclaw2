@@ -178,6 +178,16 @@ export default function LegalPage() {
                 See our AI consulting for New York City.
               </a>
             </p>
+            <p className="font-body text-base leading-relaxed mt-3" style={{ color: "rgba(11,23,41,0.75)" }}>
+              Comparing legal AI?{" "}
+              <a href="/compare/harvey-alternative-for-law-firms" className="font-bold underline underline-offset-4" style={{ color: RED }}>
+                See how the Law Agent compares with Harvey
+              </a>{" "}
+              or{" "}
+              <a href="/compare/lexis-ai-vs-ai-agent-for-law-firms" className="font-bold underline underline-offset-4" style={{ color: RED }}>
+                with Lexis+ AI.
+              </a>
+            </p>
           </div>
         </div>
       </section>

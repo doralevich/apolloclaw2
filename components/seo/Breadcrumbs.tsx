@@ -46,6 +46,8 @@ const INDUSTRIES: Record<string, string> = {
 const COMPARE: Record<string, string> = {
   "ai-agent-vs-chatbot": "AI Agent vs Chatbot",
   "ai-consultant-vs-in-house": "AI Consultant vs In House",
+  "harvey-alternative-for-law-firms": "Harvey Alternative for Law Firms",
+  "lexis-ai-vs-ai-agent-for-law-firms": "Lexis+ AI vs AI Agent",
 };
 
 const HOME: Crumb = { name: "Home", url: `${SITE}/` };
