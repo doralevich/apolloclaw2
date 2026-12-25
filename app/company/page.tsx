@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import FaqLink from "@/components/FaqLink";
 import PageDates from "@/components/PageDates";
 import PageHero from "@/components/PageHero";
-import { HOME_AGENTS } from "@/components/home/agents";
 import {
-  BodyLarge, H2, HAIRLINE, NAVY, PAPER, PAPER_MUTED, RED, Section, SoftLink, TAN, TAN_INK, TAN_INK_MUTED,
+  BodyLarge, H2, HAIRLINE, NAVY, PAPER, PAPER_MUTED, RED, Section, TAN_INK, TAN_INK_MUTED,
 } from "@/components/home/ui";
 import { SCHEDULE_CONSULT_CTA, SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 import { pageDate } from "@/lib/page-dates";
@@ -35,20 +33,6 @@ export const metadata: Metadata = {
   openGraph: { images: OG_IMAGES, title: TITLE, description: DESCRIPTION, url: URL },
 };
 
-// The five shown under the founder, always labeled as AI (David, Dec 25 2026). A person
-// appears on this page only with a real name and role.
-const TEAM_AGENTS = ["The CEO Agent", "The CFO Agent", "The Law Agent", "The Medical Agent", "The Sales Agent"].map((label) => {
-  const agent = HOME_AGENTS.find((a) => a.label === label);
-  if (!agent) throw new Error(`/company: no agent named "${label}"`);
-  return agent;
-});
-
-const AGENT_POINTS = [
-  { title: "It Remembers.", body: "Your clients, your preferences and how you like things done." },
-  { title: "It Acts.", body: "It works in the tools you already use and brings you the finished draft to approve." },
-  { title: "It Stays Private.", body: "Your data is kept in an environment reserved for you." },
-];
-
 const STEPS = [
   { title: "Understand the Business", body: "We learn your workflows, your systems and where the hours go." },
   { title: "Build the Right Agent", body: "We design it around the way you work and connect it to your tools." },
@@ -56,8 +40,9 @@ const STEPS = [
 ];
 
 // Rebuilt Dec 25 2026 (David). The page described the agent three times, in the opening, "What We
-// Make" and "The First Step"; it now does so once. Team members go beside the founder when David
-// supplies real names, roles and photos.
+// Make" and "The First Step". Only people belong on this page: a row of agents under the founder came
+// off the same day because it read as staff. Team members go beside the founder when David supplies
+// real names, roles and photos.
 export default function CompanyPage() {
   return (
     <>
@@ -104,41 +89,6 @@ export default function CompanyPage() {
             <p className="font-body text-[15px]" style={{ color: TAN_INK_MUTED }}>Founder</p>
           </div>
         </div>
-      </Section>
-
-      <Section bg={TAN}>
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-          <H2 light>And the AI Agents We Build.</H2>
-          <SoftLink light href="/ai-agents">See All Agents →</SoftLink>
-        </div>
-        {/* Phones get one swipeable row with the next robot showing at the edge. */}
-        <ul className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:px-0">
-          {TEAM_AGENTS.map((a) => (
-            <li key={a.label} className="w-[58vw] max-w-[260px] shrink-0 snap-start md:w-auto md:max-w-none">
-              <Link href={a.to} className="group block" style={{ color: TAN_INK, textDecoration: "none" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={a.robot}
-                  alt=""
-                  loading="lazy"
-                  className="h-[300px] w-full object-contain object-bottom transition-transform duration-300 group-hover:-translate-y-1.5 motion-reduce:transition-none md:h-[clamp(200px,25vw,320px)]"
-                />
-                <span className="mt-4 block border-t pt-3" style={{ borderColor: "rgba(11,23,41,0.14)" }}>
-                  <span className="font-heading block text-[17px] font-bold leading-[1.25]">{a.label}</span>
-                  <span className="font-body mt-1 block text-[14.5px]" style={{ color: TAN_INK_MUTED }}>AI agent</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <ul className="mt-12 grid gap-6 md:grid-cols-3 md:gap-8">
-          {AGENT_POINTS.map((p) => (
-            <li key={p.title}>
-              <h3 className="font-heading text-[19px] font-bold" style={{ color: TAN_INK }}>{p.title}</h3>
-              <p className="font-body mt-1 text-[16px] leading-[1.55]" style={{ color: TAN_INK_MUTED }}>{p.body}</p>
-            </li>
-          ))}
-        </ul>
       </Section>
 
       <Section bg={NAVY}>

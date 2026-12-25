@@ -23,9 +23,8 @@ export function FleetGrid({ items = AGENTS }: { items?: NavItem[] }) {
       {items.map((item, i) => {
         const brand = agentBrand(item.agentTypeId);
         const { Icon } = item;
-        // Ten agents in a three-up grid leaves the tenth alone against the left edge, reading
-        // as an unfinished row. Centering it is one class. Same trick, same condition as
-        // components/home/AgentCards.tsx, so an eleventh agent needs no thought here either.
+        // A count one past a full row (it was ten once) leaves the last card alone against the left
+        // edge, reading as an unfinished row. Centering it is one class.
         const orphan = i === items.length - 1 && items.length % 3 === 1;
         return (
           <Link

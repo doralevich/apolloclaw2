@@ -9,7 +9,7 @@ import ApolloClawLogo from "@/components/ApolloClawLogo";
 
 // Site IA, current top-level order per David's direct call: Agents · Integrations · Security ·
 // Enterprise · Custom Software · Case Studies · Blog · Connect. Case Studies is a plain link to /use-cases; industry pages
-// are reached from the footer and Agents. Industries and
+// are reached from Agents. Industries and
 // Agents (which one you're hiring) are two separate triggers, briefly merged into one two-column
 // "Solutions" mega-menu and then split back out as too dense. Company used to be a small
 // dropdown (About, Security); About's content moved to /company (next.config.ts redirects the

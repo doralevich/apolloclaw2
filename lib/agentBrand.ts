@@ -31,6 +31,12 @@ export type AgentBrand = {
 };
 
 const BRANDS: Record<string, AgentBrand> = {
+  // No robot of its own yet, so it borrows the general Apollo Claw one.
+  receptionist: {
+    color: APOLLO_RED,
+    colorRgb: APOLLO_RED_RGB,
+    mascot: "/images/create-an-agent-how-built.png",
+  },
   realestate: {
     color: "#0F8743",
     colorRgb: "15, 135, 67",
