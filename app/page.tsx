@@ -1,14 +1,10 @@
 import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { WhatWeDo } from "@/components/home/WhatWeDo";
-import { HeroSteps } from "@/components/home/HeroSteps";
-import { BuiltForYou } from "@/components/home/BuiltForYou";
+import { SeeItWork } from "@/components/home/SeeItWork";
 import { Proof } from "@/components/home/Proof";
 import { AgentCards } from "@/components/home/AgentCards";
-import { HomeFaq } from "@/components/home/HomeFaq";
 import { HomeBlog } from "@/components/home/HomeBlog";
-import { HOME_FAQS } from "@/config/faqs";
 import { FinalCta } from "@/components/home/FinalCta";
 import PageDates from "@/components/PageDates";
 import { OG_IMAGES, CANONICAL_DESCRIPTION } from "@/lib/seo";
@@ -46,35 +42,20 @@ export const metadata: Metadata = {
   twitter: { title: TITLE, description: DESCRIPTION },
 };
 
-// The FAQ section's questions as structured data, from the same list the accordion renders.
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: HOME_FAQS.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-};
-
-// Section order per David's spec (Sept 27 2026), with his later calls: Hero, What We Do, Three Steps, Built
-// for You, Specialist Agents (moved up one), Proven Results, FAQ, Final CTA.
-// The Founder Note came off, and Latest Insights (added Oct 3 2026) came off again Oct 4.
-// Backgrounds: navy, cream, white, cream, navy, white, cream. The sitewide PreFooter is skipped here (RootShell) because FinalCta
-// closes the page.
+// Five sections and a close (visual rebuild, Dec 2026, David: "too much content, not enough
+// imagery"): Hero, the Donna demo, the agents, the results, the blog, the call to action. What
+// came off lives on its own page: the steps on /how-it-works, the questions (and their FAQPage
+// markup) on /faq, the four stories on /use-cases. Backgrounds: navy, white, cream, navy, white,
+// red. The sitewide PreFooter is skipped here (RootShell) because FinalCta closes the page.
 export default function HomePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <PageDates url="https://apolloclaw.ai/" name={TITLE.replace(/ \| Apollo Claw$/, "")} description={DESCRIPTION} dateModified={UPDATED} />
       <Hero />
-      <WhatWeDo />
-      <HeroSteps />
-      <BuiltForYou />
+      <SeeItWork />
       <AgentCards />
       <Proof />
       <HomeBlog />
-      <HomeFaq />
       <FinalCta />
     </>
   );

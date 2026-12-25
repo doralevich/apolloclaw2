@@ -180,8 +180,7 @@ export default function CompanyPage() {
       </section>
 
       {/* WHAT WE MAKE - white. David's statement of the product type, from the Category Design
-          document (Oct 4 2026), written to the site's copy rules. The home page carries the short
-          form (components/home/WhatWeDo.tsx). */}
+          document (Oct 4 2026), written to the site's copy rules. */}
       <section style={{ background: "#FFFFFF", color: "#1A1A1A" }} className="relative overflow-hidden">
         <div className="container mx-auto px-5 md:px-8 py-20 md:py-24 max-w-7xl">
           <ScrollReveal>

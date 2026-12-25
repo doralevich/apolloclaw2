@@ -1,29 +1,38 @@
-import { H2, PrimaryButton, Section, TAN, TAN_INK_MUTED } from "@/components/home/ui";
+import { H2, RED, Section } from "@/components/home/ui";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 
-// Section 8 of the home page, the closing call to action (David's spec, Sept 27 2026). The
-// sitewide PreFooter CTA is skipped on "/" (components/layout/RootShell.tsx) so the page ends
-// on this one instead of two in a row. Cream band like the PreFooter, with the hero's button.
+// The closing call to action (David's spec, Sept 27 2026), on red with the thumbs-up robot since
+// the visual rebuild of Dec 2026. The sitewide PreFooter CTA is skipped on "/"
+// (components/layout/RootShell.tsx) so the page ends on this one instead of two in a row.
 export function FinalCta() {
   return (
-    <Section bg={TAN}>
-      <div className="mx-auto max-w-7xl text-center">
-        <div className="py-4 md:py-6">
-          <H2 light>Your Chief of Staff Is Ready When You Are.</H2>
-          <p className="font-body mx-auto mt-5 text-[1.125rem] leading-[1.7]" style={{ color: TAN_INK_MUTED }}>
-            Let&apos;s map out what your agent could do for you.
+    <Section bg={RED}>
+      <div className="flex flex-col items-center gap-8 text-center md:flex-row md:justify-between md:gap-12 md:text-left">
+        <div>
+          <H2>Your Chief of Staff Is Ready When You Are.</H2>
+          <p className="font-body mt-4 text-[1.125rem] leading-[1.6] text-white">
+            30 relaxed minutes. You&apos;ll walk away with real ideas either way.
           </p>
-          <div className="mt-9">
-            <PrimaryButton href={SCHEDULE_CONSULT_URL} external>
-              Book a Discovery Call
-            </PrimaryButton>
-            <p className="font-body mt-4 text-[13px]" style={{ color: TAN_INK_MUTED }}>
-              30 relaxed minutes. You&apos;ll walk away with real ideas either way.
-            </p>
-          </div>
-          {/* The "See Plans and Pricing" link came off on Oct 26 2026 with the pricing page
-              hidden (David). It returns with the page. */}
+          <a
+            href={SCHEDULE_CONSULT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center justify-center whitespace-nowrap rounded-[8px] bg-white px-7 py-4 text-[14px] font-bold tracking-[0.02em] transition-opacity hover:opacity-90"
+            style={{ color: "#0B1729" }}
+          >
+            Book a Discovery Call
+          </a>
         </div>
+        {/* Stands on the band's bottom edge: the negative margin is Section's bottom padding. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/create-an-agent-how-built.png"
+          alt=""
+          loading="lazy"
+          width={243}
+          height={468}
+          className="-mb-14 h-[280px] w-auto shrink-0 md:-mb-20 md:-mt-10 md:mr-16 md:h-[380px]"
+        />
       </div>
     </Section>
   );

@@ -1,77 +1,87 @@
 import Link from "next/link";
 import { AGENTS } from "@/config/navigation";
 import { agentBrand, onLightCard } from "@/lib/agentBrand";
-import { BodyLarge, BracketLabel, H2, Section, SoftLink, TAN, TAN_INK, TAN_INK_MUTED } from "@/components/home/ui";
+import { H2, Section, SoftLink, TAN } from "@/components/home/ui";
 
-// Section 5 of the home page, Specialist Agents (David's spec, Sept 27 2026): nine agents, every
-// one in AGENTS except The College Agent, each with a home-page line of its own and its own
-// mascot (lib/agentBrand.ts), David's call to keep the agent bots. Destinations come from AGENTS
-// in config/navigation.ts, so a card always goes where the menu row goes.
-const HOME_AGENTS: { label: string; line: string }[] = [
-  { label: "The CEO Agent", line: "Reports, KPIs, and meeting briefs ready before you walk in the room." },
-  { label: "The CFO Agent", line: "Expenses categorized, payouts reconciled, and reports ready for close." },
-  { label: "The Sales Agent", line: "Qualified leads, timely follow-ups, and a calendar full of booked meetings." },
-  { label: "The Recruiting Agent", line: "Candidates screened, interviews scheduled, and onboarding underway." },
-  { label: "The Law Agent", line: "Drafts from your own templates, redlines on incoming documents, and every renewal date on track." },
-  { label: "The Insurance Agent", line: "Renewals tracked, quotes gathered, and policies compared side by side, ready for your licensed team." },
-  { label: "The Medical Agent", line: "A full schedule, referrals and authorizations tracked, and front-desk questions answered." },
-  { label: "The Real Estate Agent", line: "Leads followed up in minutes, showings scheduled, and listings drafted." },
-  { label: "The Personal Agent", line: "Inbox, calendar, research, and follow-ups handled, so your focus stays on your best work." },
+// The agents (David's spec, Sept 27 2026: every one in AGENTS except The College Agent, each with
+// its own mascot), as large robots on their own brand colours with one short line each (visual
+// rebuild, Dec 2026). Destinations come from AGENTS in config/navigation.ts, so a tile always goes
+// where the menu row goes. The tenth tile is for the business that is none of the nine.
+//
+// `robot` names a file in public/agents/robots: large versions from David's originals, for this
+// page. The small PNGs in agents/mascots stay as they are, because customers' agents use those
+// files as their saved avatars.
+const HOME_AGENTS: { label: string; line: string; robot: string }[] = [
+  { label: "The CEO Agent", line: "Briefs you before every meeting.", robot: "ceo" },
+  { label: "The Law Agent", line: "Drafts, redlines and tracks dates.", robot: "law" },
+  { label: "The CFO Agent", line: "Has the reports ready for close.", robot: "cfo" },
+  { label: "The Medical Agent", line: "Keeps the schedule full.", robot: "medical" },
+  { label: "The Sales Agent", line: "Follows up until it's booked.", robot: "sales" },
+  { label: "The Insurance Agent", line: "Tracks every renewal.", robot: "insurance" },
+  { label: "The Real Estate Agent", line: "Answers leads in minutes.", robot: "real-estate" },
+  { label: "The Recruiting Agent", line: "Screens and schedules candidates.", robot: "recruiting" },
+  { label: "The Personal Agent", line: "Runs your inbox and calendar.", robot: "personal" },
 ];
 
-const CARDS = HOME_AGENTS.map((h) => {
-  const agent = AGENTS.find((a) => a.label === h.label);
-  if (!agent) throw new Error(`AgentCards: no AGENTS entry named "${h.label}"`);
-  const brand = agentBrand(agent.agentTypeId);
-  return { ...h, to: agent.to, mascot: brand.mascot, ink: onLightCard(brand.color) };
-});
+const TILES = [
+  ...HOME_AGENTS.map((h) => {
+    const agent = AGENTS.find((a) => a.label === h.label);
+    if (!agent) throw new Error(`AgentCards: no AGENTS entry named "${h.label}"`);
+    return {
+      label: h.label,
+      line: h.line,
+      to: agent.to,
+      image: `/agents/robots/${h.robot}.webp`,
+      // onLightCard: dark enough against white to carry white text.
+      ground: onLightCard(agentBrand(agent.agentTypeId).color),
+    };
+  }),
+  {
+    label: "Your Agent",
+    line: "Built around what you do.",
+    to: "/create-an-agent",
+    image: "/images/create-an-agent-how-built.png",
+    ground: "#0B1729",
+  },
+];
 
-// Cream with white cards (David, Sept 27 2026: "two blue sections back to back"). It sits between
-// the white Built for You section and the navy Proven Results band (see app/page.tsx).
+// Phones get one swipeable row with the next tile showing at the edge; from sm up, a grid. In the
+// three-column grid the tenth tile takes the whole last row.
 export function AgentCards() {
   return (
     <Section bg={TAN}>
-      <div className="mx-auto max-w-7xl text-center">
-        <BracketLabel light>Specialist Agents</BracketLabel>
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
         <H2 light>Start With a Specialist. We Tailor It to You.</H2>
-        <div className="mt-6">
-          <BodyLarge light>Each agent is a proven starting point, shaped around your business from day one.</BodyLarge>
-        </div>
+        <SoftLink light href="/ai-agents">
+          See All Agents →
+        </SoftLink>
       </div>
 
-      <div className="mx-auto mt-12 grid max-w-7xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {CARDS.map(({ label, line, to, mascot, ink }) => (
-          <Link
-            key={label}
-            href={to}
-            className="group flex items-start gap-4 rounded-xl bg-white p-6 transition-shadow hover:shadow-[0_10px_30px_rgba(11,23,41,0.08)]"
-            style={{ border: "1px solid rgba(11,23,41,0.1)", textDecoration: "none" }}
-          >
-            {mascot && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={mascot} alt="" aria-hidden className="h-16 w-16 shrink-0 object-contain" />
-            )}
-            <span className="flex min-w-0 flex-1 flex-col self-stretch">
-              <span className="font-heading text-[17px] font-bold leading-[1.3]" style={{ color: TAN_INK }}>
-                {label}
+      <ul className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5">
+        {TILES.map(({ label, line, to, image, ground }) => (
+          <li key={label} className="w-[68vw] shrink-0 snap-start sm:w-auto sm:max-lg:last:col-span-3">
+            <Link
+              href={to}
+              className="group flex h-full flex-col overflow-hidden rounded-2xl text-white"
+              style={{ background: ground, textDecoration: "none" }}
+            >
+              <span className="flex h-[350px] items-end justify-center px-3 pt-5 sm:h-[320px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={image}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-contain object-bottom transition-transform duration-300 group-hover:-translate-y-1.5 motion-reduce:transition-none"
+                />
               </span>
-              <span className="mt-2 flex-1 text-[14px] leading-[1.65]" style={{ color: TAN_INK_MUTED }}>
-                {line}
+              <span className="block p-5">
+                <span className="font-heading block text-[17px] font-bold leading-[1.25]">{label}</span>
+                <span className="font-body mt-1.5 block text-[14.5px] leading-[1.45]">{line}</span>
               </span>
-              <span
-                className="font-mono mt-5 text-[11px] font-bold uppercase tracking-[0.12em] transition-opacity group-hover:opacity-80"
-                style={{ color: ink }}
-              >
-                Explore &rarr;
-              </span>
-            </span>
-          </Link>
+            </Link>
+          </li>
         ))}
-      </div>
-
-      <div className="mt-12 text-center">
-        <SoftLink light href="/ai-agents">See All Agents →</SoftLink>
-      </div>
+      </ul>
     </Section>
   );
 }
