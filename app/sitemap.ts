@@ -53,6 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/ai-agents/hr",           priority: 0.9, changed: "2026-09-22" },
     { path: "/get-started",  priority: 0.9, changed: "2026-09-04" },
     { path: "/company",      priority: 0.8, changed: "2026-10-27" },
+    { path: "/careers",      priority: 0.5, changed: "2026-12-25" },
     { path: "/faq",          priority: 0.8, changed: "2026-10-19" },
     { path: "/blog",         priority: 0.8, changed: "2026-09-27" },
     { path: "/use-cases", priority: 0.8, changed: "2026-10-20" },

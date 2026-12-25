@@ -37,6 +37,7 @@ const PAGES: [string, string][] = [
   ["/ai-consulting-long-island", "AI consulting for Long Island businesses, from Roslyn Heights, NY."],
   ["/ai-consulting-nyc", "AI consulting for New York City businesses, from Roslyn Heights, NY."],
   ["/company", "David Oralevich and Apollo Claw."],
+  ["/careers", "Open roles at Apollo Claw, and how to apply."],
   ["/faq", "Every question the site answers, in one place."],
   ["/blog", "Guides on what AI agents do for law firms, medical practices, insurance agencies and real estate teams."],
   ["/podcast", "The Apollo Claw podcast: David Oralevich on AI agents for real businesses, with short clips."],

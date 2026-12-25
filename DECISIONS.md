@@ -1008,6 +1008,15 @@ David: "trim the industry ones too, make them the same format" as the CEO Agent.
   endpoint still accepts a key from a tab opened earlier, and the team email, CRM note and Attio
   note list it only when one was sent.
 
+## A Careers page (Dec 25, 2026)
+
+David: "Let's add a careers page", with three positions: AI Agent Engineer, Client Onboarding Lead and
+Business Development. They are listed as open because David confirmed being ready to interview and hire
+for them. Take a role down when it is filled. Location, hours and pay are not on the page because David
+has not given them; pay ranges are due before it goes live, since New York's pay disclosure law may
+apply. JobPosting markup waits for a location. Applications go to hello@apolloclaw.ai. Linked in the
+footer under Company.
+
 ## No pricing on any public page (Nov 12, 2026)
 
 David: "I don't want to show any pricing anywhere." This reverses the Oct 4 decision (plans priced
