@@ -1,13 +1,14 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  Building2, Calculator, GraduationCap, Home,
-  Phone, Scale, ShieldCheck, Stethoscope, TrendingUp, User, UserSearch, Users,
+  Building2, GraduationCap, Home,
+  Phone, Scale, ShieldCheck, Stethoscope, TrendingUp, User, UserSearch,
   Wallet,
 } from "lucide-react";
 
-// Single source of truth for the two navigation axes: which business you run (Industries) and
-// which agent you want (Agents). Lives here rather than in Navbar.tsx
-// because the homepage renders the same lists as cards, and the two must not drift apart.
+// Single source of truth for the agent list. Lives here rather than in Navbar.tsx because the
+// home page, /ai-agents and the footer render the same list, and they must not drift apart. There
+// was an Industries list beside it until David took the last of it off (Dec 25 2026); its pages stay
+// live, reached from the related links on the use case pages, the blog and /enterprise.
 
 export type NavItem = {
   label: string;
@@ -15,7 +16,8 @@ export type NavItem = {
   to: string;
   Icon: LucideIcon;
   /** Keys agentBrand() in lib/agentBrand.ts, so a card or tile can take the agent's own colour
-   *  instead of ApolloClaw red. Only set on AGENTS; an industry is not one agent. */
+   *  instead of ApolloClaw red. Without one, the card shows the
+   *  icon instead of a robot. */
   agentTypeId?: string;
   /** `to` leaves ApolloClaw, so the link opens in a new tab.
    *
@@ -34,45 +36,13 @@ export type NavItem = {
  *  opens in two of them is worse than one that opens in none. */
 export const externalLinkProps = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-
-// Industries: which business you run. Same icon-tile treatment as Agents (David's call)
-// so the two flyouts read as one system. Academics points at the real, already-live education
-// landing page rather than a /industries/* route.
-export const INDUSTRIES: NavItem[] = [
-  // LAW FIRMS, MEDICAL PRACTICES AND INSURANCE MOVED TO AGENTS, David's call, and the pages did
-  // not move with them: /industries/law-firms, /industries/medical-practices and
-  // /industries/insurance are unchanged and still where those three rows point from. Only which
-  // menu carries them changed.
-  //
-  // It is the right menu for them. Each of those pages is titled as the agent - "Law Agent",
-  // "Medical AI Agent", "AI Insurance Agent" - so they were the only Industries rows that were
-  // really product pages, and the header note in Navbar.tsx had them staying out of Agents for a
-  // reason that no longer holds.
-  //
-  // Real Estate went too. It used to sit in both lists deliberately, which the note on AGENTS
-  // still explains; David's call that all the agents belong under Agents settles it the other
-  // way. /industries/real-estate is unchanged and is still where the Agents row points.
-  { label: "Accounting Firms", Icon: Calculator, to: "/industries/accounting-firms", description: "Client requests, document collection, and close support through every busy season." },
-  { label: "Academics", Icon: GraduationCap, to: "/ai-consulting-education", description: "Admissions, student services, and campus operations without adding headcount." },
-  // Moved out of the agent list at David's call. Neither is a product with a site of its own,
-  // and neither is a job title anybody hires for the way they hire a CFO - they are functions a
-  // business needs covered, which is the question this axis answers. Destinations are unchanged.
-  { label: "Reception & Front Desk", Icon: Phone, to: "/ai-agents/receptionist", description: "Answer calls, route messages, and book appointments, keep the front line covered." },
-  { label: "Human Resources", Icon: Users, to: "/ai-agents/hr", description: "Handle PTO requests, onboarding, and policy questions, keep records straight." },
-];
-
 // Agents: the product family, named the way each one is actually sold. "The CFO Agent" is what
 // the site, the funnel and the invoice all call it, so the nav calling it "CFO" made the menu
 // read as a list of job titles rather than a list of things you can buy.
 //
-// Renamed from DEPARTMENTS at David's call, along with the flyout's label. The two axes are now
-// Industries (which business you run) and Agents (which one you want).
+// Renamed from DEPARTMENTS at David's call, along with the flyout's label.
 //
-// Real Estate is back after being dropped from the old Departments list for resolving to the
-// same page as its Industries entry. That redundancy is real and is accepted here: it has a site
-// of its own like the rest of the family, and leaving the flagship agent out of the agent menu
-// to avoid a duplicate link was the worse trade. It still points at the Industries page, because
-// there is no /ai-agents/real-estate.
+// Real Estate points at /industries/real-estate, because there is no /ai-agents/real-estate.
 export const AGENTS: NavItem[] = [
   { label: "The CEO Agent", agentTypeId: "ceo", Icon: Building2, to: "/ai-agents/ceo", description: "Pull reports, track KPIs, and prep board decks, brief you before every meeting." },
   { label: "The CFO Agent", agentTypeId: "cfo", Icon: Wallet, to: "/ai-agents/cfo", description: "Categorize expenses, reconcile payouts, and chase invoices, prep reports for close." },
@@ -99,6 +69,9 @@ export const AGENTS: NavItem[] = [
   { label: "The Medical Agent", agentTypeId: "medical", Icon: Stethoscope, to: "/industries/medical-practices", description: "Keep the schedule full, chase referrals and authorizations, and answer what a front desk answers all day." },
   { label: "The Real Estate Agent", agentTypeId: "realestate", Icon: Home, to: "/industries/real-estate", description: "Lead follow-up in minutes, showings scheduled, and listings drafted for you." },
   { label: "The Personal Agent", agentTypeId: "personal", Icon: User, to: "/ai-agents/personal-assistant", description: "Run your inbox, calendar, research, and follow-ups, so your attention stays on the work only you can do." },
+  // Out of the old Industries list and in with the agents (David, Dec 25 2026: "keep AI receptionist
+  // options out there"). It has no robot of its own yet (lib/agentBrand.ts).
+  { label: "The AI Receptionist", agentTypeId: "receptionist", Icon: Phone, to: "/ai-agents/receptionist", description: "Answer calls, route messages, and book appointments, keep the front line covered." },
   // LAST, AND THE ONLY ONE THAT LEAVES. The College Agent is sold, built and provisioned on its
   // own property (agent-types.ts: externalUrl, and nothing in this app ever creates one), so the
   // row goes to the site that actually sells it rather than to a page here that would have to

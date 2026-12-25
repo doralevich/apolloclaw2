@@ -3,7 +3,7 @@
 import Link from "next/link";
 import ApolloClawLogo from "@/components/ApolloClawLogo";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
-import { AGENTS, INDUSTRIES, externalLinkProps } from "@/config/navigation";
+import { AGENTS, externalLinkProps } from "@/config/navigation";
 
 const NAVY = "#0B1729";
 const RED = "#D72B2B";
@@ -26,11 +26,8 @@ const navLinks = [
 // Moved here from the top nav (Navbar.tsx), David's call that a 10-item mega-menu isn't
 // needed up top for a site this size.
 //
-// DERIVED FROM config/navigation.ts, not retyped. Both of these were hand-written second copies
-// of AGENTS and INDUSTRIES, with a comment right here saying the two "must not drift apart" -
-// and they had. The Marketing Agent was listed in both after its page was deleted, and the Law,
-// Insurance and Medical agents were filed under Industries in one list and nowhere in the other.
-// A sentence asking future editors to keep two arrays in step is not a mechanism; this is.
+// DERIVED FROM config/navigation.ts, not retyped. This was a hand-written second copy of AGENTS, and
+// it drifted: The Marketing Agent stayed listed after its page was deleted.
 //
 // The fleet page leads the column. It is the one link here that is not an agent, and a
 // directory of ten is worth reaching from the place somebody lands when the column turns out
@@ -39,7 +36,6 @@ const agentLinks = [
   { label: "All Agents", to: "/ai-agents", external: undefined as true | undefined },
   ...AGENTS.map((a) => ({ label: a.label, to: a.to, external: a.external })),
 ];
-const industryLinks = INDUSTRIES.map((i) => ({ label: i.label, to: i.to }));
 
 const resourceLinks = [
   { label: "AI 101", to: "/ai-101" },
@@ -57,9 +53,8 @@ export default function Footer() {
   return (
     <footer>
       <div style={{ background: NAVY, color: "#FFFFFF" }} className="relative overflow-hidden">
-        {/* The wordmark is a watermark now rather than a footer column, which frees that column
-            up for the Industries links (David's call). aria-hidden: it is pure decoration and
-            the brand is already announced by the nav. */}
+        {/* The wordmark is a watermark rather than a footer column. aria-hidden: it is pure
+            decoration and the brand is already announced by the nav. */}
         <div
           aria-hidden
           className="pointer-events-none absolute select-none"
@@ -93,41 +88,21 @@ export default function Footer() {
           </div>
 
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
-            <div>
-              <p
-                className="font-display uppercase mb-4"
-                style={{ fontSize: 11, letterSpacing: "0.16em", color: RED, fontWeight: 700 }}
-              >
-                Industries
-              </p>
-              <div className="flex flex-col">
-                {industryLinks.map((link) => (
-                  <Link
-                    key={link.to}
-                    href={link.to}
-                    className="font-body text-[14px] transition-colors hover:text-white"
-                    style={{ color: WHITE_MUTED }}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div>
+            {/* Two short columns: one list of twelve ran far past the others (David, Dec 25 2026). */}
+            <div className="lg:col-span-2">
               <p
                 className="font-display uppercase mb-4"
                 style={{ fontSize: 11, letterSpacing: "0.16em", color: RED, fontWeight: 700 }}
               >
                 AI Agents
               </p>
-              <div className="flex flex-col">
+              <div className="columns-2 gap-6">
                 {agentLinks.map((link) => (
                   <Link
                     key={link.to}
                     href={link.to}
                     {...(link.external ? externalLinkProps : {})}
-                    className="font-body text-[14px] transition-colors hover:text-white"
+                    className="font-body block text-[14px] transition-colors hover:text-white"
                     style={{ color: WHITE_MUTED }}
                   >
                     {link.label}
