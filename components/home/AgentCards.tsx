@@ -1,57 +1,52 @@
 import Link from "next/link";
 import { HOME_AGENTS } from "@/components/home/agents";
-import { H2, Section, SoftLink, TAN, TAN_INK, TAN_INK_MUTED } from "@/components/home/ui";
+import { BodyLarge, BracketLabel, H2, Section, SoftLink, TAN, TAN_INK, TAN_INK_MUTED } from "@/components/home/ui";
 
-// The agents, as large robots on plain white cards (David, Dec 25 2026: "I don't like all the
-// colors"; the robots carry the color). The tenth card is for the business that is none of the
-// nine.
-const CARDS = [
-  ...HOME_AGENTS.map(({ label, line, to, robot }) => ({ label, line, to, image: robot })),
-  {
-    label: "Your Agent",
-    line: "Built around what you do.",
-    to: "/create-an-agent",
-    image: "/images/create-an-agent-how-built.png",
-  },
-];
-
-// Phones get one swipeable row with the next card showing at the edge; from sm up, a grid. In the
-// three-column grid the tenth card takes the whole last row.
+// Specialist Agents (David's spec, Sept 27 2026): nine white cards on cream, a small robot beside
+// each one's words. Large robots stood here for a day until David asked for these back (Dec 25 2026:
+// "make the agent cards how they were").
 export function AgentCards() {
   return (
     <Section bg={TAN}>
-      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+      <div className="mx-auto max-w-7xl text-center">
+        <BracketLabel light>Specialist Agents</BracketLabel>
         <H2 light>Start With a Specialist. We Tailor It to You.</H2>
-        <SoftLink light href="/ai-agents">
-          See All Agents →
-        </SoftLink>
+        <div className="mt-6">
+          <BodyLarge light>Each agent is a proven starting point, shaped around your business from day one.</BodyLarge>
+        </div>
       </div>
 
-      <ul className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5">
-        {CARDS.map(({ label, line, to, image }) => (
-          <li key={label} className="w-[68vw] shrink-0 snap-start sm:w-auto sm:max-lg:last:col-span-3">
-            <Link
-              href={to}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-shadow hover:shadow-lg"
-              style={{ borderColor: "rgba(11,23,41,0.1)", color: TAN_INK, textDecoration: "none" }}
-            >
-              <span className="flex h-[350px] items-end justify-center px-3 pt-5 sm:h-[320px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={image}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full object-contain object-bottom transition-transform duration-300 group-hover:-translate-y-1.5 motion-reduce:transition-none"
-                />
+      <div className="mx-auto mt-12 grid max-w-7xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {HOME_AGENTS.map(({ label, line, to, robot, ink }) => (
+          <Link
+            key={label}
+            href={to}
+            className="group flex items-start gap-4 rounded-xl bg-white p-6 transition-shadow hover:shadow-[0_10px_30px_rgba(11,23,41,0.08)]"
+            style={{ border: "1px solid rgba(11,23,41,0.1)", textDecoration: "none" }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={robot} alt="" loading="lazy" className="h-16 w-16 shrink-0 object-contain" />
+            <span className="flex min-w-0 flex-1 flex-col self-stretch">
+              <span className="font-heading text-[17px] font-bold leading-[1.3]" style={{ color: TAN_INK }}>
+                {label}
               </span>
-              <span className="block p-5">
-                <span className="font-heading block text-[17px] font-bold leading-[1.25]">{label}</span>
-                <span className="font-body mt-1.5 block text-[14.5px] leading-[1.45]" style={{ color: TAN_INK_MUTED }}>{line}</span>
+              <span className="mt-2 flex-1 text-[14px] leading-[1.65]" style={{ color: TAN_INK_MUTED }}>
+                {line}
               </span>
-            </Link>
-          </li>
+              <span
+                className="font-mono mt-5 text-[11px] font-bold uppercase tracking-[0.12em] transition-opacity group-hover:opacity-80"
+                style={{ color: ink }}
+              >
+                Explore &rarr;
+              </span>
+            </span>
+          </Link>
         ))}
-      </ul>
+      </div>
+
+      <div className="mt-12 text-center">
+        <SoftLink light href="/ai-agents">See All Agents →</SoftLink>
+      </div>
     </Section>
   );
 }
