@@ -1306,6 +1306,12 @@ the site's build times, and "Trusted Across Leadership, Portfolios, and Campuses
 Hosting is described only as a private environment or hardware in the client's building; the detail is on
 /security.
 
+**Shorter, the same evening** (David: "I also don't like the enterprise page", and asked whether it is needed).
+Kept, because "Enterprise" in the menu tells larger companies they are served. Two sections now: five
+departments, one robot each, and four security facts. The rollout story, the seven-line checklist and the
+"thirty days of training" line are gone. If it still does not earn its place, take it out of the menu and
+redirect /enterprise to /what-we-do.
+
 ## The Company page, shorter (Dec 25, 2026)
 
 David asked for a review: no mention of Apollo.io, the redundant sections merged, "Let's Find Out What
