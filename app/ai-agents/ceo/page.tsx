@@ -275,14 +275,13 @@ export default function CeoPage() {
             href="https://cal.com/therealdaveo/dbdo-consultation"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center font-bold uppercase transition-all hover:brightness-110"
+            className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110"
             style={{
-              background: RED, color: "#ffffff", fontSize: 13, letterSpacing: "0.1em",
-              padding: "14px 32px", borderRadius: 4, textDecoration: "none",
-              boxShadow: "0 8px 24px rgba(215,43,43,0.35)",
+              background: RED, color: "#ffffff", fontSize: 15,
+              padding: "14px 32px", borderRadius: 8, textDecoration: "none",
             }}
           >
-            Schedule Your Consultation
+            Book a Discovery Call
           </a>
         </div>
       </section>

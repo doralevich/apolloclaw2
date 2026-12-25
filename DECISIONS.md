@@ -1416,6 +1416,13 @@ page has one line and a link (components/FaqLink.tsx) to its group on /faq, whic
 every one of those questions. This replaces the Oct 27 rule that those pages show their own list.
 Pages for one agent, one industry or one comparison keep theirs.
 
+## One button style (Dec 25, 2026)
+
+David: "The button on the homepage bottom is horrible." Every booking button on the marketing pages is plain
+sentence-style type, 8px corners, no capitals, no typewriter face and no glow. On the red band that closes the
+home page it is navy. The industry and agent pages that said "Schedule Your Consultation" now say "Book a
+Discovery Call" like the rest.
+
 ## No agent price on marketing pages (Dec 25, 2026)
 
 David: "Cost is OK in general, but not the cost of agents." This reverses the Dec 22 decision to

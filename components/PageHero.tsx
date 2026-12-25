@@ -87,16 +87,14 @@ export default function PageHero({ title, titleAccent, accentFirst, description,
               href={cta.href}
               target={cta.href.startsWith("http") ? "_blank" : undefined}
               rel={cta.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="inline-flex items-center justify-center font-bold uppercase transition-all hover:brightness-110"
+              className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110"
               style={{
                 background: "#D72B2B",
                 color: "#ffffff",
-                fontSize: 13,
-                letterSpacing: "0.1em",
+                fontSize: 15,
                 padding: "14px 30px",
-                borderRadius: 4,
+                borderRadius: 8,
                 textDecoration: "none",
-                boxShadow: "0 8px 24px rgba(215,43,43,0.35)",
               }}
             >
               {cta.label}

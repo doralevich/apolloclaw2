@@ -201,16 +201,14 @@ export default function Footer() {
                   href="https://cal.com/therealdaveo/dbdo-consultation"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center font-bold uppercase transition-all hover:brightness-110"
+                  className="inline-flex items-center justify-center whitespace-nowrap font-bold transition-all hover:brightness-110"
                   style={{
                     background: RED,
                     color: "#FFFFFF",
-                    fontSize: 12,
-                    letterSpacing: "0.1em",
-                    padding: "12px 24px",
-                    borderRadius: 4,
+                    fontSize: 14,
+                    padding: "12px 18px",
+                    borderRadius: 8,
                     textDecoration: "none",
-                    boxShadow: "0 6px 18px rgba(215,43,43,0.3)",
                   }}
                 >
                   Book a Discovery Call

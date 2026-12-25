@@ -25,13 +25,12 @@ export function PreFooter() {
             href={CONSULT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono inline-flex items-center justify-center text-[13px] font-bold uppercase tracking-[0.1em] text-white transition-all hover:brightness-110"
+            className="inline-flex items-center justify-center text-[15px] font-bold text-white transition-all hover:brightness-110"
             style={{
               background: RED,
-              padding: "16px 34px",
-              borderRadius: 4,
+              padding: "16px 32px",
+              borderRadius: 8,
               textDecoration: "none",
-              boxShadow: "0 8px 24px rgba(215,43,43,0.35)",
             }}
           >
             Book a Discovery Call

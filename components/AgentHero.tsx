@@ -140,15 +140,13 @@ export default function AgentHero({
             {buildSlug && (
               <a
                 href={`/onboard?agent=${buildSlug}`}
-                className="font-mono inline-flex items-center justify-center rounded font-bold uppercase transition-all hover:brightness-110"
+                className="inline-flex items-center justify-center rounded-[8px] font-bold transition-all hover:brightness-110"
                 style={{
                   background: brand.color,
                   color: "#ffffff",
-                  fontSize: 13,
-                  letterSpacing: "0.1em",
+                  fontSize: 15,
                   padding: "14px 30px",
                   textDecoration: "none",
-                  boxShadow: `0 8px 24px rgba(${brand.colorRgb},0.35)`,
                 }}
               >
                 Build My Agent
@@ -158,12 +156,11 @@ export default function AgentHero({
               href={SCHEDULE_CONSULT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono inline-flex items-center justify-center rounded font-bold uppercase transition-all hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-[8px] font-bold transition-all hover:bg-white/10"
               style={{
                 background: "transparent",
                 color: "#ffffff",
-                fontSize: 13,
-                letterSpacing: "0.1em",
+                fontSize: 15,
                 padding: "14px 30px",
                 textDecoration: "none",
                 border: "1px solid rgba(255,255,255,0.28)",
