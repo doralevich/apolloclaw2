@@ -83,7 +83,7 @@ const DETAILS = [
   },
   {
     title: "Private and secure",
-    desc: "Each agent is reserved for your business alone. Hosting, monitoring and updates are part of every plan, and there is no minimum commitment.",
+    desc: "Each agent is reserved for your business alone. Hosting, monitoring and updates are part of every plan.",
   },
   {
     title: "Wired into your real stack",
@@ -273,7 +273,7 @@ export default function CreateAnAgentPage() {
               Pick how many agents you want working for you.
             </h2>
             <p className="font-body text-sm text-muted-foreground mb-10 max-w-2xl leading-relaxed">
-              Month to month, with setup included and no minimum term. Book a discovery call and we will walk you through it, or get started now.
+              Book a discovery call and we will walk you through it, or get started now.
             </p>
           </ScrollReveal>
 

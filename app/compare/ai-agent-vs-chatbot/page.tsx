@@ -102,7 +102,7 @@ const data: SeoLandingData = {
         { label: "Privacy", a: "On the chatbot vendor's servers, shared with their other customers.", b: "Private and secure, reserved for your agent alone." },
         { label: "Rules", a: "A list of canned answers.", b: "Files you can read: who it is, what it may send on its own, what it drafts for approval, what it leaves alone." },
         { label: "The model underneath", a: "Whatever the vendor chose.", b: "Claude, GPT, Gemini or Grok, switchable from a menu as better ones arrive." },
-        { label: "Setup", a: "Paste a script into your site.", b: "A short questionnaire, a build in about 15 minutes online or a custom build, then connections and a rehearsal with real scenarios." },
+        { label: "Setup", a: "Paste a script into your site.", b: "A build around how you work, then connections and a rehearsal with real scenarios." },
         { label: "Best fit", a: "A busy website with the same questions all day.", b: "An owner, partner or department head whose own work is the bottleneck." },
       ],
     },

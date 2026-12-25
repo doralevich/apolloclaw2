@@ -55,7 +55,7 @@ export function GET() {
     "",
     "Apollo Claw is an AI consulting and implementation firm in Roslyn Heights, New York, founded by David Oralevich. It serves Long Island, New York City and businesses across the United States.",
     "",
-    "An agent is built for one person or one department from a short questionnaire about the business, its people, its tools and its voice. It connects to email, calendar, documents, CRM and practice-management systems the customer already uses, and it drafts for approval before anything is sent on the customer's behalf. Setup, hosting, monitoring and updates are part of every plan; hands-on onboarding and training come with every custom build.",
+    "An agent is built for one person or one department from a short questionnaire about the business, its people, its tools and its voice. It connects to email, calendar, documents, CRM and practice-management systems the customer already uses, and it drafts for approval before anything is sent on the customer's behalf. Hosting, monitoring and updates are part of every plan; hands-on onboarding and training come with every custom build.",
     "",
     "## Pages",
     "",

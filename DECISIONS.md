@@ -1265,3 +1265,23 @@ After the home page went out, the same large robots went onto every page with th
 - **Text in a brand colour on navy** goes through `vividOnDark()`. The CFO's navy badge and punch
   line were all but unreadable on the navy hero.
 - Marketing and College have no large file yet, so they fall back to `mascot`.
+
+## No setup time, and no "month to month, setup included" (Dec 25, 2026)
+
+David: "we need to remove the 15 minute sale throughout the site. That's just for VPS." The claim
+that an agent is built in about 15 minutes was on the agent and industry pages, the comparison
+pages, /pricing and thirteen FAQ lists. It only ever described the online build.
+
+- No marketing page gives a build time. SETUP_TIME_ANSWER in config/faqs.ts is still the one answer
+  to "how long does setup take?": it depends on the tools and the work, scoped first, tested
+  before go-live. The three steps on the agent pages are Setup, First Week Live and Month 1+.
+- The onboarding form still says it takes about 15 minutes, because that is how long the form
+  takes to fill in.
+- "Within minutes" about answering a lead or an inquiry is a different claim and stays.
+
+"Month to month, with setup included" came off the same day (David: "That's not right. Off the
+site completely"). It also contradicted PRICING_FAQ_ANSWER, which says a one-time setup plus a flat
+monthly rate. Agent pages, comparison pages, FAQs and llms.txt name no contract length and never
+call setup included. This replaces the wording set on Oct 19, 2026. Two places still describe the
+online plans, because they state what a buyer is charged: /terms and the checkout step of the
+onboarding form. Changing those is David's call.

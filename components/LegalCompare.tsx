@@ -100,8 +100,8 @@ export default function LegalCompare({ data: d }: { data: LegalCompareData }) {
                 { label: "Research", a: d.theirs.research, b: "Matter background and document summaries. Keep the research service you trust." },
                 { label: "Drafting", a: d.theirs.drafting, b: "First drafts and redlines from your own templates and positions." },
                 { label: "Works with", a: d.theirs.worksWith, b: "Clio, Filevine, MyCase, PracticePanther, Outlook and shared drives." },
-                { label: "Getting started", a: d.theirs.start, b: "Built online in about 15 minutes, or a discovery call for a custom build." },
-                { label: "How it is sold", a: d.theirs.sold, b: "Month to month, with setup included." },
+                { label: "Getting started", a: d.theirs.start, b: "A discovery call, then a build around how your firm works." },
+                { label: "How it is sold", a: d.theirs.sold, b: "Scoped with your firm on a discovery call." },
                 { label: "Who decides", a: "Your attorneys.", b: "Your attorneys." },
               ],
               note: (

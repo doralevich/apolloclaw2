@@ -67,12 +67,12 @@ const features = [
 
 const process = [
   {
-    phase: "First 15 Minutes",
+    phase: "Setup",
     title: "Your Bot Is Built",
-    desc: "Answer a short questionnaire and your custom bot is built online in about 15 minutes, private and secure from the start. Connect your inbox and calendar and it learns your communication style, with every technical step handled for you.",
+    desc: "We build your bot around how you work, private and secure, and run it through real scenarios before go-live. Connect your inbox and calendar and it learns your communication style, with every technical step handled for you.",
   },
   {
-    phase: "Week 1",
+    phase: "First Week Live",
     title: "Your Bot Goes to Work",
     desc: "Morning briefings start arriving before 8am. Meeting prep appears in your inbox before every call. Emails are drafted. Follow-ups are tracked. You review, approve, move.",
   },
@@ -199,7 +199,7 @@ export default function CeoPage() {
           <div className="text-center mb-14">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>The Process</p>
             <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>
-              From Questionnaire to Running in About 15 Minutes
+              From First Call to Working Agent
             </h2>
           </div>
           <div className="flex flex-col gap-0">
@@ -269,7 +269,7 @@ export default function CeoPage() {
             Built for Executives Who Value Their Time
           </h2>
           <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "rgba(11,23,41,0.65)" }}>
-            Every CEO Bot deployment is set up around your organization, month to month with setup included. Book a consultation for a custom build.
+            Every CEO Bot deployment is set up around your organization. Book a discovery call and we will scope yours with you.
           </p>
           <a
             href="https://cal.com/therealdaveo/dbdo-consultation"

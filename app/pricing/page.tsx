@@ -43,12 +43,12 @@ const team = PLANS_ON_SALE.find((p) => p.id === "team");
 export const metadata: Metadata = {
   title: { absolute: "Plans | Apollo Claw" },
   description:
-    "Apollo Claw plans for one agent, a small team or an executive bench: month to month, setup included, hosting and updates built in. Custom builds on a call.",
+    "Apollo Claw plans for one agent, a small team or an executive bench, with hosting and updates built in. Custom builds on a call.",
   alternates: { canonical: "https://apolloclaw.ai/pricing" },
   openGraph: {
     images: OG_IMAGES,
     title: "Plans | Apollo Claw",
-    description: "AI agents built around your business, month to month, with hosting and updates included.",
+    description: "AI agents built around your business, with hosting and updates included.",
     url: "https://apolloclaw.ai/pricing",
     type: "website",
   },
@@ -99,7 +99,7 @@ const INCLUDED = [
 ];
 
 const STEPS = [
-  { title: "We set it up", body: "Answer a short questionnaire about your business. Your custom agent is built from it in about 15 minutes and connected to your chat app." },
+  { title: "We set it up", body: "Answer a short questionnaire about your business. Your custom agent is built from it and connected to your chat app." },
   { title: "It learns your business", body: "It reads what you shared and the apps you connect, and keeps notes as it works." },
   { title: "It works for you", body: "Message it like a colleague. It drafts, follows up, schedules and reports back." },
 ];
@@ -115,7 +115,7 @@ const FAQS = [
       ? `Yes. On ${team.label}, add agents right from your dashboard; the cost is shown before you confirm. Once you reach ${team.upgradeAt ?? 6}, Executive is usually the better fit.`
       : "Yes, from your dashboard, or move up a plan.",
   },
-  { q: "Can I cancel?", a: "Any time. Plans are month to month, with setup included and no minimum term." },
+  { q: "Can I cancel?", a: "Yes, from your dashboard, at any time." },
   {
     q: "What if I need more?",
     a: "Executive includes ten agents. For more than that, several users, or agents that share one memory, we build it with you. Book a call.",
@@ -149,7 +149,7 @@ export default function PricingPage() {
           AI Agents That Work for Your Business.
         </h1>
         <p className="font-body mx-auto mt-5 max-w-2xl text-[1.125rem] leading-[1.6]" style={{ color: INK_MUTED }}>
-          Pick how many agents you want working for you. Setup is included, you can cancel any time, and we walk you through the details on a short call.
+          Pick how many agents you want working for you, and we walk you through the details on a short call.
         </p>
       </section>
 
