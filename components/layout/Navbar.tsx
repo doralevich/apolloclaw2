@@ -249,12 +249,6 @@ export default function Navbar() {
     },
     {
       kind: "link",
-      label: "Security",
-      to: "/security",
-      active: (p) => p.startsWith("/security"),
-    },
-    {
-      kind: "link",
       label: "Enterprise",
       to: "/enterprise",
       active: (p) => p.startsWith("/enterprise"),
@@ -322,7 +316,7 @@ export default function Navbar() {
               <ApolloClawLogo ink={NAV_INK} height={36} />
             </Link>
 
-            {/* Full row from xl (1280px) up; tablets and small laptops get the menu button. Eight links
+            {/* Full row from xl (1280px) up; tablets and small laptops get the menu button. Seven links
                 plus the button only stay inside the margins at 1280 with the tighter gap and type,
                 which relax from 1400px. */}
             <div className="hidden flex-1 items-center justify-center gap-4 xl:flex min-[1400px]:gap-6">

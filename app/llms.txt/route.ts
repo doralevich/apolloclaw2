@@ -17,7 +17,6 @@ const PAGES: [string, string][] = [
   ["/compare/ai-consultant-vs-in-house", "Hire a consultant or build in house: time to value, what you keep, and when each is right."],
   ["/compare/harvey-alternative-for-law-firms", "Harvey and the Law Agent compared for small law firms: legal research and drafting, or intake, follow-up, deadlines and client updates."],
   ["/compare/lexis-ai-vs-ai-agent-for-law-firms", "Lexis+ AI (Lexis+ with Protégé) and the Law Agent compared for law firms: legal research and citations, or intake, follow-up, deadlines and client updates."],
-  ["/how-it-works", "The four steps from a discovery call to an agent in production."],
   ["/ai-agents", "Every agent Apollo Claw builds: CEO, CFO, Sales, Recruiting, Law, Insurance, Medical, Real Estate, HR, Receptionist and Personal."],
   ["/ai-agents/ceo", "The CEO Agent: an AI chief of staff for inbox, calendar, follow-ups and a morning brief."],
   ["/ai-agents/cfo", "The CFO Agent: a daily cash view, invoice follow-up and flagged exceptions."],
