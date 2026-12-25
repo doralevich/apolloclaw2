@@ -70,23 +70,6 @@ export default function Footer() {
         </div>
 
         <div className="container relative z-10 mx-auto px-5 md:px-8 py-16">
-          {/* The Weekly Claw, as one row rather than the full-width band it used to have above
-              the footer - David's call that the band took too much space on every page. */}
-          <div
-            className="mb-12 flex flex-col gap-4 pb-10 md:flex-row md:items-center md:justify-between md:gap-10"
-            style={{ borderBottom: "1px solid rgba(255,255,255,0.12)" }}
-          >
-            <div>
-              <p className="font-heading text-[17px] font-bold" style={{ color: "#FFFFFF" }}>
-                The Weekly Claw
-              </p>
-              <p className="font-body mt-1 text-[13.5px]" style={{ color: WHITE_MUTED }}>
-                What happened in AI last week and what to watch this week, in your inbox every Monday.
-              </p>
-            </div>
-            <NewsletterForm />
-          </div>
-
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
             {/* Two short columns: one list of twelve ran far past the others (David, Dec 25 2026). */}
             <div className="lg:col-span-2">
@@ -222,6 +205,13 @@ export default function Footer() {
                 >
                   Book a Discovery Call
                 </a>
+              </div>
+              {/* The newsletter, small and inside the column. It was a full-width row above the footer
+                  links until David asked for a smaller one (Dec 25 2026). */}
+              <div className="mt-7 max-w-[260px]">
+                <p className="font-heading text-[14px] font-bold" style={{ color: "#FFFFFF" }}>The Weekly Claw</p>
+                <p className="font-body mb-2.5 mt-0.5 text-[13px]" style={{ color: WHITE_MUTED }}>AI news, every Monday.</p>
+                <NewsletterForm />
               </div>
             </div>
           </div>

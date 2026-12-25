@@ -1310,7 +1310,8 @@ The page lists only real people, with real names and roles; agents are always la
 footer column of four. Three of those pages stay live without a menu link (accounting firms, education,
 human resources). The fourth, the AI Receptionist, is now in the agents list, so it is in the Agents menu,
 on /ai-agents and in the footer (David: "keep AI receptionist options out there"). The footer shows
-the agents in two short columns, because one list of twelve was too long.
+the agents in two short columns, because one list of twelve was too long, and
+The Weekly Claw sign-up moved from a full-width row to a small field under Let's Talk.
 
 ## Large robots on the agent pages (Dec 25, 2026)
 

@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { RED, TAN_INK } from "@/components/home/ui";
 import { trackEvent } from "@/lib/analytics";
 
 // Posts to /api/subscribe, which subscribes the address to the Sendy list "Apollo Claw: The AI Edge". This is
-// the real signup, not a placeholder. Lives in the footer as one compact row (David's call: the
-// full-width band it had above the footer took too much space on every page), hence the
-// dark-background styling.
+// the real signup, not a placeholder. Sits small under Let's Talk in the footer (David, Dec 25 2026),
+// hence the dark-background styling.
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -42,38 +40,39 @@ export function NewsletterForm() {
 
   if (status === "success") {
     return (
-      <p className="text-sm font-semibold" style={{ color: "#FFFFFF" }}>
+      <p role="status" className="font-body text-[13.5px] font-semibold" style={{ color: "#FFFFFF" }}>
         You&apos;re in. Look out for The Weekly Claw.
       </p>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-wrap items-center gap-2.5">
-      <label htmlFor="weekly-claw-email" className="sr-only">
-        Email address
-      </label>
-      <input
-        id="weekly-claw-email"
-        type="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="your@email.com"
-        required
-        disabled={status === "loading"}
-        className="min-w-0 flex-1 rounded-full border bg-white px-4 py-2.5 text-sm outline-none"
-        style={{ borderColor: "rgba(255,255,255,0.2)", color: TAN_INK }}
-      />
-      <button
-        type="submit"
-        disabled={status === "loading" || !email}
-        className="font-mono rounded-full px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-all hover:brightness-110 disabled:opacity-60"
-        style={{ background: RED }}
-      >
-        {status === "loading" ? "Subscribing…" : "Subscribe →"}
-      </button>
+    <form onSubmit={handleSubmit}>
+      <div className="flex rounded border focus-within:border-white" style={{ borderColor: "rgba(255,255,255,0.3)" }}>
+        <label htmlFor="weekly-claw-email" className="sr-only">
+          Email address for The Weekly Claw
+        </label>
+        {/* 16px on phones, or iOS zooms the page when the field is tapped. */}
+        <input
+          id="weekly-claw-email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Your email"
+          required
+          disabled={status === "loading"}
+          className="font-body min-w-0 flex-1 bg-transparent px-3 py-2 text-[16px] text-white outline-none placeholder:text-white/60 sm:text-[13.5px]"
+        />
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="font-body shrink-0 px-3 text-[13px] font-bold text-white transition-opacity hover:opacity-70 disabled:opacity-60"
+        >
+          {status === "loading" ? "Joining…" : "Join"}
+        </button>
+      </div>
       {status === "error" && (
-        <p className="w-full text-xs" style={{ color: "#FF8A8B" }}>
+        <p role="alert" className="mt-2 text-xs" style={{ color: "#FF8A8B" }}>
           {errorMsg}
         </p>
       )}
