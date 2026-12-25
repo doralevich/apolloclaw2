@@ -4,8 +4,7 @@ import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 
 // Posts to /api/subscribe, which subscribes the address to the Sendy list "Apollo Claw: The AI Edge". This is
-// the real signup, not a placeholder. Sits small under Let's Talk in the footer (David, Dec 25 2026),
-// hence the dark-background styling.
+// the real signup, not a placeholder. Shown in components/layout/NewsletterPopup.tsx, on white.
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -40,7 +39,7 @@ export function NewsletterForm() {
 
   if (status === "success") {
     return (
-      <p role="status" className="font-body text-[13.5px] font-semibold" style={{ color: "#FFFFFF" }}>
+      <p role="status" className="font-body text-[16px] font-semibold text-black">
         You&apos;re in. Look out for The Weekly Claw.
       </p>
     );
@@ -48,7 +47,7 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <div className="flex rounded border focus-within:border-white" style={{ borderColor: "rgba(255,255,255,0.3)" }}>
+      <div className="flex gap-2">
         <label htmlFor="weekly-claw-email" className="sr-only">
           Email address for The Weekly Claw
         </label>
@@ -61,18 +60,19 @@ export function NewsletterForm() {
           placeholder="Your email"
           required
           disabled={status === "loading"}
-          className="font-body min-w-0 flex-1 bg-transparent px-3 py-2 text-[16px] text-white outline-none placeholder:text-white/60 sm:text-[13.5px]"
+          className="font-body h-11 min-w-0 flex-1 rounded-lg border border-black/25 bg-white px-3.5 text-[16px] text-black outline-none placeholder:text-black/50 focus:border-black"
         />
         <button
           type="submit"
           disabled={status === "loading"}
-          className="font-body shrink-0 px-3 text-[13px] font-bold text-white transition-opacity hover:opacity-70 disabled:opacity-60"
+          className="font-body h-11 shrink-0 rounded-lg px-5 text-[14px] font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+          style={{ background: "#D72B2B" }}
         >
           {status === "loading" ? "Joining…" : "Join"}
         </button>
       </div>
       {status === "error" && (
-        <p role="alert" className="mt-2 text-xs" style={{ color: "#FF8A8B" }}>
+        <p role="alert" className="font-body mt-2 text-[14px]" style={{ color: "#B42318" }}>
           {errorMsg}
         </p>
       )}

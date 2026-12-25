@@ -20,7 +20,7 @@ export function Proof() {
         {RESULTS.map((r) => (
           <div key={r.figure} className="flex flex-col pt-6" style={{ borderTop: `1px solid ${HAIRLINE}`, color: PAPER }}>
             <dt className="font-heading text-[1.15rem] font-bold">{r.unit}</dt>
-            <dd className="-order-1 font-heading whitespace-nowrap text-[clamp(3.25rem,5.4vw,4.75rem)] font-extrabold leading-none tracking-tight">
+            <dd className="-order-1 font-heading whitespace-nowrap text-[3.25rem] md:text-[clamp(2.5rem,5.4vw,4.75rem)] font-extrabold leading-none tracking-tight">
               {r.figure}
             </dd>
             <dd className="font-body mt-2 max-w-[20rem] text-[16px] leading-[1.55]" style={{ color: PAPER_MUTED }}>

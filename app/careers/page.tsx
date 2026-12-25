@@ -119,7 +119,7 @@ export default function CareersPage() {
         <a
           href={MAILTO}
           className="mt-10 inline-flex items-center justify-center rounded-[8px] bg-white px-7 py-4 text-[15px] font-bold transition-opacity hover:opacity-90"
-          style={{ color: "#0B1729" }}
+          style={{ color: "#000000" }}
         >
           {EMAIL}
         </a>

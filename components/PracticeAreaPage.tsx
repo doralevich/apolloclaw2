@@ -87,15 +87,15 @@ export default function PracticeAreaPage({ data }: { data: PracticeAreaData }) {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-14">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>{data.painsKicker}</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4" style={{ color: NAVY }}>{data.painsHeading}</h2>
-            <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>{data.painsIntro}</p>
+            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4" style={{ color: "#000000" }}>{data.painsHeading}</h2>
+            <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "#000000" }}>{data.painsIntro}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {data.pains.map((p) => (
               <div key={p.title} className="rounded-xl p-7" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.07)" }}>
                 <div className="w-8 h-[2px] mb-4 rounded-full" style={{ background: RED }} />
-                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{p.title}</h3>
-                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{p.desc}</p>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{p.title}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{p.desc}</p>
               </div>
             ))}
           </div>
@@ -129,8 +129,8 @@ export default function PracticeAreaPage({ data }: { data: PracticeAreaData }) {
       <section style={{ background: CREAM }} className="py-16">
         <div className="container mx-auto max-w-4xl px-5 md:px-8 text-center">
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>The Standard</p>
-          <h2 className="font-display text-2xl md:text-3xl font-bold mb-4" style={{ color: NAVY }}>Attorneys Decide. The Agent Prepares.</h2>
-          <p className="font-body text-base leading-relaxed" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <h2 className="font-display text-2xl md:text-3xl font-bold mb-4" style={{ color: "#000000" }}>Attorneys Decide. The Agent Prepares.</h2>
+          <p className="font-body text-base leading-relaxed" style={{ color: "#000000" }}>
             Anything filed with a court, any advice given to a client, any view on the merits, and anything that needs a signature goes
             through a licensed attorney. The agent screens, drafts, tracks and reminds, and it drafts for approval until you widen its
             leash. Privilege is protected on every build; your firm&apos;s own confidentiality rules sit on top.
@@ -143,13 +143,13 @@ export default function PracticeAreaPage({ data }: { data: PracticeAreaData }) {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-12">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>FAQ</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>Questions {data.name} Firms Ask</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>Questions {data.name} Firms Ask</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {data.faqs.map((f) => (
               <div key={f.q} className="rounded-xl p-7" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.07)" }}>
-                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{f.q}</h3>
-                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{f.a}</p>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{f.q}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{f.a}</p>
               </div>
             ))}
           </div>
@@ -161,18 +161,18 @@ export default function PracticeAreaPage({ data }: { data: PracticeAreaData }) {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-12">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>AI for Law Firms</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>Every Practice Area We Build For</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>Every Practice Area We Build For</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {siblings.map((s) => (
               <Link key={s.href} href={s.href} className="block rounded-xl p-6 transition-transform hover:-translate-y-0.5" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.07)", textDecoration: "none" }}>
-                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{s.label}</h3>
-                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{s.desc}</p>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{s.label}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{s.desc}</p>
                 <span className="font-body text-sm font-bold mt-3 inline-block" style={{ color: RED }}>Read more →</span>
               </Link>
             ))}
           </div>
-          <p className="font-body text-center text-sm mt-10" style={{ color: "rgba(11,23,41,0.6)" }}>
+          <p className="font-body text-center text-sm mt-10" style={{ color: "#000000" }}>
             The agent behind every one of these is <Link href="/ai-agents/legal" style={{ color: RED, fontWeight: 700 }}>the Law Agent</Link>, set up for your practice from a short questionnaire.
           </p>
         </div>

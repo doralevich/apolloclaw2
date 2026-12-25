@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import FaqLink from "@/components/FaqLink";
+import Link from "next/link";
 import PageDates from "@/components/PageDates";
 import PageHero from "@/components/PageHero";
-import {
-  BodyLarge, H2, HAIRLINE, NAVY, PAPER, PAPER_MUTED, RED, Section, TAN_INK, TAN_INK_MUTED,
-} from "@/components/home/ui";
+import { Proof } from "@/components/home/Proof";
+import { BodyLarge, H2, RED, Section, SoftLink, TAN, TAN_INK, TAN_INK_MUTED } from "@/components/home/ui";
 import { SCHEDULE_CONSULT_CTA, SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 import { pageDate } from "@/lib/page-dates";
 import { OG_IMAGES, PERSON_REF, breadcrumbJsonLd } from "@/lib/seo";
@@ -33,16 +32,29 @@ export const metadata: Metadata = {
   openGraph: { images: OG_IMAGES, title: TITLE, description: DESCRIPTION, url: URL },
 };
 
-const STEPS = [
-  { title: "Understand the Business", body: "We learn your workflows, your systems and where the hours go." },
-  { title: "Build the Right Agent", body: "We design it around the way you work and connect it to your tools." },
-  { title: "Stay With You", body: "We train your team, refine the agent and support you after launch." },
+const PRINCIPLES = [
+  { title: "You Have the Final Say.", body: "Your agent drafts and prepares. Your people approve what goes out." },
+  { title: "Your Data Stays Yours.", body: "Every agent is private and reserved for one client. We never sell or share your information." },
+  { title: "We Stay After Launch.", body: "We train your team, then keep refining the agent as your business changes." },
 ];
 
-// Rebuilt Dec 25 2026 (David). The page described the agent three times, in the opening, "What We
-// Make" and "The First Step". Only people belong on this page: a row of agents under the founder came
-// off the same day because it read as staff. Team members go beside the founder when David supplies
-// real names, roles and photos.
+const PANELS = [
+  {
+    title: "Headquartered in Roslyn Heights, New York.",
+    body: "We serve New York City, Long Island and businesses across the United States.",
+    link: { label: "Contact Us", href: "/contact" },
+  },
+  {
+    title: "Join the Team.",
+    body: "We're hiring in engineering, client onboarding and business development.",
+    link: { label: "See Open Roles", href: "/careers" },
+  },
+];
+
+// The company, never the product: the founder, what it stands for, what clients got back, where it is and
+// who it is hiring. "How We Work" and the FAQ link came off, and an earlier row of agents read as staff
+// (David, Dec 25 2026). Team members go beside the founder when David supplies real names, roles and
+// photos.
 export default function CompanyPage() {
   return (
     <>
@@ -87,24 +99,49 @@ export default function CompanyPage() {
             </div>
             <p className="font-heading mt-7 text-[18px] font-bold" style={{ color: TAN_INK }}>David Oralevich</p>
             <p className="font-body text-[15px]" style={{ color: TAN_INK_MUTED }}>Founder</p>
+            <div className="mt-5">
+              <SoftLink light href="/podcast">Watch David on the Podcast →</SoftLink>
+            </div>
           </div>
         </div>
       </Section>
 
-      <Section bg={NAVY}>
-        <H2>How We Work.</H2>
-        <ol className="mt-10 grid gap-8 md:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="pt-6" style={{ borderTop: `1px solid ${HAIRLINE}` }}>
-              <span className="font-heading text-[2.25rem] font-extrabold leading-none" style={{ color: RED }}>{i + 1}</span>
-              <h3 className="font-heading mt-4 text-[1.25rem] font-bold" style={{ color: PAPER }}>{s.title}</h3>
-              <p className="font-body mt-2 text-[16px] leading-[1.55]" style={{ color: PAPER_MUTED }}>{s.body}</p>
+      <Section bg={TAN}>
+        <H2 light>What We Stand For.</H2>
+        <ul className="mt-10 grid gap-x-10 gap-y-9 md:grid-cols-3">
+          {PRINCIPLES.map((p) => (
+            <li key={p.title} className="pt-6" style={{ borderTop: `3px solid ${RED}` }}>
+              <h3 className="font-heading text-[clamp(1.4rem,2vw,1.75rem)] font-bold leading-[1.15] tracking-tight" style={{ color: TAN_INK }}>
+                {p.title}
+              </h3>
+              <p className="font-body mt-3 text-[17px] leading-[1.55]" style={{ color: TAN_INK_MUTED }}>{p.body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </Section>
 
-      <FaqLink group="company" text="Questions before you call?" />
+      <Proof />
+
+      <Section bg="#FFFFFF">
+        <div className="grid gap-6 md:grid-cols-2">
+          {PANELS.map((p) => (
+            <Link
+              key={p.title}
+              href={p.link.href}
+              className="group flex flex-col rounded-2xl p-8 transition-shadow hover:shadow-[0_14px_40px_rgba(11,23,41,0.1)] md:p-10"
+              style={{ background: TAN, textDecoration: "none" }}
+            >
+              <h2 className="font-heading text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold leading-[1.12] tracking-tight" style={{ color: TAN_INK, textWrap: "balance" }}>
+                {p.title}
+              </h2>
+              <p className="font-body mb-8 mt-3 max-w-[28rem] text-[17px] leading-[1.55]" style={{ color: TAN_INK_MUTED }}>{p.body}</p>
+              <span className="font-heading mt-auto text-[15px] font-bold" style={{ color: TAN_INK }}>
+                {p.link.label} <span aria-hidden style={{ color: RED }}>→</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </Section>
     </>
   );
 }

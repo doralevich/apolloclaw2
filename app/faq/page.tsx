@@ -95,7 +95,7 @@ export default function FAQPage() {
                 key={g.id}
                 href={`#${g.id}`}
                 className="font-body rounded-full border px-4 py-2 text-[13.5px] font-semibold transition-colors hover:border-[#D72B2B] hover:text-[#D72B2B]"
-                style={{ borderColor: "rgba(11,23,41,0.15)", color: "#0B1729" }}
+                style={{ borderColor: "rgba(11,23,41,0.15)", color: "#000000" }}
               >
                 {g.title}
               </a>

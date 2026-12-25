@@ -1,22 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Button } from "@/components/ui/button";
 import { OG_IMAGES } from "@/lib/seo";
 
+const URL = "https://apolloclaw.ai/blog/ai-assistant-for-ceo";
+const TITLE = "What an AI Assistant for CEOs Actually Does (and Doesn't Do)";
+
 export const metadata: Metadata = {
   // Absolute, without the brand: with the layout template this ran to 74 characters (audit, Nov 12 2026).
-  title: { absolute: "What an AI Assistant for CEOs Actually Does (and Doesn't Do)" },
+  title: { absolute: TITLE },
   description:
     "Learn how a CEO agent AI handles briefings, research, and follow-up, and where the CEO still makes the calls. CEO productivity AI, explained plainly.",
   alternates: {
-    canonical: "https://apolloclaw.ai/blog/ai-assistant-for-ceo",
+    canonical: URL,
   },
   openGraph: {
     images: OG_IMAGES,
-    title: "What an AI Assistant for CEOs Actually Does (and Doesn't Do)",
+    title: TITLE,
     description:
       "Learn how a CEO agent AI handles briefings, research, and follow-up, and where the CEO still makes the calls. CEO productivity AI, explained plainly.",
-    url: "https://apolloclaw.ai/blog/ai-assistant-for-ceo",
+    url: URL,
     type: "article",
   },
 };
@@ -97,6 +101,7 @@ export default function AiAssistantForCeoPost() {
             The honest breakdown: where a CEO agent AI takes the wheel, and where you still need to be
             in the room.
           </p>
+          <ShareLinks url={URL} title={TITLE} tone="dark" className="mt-8" />
         </div>
       </section>
 
@@ -106,13 +111,13 @@ export default function AiAssistantForCeoPost() {
           {/* Article */}
           <article className="max-w-none">
             {/* Intro */}
-            <p className="font-body text-base leading-relaxed mb-6" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-6" style={{ color: "#000000" }}>
               Every week, more CEOs ask us the same question: &ldquo;If I deploy an{" "}
               <strong>AI assistant for CEO</strong> workflows, what does it actually handle, and what do
               I still own?&rdquo; It&apos;s the right question. And the honest answer is more nuanced than most
               vendors will tell you.
             </p>
-            <p className="font-body text-base leading-relaxed mb-8" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-8" style={{ color: "#000000" }}>
               This post is the unvarnished version. No hype. Just a clear line between what a{" "}
               <strong>CEO agent AI</strong> genuinely does well and where human judgment, your judgment,
               is still the irreplaceable ingredient.
@@ -121,22 +126,22 @@ export default function AiAssistantForCeoPost() {
             {/* Section 1 */}
             <h2
               className="font-display font-bold mt-10 mb-4"
-              style={{ fontSize: "clamp(20px, 2.2vw, 28px)", color: NAVY }}
+              style={{ fontSize: "clamp(20px, 2.2vw, 28px)", color: "#000000" }}
             >
               What the AI Handles
             </h2>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               A properly configured <strong>CEO agent AI</strong> is built to absorb the layer of work
               that currently sits between you and your highest-value thinking. That includes:
             </p>
 
             <h3
               className="font-display font-bold mt-6 mb-2"
-              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: NAVY }}
+              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: "#000000" }}
             >
               Morning Briefings and Daily Context
             </h3>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               Before your first meeting, the AI has already read your calendar, triaged your inbox by
               priority, checked in on your open pipeline, and assembled a plain-language summary of
               what needs your attention today, and what can wait. You walk in already oriented.
@@ -144,11 +149,11 @@ export default function AiAssistantForCeoPost() {
 
             <h3
               className="font-display font-bold mt-6 mb-2"
-              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: NAVY }}
+              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: "#000000" }}
             >
               Meeting Preparation and Follow-Through
             </h3>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               An <strong>AI assistant for CEO</strong> doesn&apos;t just pull the agenda; it prepares the
               talking points, researches who you&apos;re meeting, flags relevant context from past
               interactions, and sets up post-meeting follow-ups before the call is over. Commitments made
@@ -157,11 +162,11 @@ export default function AiAssistantForCeoPost() {
 
             <h3
               className="font-display font-bold mt-6 mb-2"
-              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: NAVY }}
+              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: "#000000" }}
             >
               Executive Communication Drafting
             </h3>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               The AI drafts; you decide. Investor updates, team-wide communications, client responses,
               board summaries: all written in your voice, from your actual data, ready for your review.
               You read, adjust the tone, hit send. The blank page never stalls you again.
@@ -169,11 +174,11 @@ export default function AiAssistantForCeoPost() {
 
             <h3
               className="font-display font-bold mt-6 mb-2"
-              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: NAVY }}
+              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: "#000000" }}
             >
               Research and Competitive Intelligence
             </h3>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               Before the board asks about the competitor who just raised a round, your AI already has a
               clean brief on their positioning, recent moves, and what it means for your roadmap.{" "}
               <strong>CEO productivity AI</strong> tools like this cut the prep time on strategic decisions
@@ -182,11 +187,11 @@ export default function AiAssistantForCeoPost() {
 
             <h3
               className="font-display font-bold mt-6 mb-2"
-              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: NAVY }}
+              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: "#000000" }}
             >
               CRM Oversight and Pipeline Health
             </h3>
-            <p className="font-body text-base leading-relaxed mb-8" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-8" style={{ color: "#000000" }}>
               Stalled deals get flagged. Deals that haven&apos;t been touched in 30 days get surfaced. The AI
               monitors the CRM so you don&apos;t have to live in it, and your team knows that nothing falls
               through without you seeing it first.
@@ -195,11 +200,11 @@ export default function AiAssistantForCeoPost() {
             {/* Section 2 */}
             <h2
               className="font-display font-bold mt-10 mb-4"
-              style={{ fontSize: "clamp(20px, 2.2vw, 28px)", color: NAVY }}
+              style={{ fontSize: "clamp(20px, 2.2vw, 28px)", color: "#000000" }}
             >
               What the CEO Still Owns: No Exception
             </h2>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               Here&apos;s where the honest conversation starts. AI is genuinely powerful, and the gains in{" "}
               <strong>CEO productivity AI</strong> tools are real. But the decisions that define a company
               aren&apos;t mechanical, and no well-built AI system pretends otherwise.
@@ -207,11 +212,11 @@ export default function AiAssistantForCeoPost() {
 
             <h3
               className="font-display font-bold mt-6 mb-2"
-              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: NAVY }}
+              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: "#000000" }}
             >
               Strategic Direction and Capital Allocation
             </h3>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               The AI can surface the data, synthesize the options, and flag the tradeoffs. But deciding
               where the company goes next, which market to enter, which bet to make with the next round
               of capital, which partnership to walk away from, that&apos;s yours. The AI makes you better
@@ -220,11 +225,11 @@ export default function AiAssistantForCeoPost() {
 
             <h3
               className="font-display font-bold mt-6 mb-2"
-              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: NAVY }}
+              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: "#000000" }}
             >
               People Decisions
             </h3>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               Who to promote. Who to let go. Which executive is right for the next phase of growth. AI
               can give you data on performance, tenure, and team dynamics, but the judgment call on a
               person&apos;s trajectory belongs to you. Trust and judgment built over years of human context
@@ -233,11 +238,11 @@ export default function AiAssistantForCeoPost() {
 
             <h3
               className="font-display font-bold mt-6 mb-2"
-              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: NAVY }}
+              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: "#000000" }}
             >
               Culture and Tone Setting
             </h3>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               Your company&apos;s culture is downstream of what you tolerate and what you celebrate. An AI
               assistant for CEO work can draft the all-hands note, but it can&apos;t walk the floor, read the
               room, or decide when the organization needs to hear from you directly, and when it doesn&apos;t.
@@ -245,11 +250,11 @@ export default function AiAssistantForCeoPost() {
 
             <h3
               className="font-display font-bold mt-6 mb-2"
-              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: NAVY }}
+              style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: "#000000" }}
             >
               High-Stakes External Relationships
             </h3>
-            <p className="font-body text-base leading-relaxed mb-8" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-8" style={{ color: "#000000" }}>
               Closing the enterprise deal. Repairing the board relationship after a bad quarter. Handling
               the acquisition conversation. The AI prepares you for those moments. But showing up in the
               room, reading the person across from you, deciding how much to reveal, knowing when to
@@ -259,28 +264,30 @@ export default function AiAssistantForCeoPost() {
             {/* Section 3 */}
             <h2
               className="font-display font-bold mt-10 mb-4"
-              style={{ fontSize: "clamp(20px, 2.2vw, 28px)", color: NAVY }}
+              style={{ fontSize: "clamp(20px, 2.2vw, 28px)", color: "#000000" }}
             >
               The Real Gain: You Get to Be Strategic Again
             </h2>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               Most CEOs we talk to aren&apos;t failing at strategy. They&apos;re failing at finding time for it.
               The inbox is a full-time job. Meeting prep is a full-time job. Tracking whether your
               leadership team did what they said they would is a full-time job. None of those should be
               your job.
             </p>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               When a <strong>CEO agent AI</strong> absorbs the operational overhead, the briefings, the
               drafts, the follow-ups, the monitoring, what comes back is the cognitive space to think at
               the level your company needs from you. The organizations winning right now aren&apos;t just using
               AI to move faster. They&apos;re using it to free up the person at the top to actually lead.
             </p>
-            <p className="font-body text-base leading-relaxed mb-8" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-8" style={{ color: "#000000" }}>
               That&apos;s what a well-deployed <strong>AI assistant for CEO</strong> work delivers. Not a
               replacement for your judgment, a force multiplier for it.
             </p>
 
             {/* CTA Card */}
+            <ShareLinks url={URL} title={TITLE} className="mt-12" />
+
             <div
               className="mt-16 p-8 text-center rounded-2xl"
               style={{ background: CREAM, border: "1px solid rgba(11,23,41,0.08)" }}
@@ -288,10 +295,10 @@ export default function AiAssistantForCeoPost() {
               <p className="font-mono text-xs uppercase tracking-widest mb-3" style={{ color: RED }}>
                 Apollo Claw
               </p>
-              <h3 className="font-display text-2xl font-bold mb-3" style={{ color: NAVY }}>
+              <h3 className="font-display text-2xl font-bold mb-3" style={{ color: "#000000" }}>
                 Ready to See It Running?
               </h3>
-              <p className="font-body mb-6" style={{ color: "rgba(11,23,41,0.6)" }}>
+              <p className="font-body mb-6" style={{ color: "#000000" }}>
                 Book a discovery call, 30 minutes to an hour. We&apos;ll show you exactly how the CEO Agent would be
                 configured for your organization: your systems, your workflows, your priorities.
               </p>
@@ -309,7 +316,7 @@ export default function AiAssistantForCeoPost() {
             >
               <h3
                 className="font-mono text-xs uppercase tracking-widest mb-4"
-                style={{ color: "rgba(11,23,41,0.4)" }}
+                style={{ color: "#000000" }}
               >
                 Use Cases
               </h3>
@@ -319,7 +326,7 @@ export default function AiAssistantForCeoPost() {
                     key={link.href}
                     href={link.href}
                     className="block font-body text-sm py-0.5 hover:opacity-80 transition-opacity"
-                    style={{ color: NAVY }}
+                    style={{ color: "#000000" }}
                   >
                     {link.label}
                   </Link>
@@ -337,10 +344,10 @@ export default function AiAssistantForCeoPost() {
               >
                 Free Consultation
               </div>
-              <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>
+              <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>
                 See AI working in your business
               </h3>
-              <p className="font-body text-xs mb-4" style={{ color: "rgba(11,23,41,0.5)" }}>
+              <p className="font-body text-xs mb-4" style={{ color: "#000000" }}>
                 30 minutes to an hour. No obligation.
               </p>
               <a
@@ -361,7 +368,7 @@ export default function AiAssistantForCeoPost() {
             >
               <h3
                 className="font-mono text-xs uppercase tracking-widest mb-4"
-                style={{ color: "rgba(11,23,41,0.4)" }}
+                style={{ color: "#000000" }}
               >
                 Our Services
               </h3>
@@ -371,7 +378,7 @@ export default function AiAssistantForCeoPost() {
                     key={link.href}
                     href={link.href}
                     className="block font-body text-sm py-0.5 hover:opacity-80 transition-opacity"
-                    style={{ color: NAVY }}
+                    style={{ color: "#000000" }}
                   >
                     {link.label}
                   </Link>

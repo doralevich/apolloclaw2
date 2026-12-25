@@ -9,8 +9,7 @@ import PageDates from "@/components/PageDates";
 import WorkflowSteps from "@/components/WorkflowSteps";
 import { LAW_FIRMS_FAQS, faqEntities } from "@/config/faqs";
 
-// The day this page's words last changed. Drives the WebPage dateModified and the visible
-// "Last updated" line at once (components/PageDates.tsx); app/sitemap.ts carries the same day.
+// The day this page's words last changed, for the WebPage node (components/PageDates.tsx) and the sitemap.
 const UPDATED = pageDate("/industries/law-firms");
 
 // The write-up the Client Results section points at: three firms, no names, no figures in
@@ -150,35 +149,34 @@ export default function LegalPage() {
               name="The Law Agent: AI for Law Firms"
               description="The Law Agent handles client intake, case follow-ups, deadline tracking and billing reminders for law firms."
               dateModified={UPDATED}
-              show
               byline
               align="center"
             />
           </div>
           <p className="font-mono text-xs uppercase tracking-widest mb-6" style={{ color: RED }}>Legal Intelligence</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>
             The Best Attorneys Focus on Law. Not Admin.
           </h2>
-          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "#000000" }}>
             The Law Agent handles the administrative layer: intake, communication, deadline tracking, document routing, so your team spends time on legal work, not operational overhead.
           </p>
-          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "#000000" }}>
             Client intake takes too long. Deadlines pile up across dozens of matters. Clients call for status updates nobody has time to give. Billing gaps eat into revenue that was already earned.
           </p>
           <div className="mx-auto mt-10 max-w-7xl rounded-xl p-6 text-left" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.09)" }}>
-            <p className="font-body text-base leading-relaxed" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed" style={{ color: "#000000" }}>
               Personal injury firm?{" "}
               <a href="/industries/personal-injury-law" className="font-bold underline underline-offset-4" style={{ color: RED }}>
                 See how our AI intake specialist for injury law handles intake and case management.
               </a>
             </p>
-            <p className="font-body text-base leading-relaxed mt-3" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mt-3" style={{ color: "#000000" }}>
               Firm in New York City?{" "}
               <a href="/ai-consulting-nyc" className="font-bold underline underline-offset-4" style={{ color: RED }}>
                 See our AI consulting for New York City.
               </a>
             </p>
-            <p className="font-body text-base leading-relaxed mt-3" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mt-3" style={{ color: "#000000" }}>
               Comparing legal AI?{" "}
               <a href="/compare/harvey-alternative-for-law-firms" className="font-bold underline underline-offset-4" style={{ color: RED }}>
                 See how the Law Agent compares with Harvey
@@ -232,7 +230,7 @@ export default function LegalPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-14">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>The Process</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>From First Call to Working Agent</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>From First Call to Working Agent</h2>
           </div>
           <div className="flex flex-col gap-0">
             {process.map((p, i) => (
@@ -243,8 +241,8 @@ export default function LegalPage() {
                 </div>
                 <div className="pb-10">
                   <p className="font-mono text-xs uppercase tracking-widest mb-1" style={{ color: RED }}>{p.phase}</p>
-                  <h3 className="font-display text-xl font-bold mb-2" style={{ color: NAVY }}>{p.title}</h3>
-                  <p className="font-body text-base leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{p.desc}</p>
+                  <h3 className="font-display text-xl font-bold mb-2" style={{ color: "#000000" }}>{p.title}</h3>
+                  <p className="font-body text-base leading-relaxed" style={{ color: "#000000" }}>{p.desc}</p>
                 </div>
               </div>
             ))}
@@ -285,8 +283,8 @@ export default function LegalPage() {
       <section style={{ background: CREAM2 }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8 text-center">
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>Investment</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>Built for Firms That Are Done Leaving Billable Hours on the Table</h2>
-          <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>Built for Firms That Are Done Leaving Billable Hours on the Table</h2>
+          <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "#000000" }}>
             Every Law Agent deployment is set up around your firm. Book a discovery call and we will scope yours with you.
           </p>
           <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 15, padding: "14px 32px", borderRadius: 8, textDecoration: "none" }}>
@@ -300,16 +298,16 @@ export default function LegalPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-12">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>Practice Areas</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4" style={{ color: NAVY }}>Set Up for the Way Your Practice Works</h2>
-            <p className="font-body text-lg leading-relaxed" style={{ color: "rgba(11,23,41,0.65)" }}>
+            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4" style={{ color: "#000000" }}>Set Up for the Way Your Practice Works</h2>
+            <p className="font-body text-lg leading-relaxed" style={{ color: "#000000" }}>
               The same Law Agent, with intake, checklists and calendars shaped to each practice.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {LAW_CLUSTER.filter((c) => c.slug !== "law-firms").map((c) => (
               <Link key={c.href} href={c.href} className="block rounded-xl p-6 transition-transform hover:-translate-y-0.5" style={{ background: CREAM2, border: "1px solid rgba(11,23,41,0.07)", textDecoration: "none" }}>
-                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{c.label}</h3>
-                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{c.desc}</p>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{c.label}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{c.desc}</p>
                 <span className="font-body text-sm font-bold mt-3 inline-block" style={{ color: RED }}>Read more →</span>
               </Link>
             ))}
@@ -322,13 +320,13 @@ export default function LegalPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-12">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>FAQ</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>Frequently Asked Questions</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>Frequently Asked Questions</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {faqs.map((f, i) => (
               <div key={i} className="rounded-xl p-7" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.07)" }}>
-                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{f.q}</h3>
-                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{f.a}</p>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{f.q}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{f.a}</p>
               </div>
             ))}
           </div>

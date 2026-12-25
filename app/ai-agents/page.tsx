@@ -7,20 +7,7 @@ import { OG_IMAGES, breadcrumbJsonLd } from "@/lib/seo";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 import FaqLink from "@/components/FaqLink";
 import PageDates from "@/components/PageDates";
-import {
-  BodyLarge,
-  BracketLabel,
-  H2,
-  NAVY,
-  NAVY_ELEVATED,
-  PAPER,
-  PAPER_MUTED,
-  Section,
-  TAN,
-  TAN_INK,
-  TAN_INK_MUTED,
-  TextureBackground,
-} from "@/components/home/ui";
+import { NAVY, Section, TAN, TAN_INK, TextureBackground } from "@/components/home/ui";
 
 // THE FLEET PAGE. David: "The main Agent link should have our Fleet of Agents." The Agents tab
 // was a <button> with no destination, so the fleet existed only as a hover menu and as a band
@@ -84,32 +71,8 @@ const crumbJsonLd = {
   ],
 };
 
-// The day this page's words last changed. Drives the WebPage dateModified and the visible
-// "Last updated" line at once (components/PageDates.tsx), and app/sitemap.ts carries the same day.
+// The day this page's words last changed, for the WebPage node (components/PageDates.tsx) and the sitemap.
 const UPDATED = pageDate("/ai-agents");
-
-// What every agent shares, and every line here is already a claim the site makes elsewhere
-// (the homepage description and components/home/TwoFoldModel.tsx). A directory page is the
-// easiest place in a site to start inventing capabilities, so these were taken from copy that
-// is live rather than written fresh.
-const SHARED = [
-  {
-    title: "It is private and secure.",
-    body: "Your agent works in its own private, secure environment, or inside your own infrastructure if that is where it belongs. It is not a seat on something shared.",
-  },
-  {
-    title: "It connects to your tools.",
-    body: "Mail, calendar, documents, the systems the work already lives in. An agent that cannot reach your tools can only give advice, which is the thing you already had.",
-  },
-  {
-    title: "It works where you already are.",
-    body: "A dashboard on the web, and the same agent reachable from WhatsApp, Telegram, or Slack. Nowhere extra to remember to check.",
-  },
-  {
-    title: "It ships with your approval.",
-    body: "Drafted, prepared, queued, and held. You stay the one who decides what actually goes out.",
-  },
-];
 
 export default function FleetPage() {
   return (
@@ -124,70 +87,34 @@ export default function FleetPage() {
         </div>
       </section>
 
-      <Section bg={NAVY_ELEVATED}>
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
-          <p className="font-body max-w-[46rem] text-[1.125rem] leading-[1.65]" style={{ color: PAPER_MUTED }}>
+      {/* Light, so the cards stand off the page (David, Dec 25 2026). */}
+      <Section bg={TAN}>
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+          <p className="font-body max-w-[46rem] text-[1.125rem] leading-[1.65]" style={{ color: TAN_INK }}>
             {AGENTS.length} agents, each one scoped to a job somebody is currently doing by hand.
-            Same platform underneath, same connection to your tools, same approval before
-            anything leaves the building. What changes is what it is pointed at.
           </p>
           <PageDates
             url="https://apolloclaw.ai/ai-agents"
             name="Our Fleet of AI Agents"
             description="Every agent Apollo Claw builds, each scoped to a job and wired to your tools."
             dateModified={UPDATED}
-            show
             byline
-            tone="dark"
           />
         </div>
         <FleetGrid />
-        <p className="mt-10 text-center text-[14px] leading-[1.7]" style={{ color: PAPER_MUTED }}>
+        <p className="mt-10 text-center text-[14px] leading-[1.7]" style={{ color: TAN_INK }}>
           Not sure which one?{" "}
           <a
             href={SCHEDULE_CONSULT_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="font-bold transition-opacity hover:opacity-70"
-            style={{ color: PAPER }}
+            style={{ color: TAN_INK }}
           >
             Tell us what keeps landing on your desk
           </a>{" "}
           and we will tell you which agent covers it, or that none of them do.
         </p>
-      </Section>
-
-      <Section bg={TAN}>
-        <div className="mx-auto max-w-7xl text-center">
-          <BracketLabel light>The Same Underneath</BracketLabel>
-          {/* Not "Ten names, one build" - a headline carrying the roster count is a headline
-              that goes quietly wrong the first time an agent is added. The count appears once,
-              above the grid, where it is interpolated from AGENTS.length. */}
-          <H2 light>Different jobs, one build.</H2>
-          <div className="mx-auto mt-4 max-w-xl">
-            <BodyLarge light>
-              The differences between these agents are scope and training, not architecture.
-              Whichever you start with, this is what you get.
-            </BodyLarge>
-          </div>
-        </div>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          {SHARED.map((point) => (
-            <div
-              key={point.title}
-              className="rounded-2xl border p-7"
-              style={{ borderColor: "rgba(11,23,41,0.12)", background: "rgba(255,255,255,0.5)" }}
-            >
-              <h3 className="font-heading text-[1.25rem] font-semibold leading-[1.25]" style={{ color: TAN_INK }}>
-                {point.title}
-              </h3>
-              <p className="font-body mt-3 text-[1rem] leading-[1.7]" style={{ color: TAN_INK_MUTED }}>
-                {point.body}
-              </p>
-            </div>
-          ))}
-        </div>
       </Section>
 
       <FaqLink group="fleet" text="Questions before you pick an agent?" dark />

@@ -120,13 +120,13 @@ export default function LegalPage() {
       <section style={{ background: CREAM2 }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8 text-center">
           <p className="font-mono text-xs uppercase tracking-widest mb-6" style={{ color: RED }}>Legal Leverage</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>
             Good Lawyers Make Judgment Calls. Not First Drafts.
           </h2>
-          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "#000000" }}>
             The Law Agent handles the routine legal production: drafting from your templates, redlining against your positions, and tracking every deadline, on schedule. Your team, or your counsel, shows up to review and decide, not to retype.
           </p>
-          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "#000000" }}>
             Contracts sit in an inbox for a week. Every NDA starts from scratch. Nobody is quite sure what renews when. The routine drafting and review that fills the day is exactly the work that does not need a legal mind, only a legal template.
           </p>
         </div>
@@ -136,10 +136,10 @@ export default function LegalPage() {
       <section style={{ background: CREAM }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>About</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>
             What is an AI Law Agent?
           </h2>
-          <div className="flex flex-col gap-4 font-body text-base leading-relaxed" style={{ color: "rgba(11,23,41,0.7)" }}>
+          <div className="flex flex-col gap-4 font-body text-base leading-relaxed" style={{ color: "#000000" }}>
             <p>
               An <strong>AI law agent</strong> is a purpose-built AI system that takes over the recurring legal work a business and its counsel spend the most time on: drafting contracts from templates, reviewing and redlining incoming agreements, summarizing documents in plain English, and tracking obligations, deadlines, and renewals. Unlike a generic AI chatbot, it works from your own templates and standard positions and connects to where your documents actually live.
             </p>
@@ -179,7 +179,7 @@ export default function LegalPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-14">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>The Process</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>From First Call to Working Agent</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>From First Call to Working Agent</h2>
           </div>
           <div className="flex flex-col gap-0">
             {process.map((p, i) => (
@@ -190,8 +190,8 @@ export default function LegalPage() {
                 </div>
                 <div className="pb-10">
                   <p className="font-mono text-xs uppercase tracking-widest mb-1" style={{ color: RED }}>{p.phase}</p>
-                  <h3 className="font-display text-xl font-bold mb-2" style={{ color: NAVY }}>{p.title}</h3>
-                  <p className="font-body text-base leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{p.desc}</p>
+                  <h3 className="font-display text-xl font-bold mb-2" style={{ color: "#000000" }}>{p.title}</h3>
+                  <p className="font-body text-base leading-relaxed" style={{ color: "#000000" }}>{p.desc}</p>
                 </div>
               </div>
             ))}
@@ -227,8 +227,8 @@ export default function LegalPage() {
       <section style={{ background: CREAM2 }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8 text-center">
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>Investment</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>Built for Teams Who Are Done Retyping Contracts</h2>
-          <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>Built for Teams Who Are Done Retyping Contracts</h2>
+          <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "#000000" }}>
             Every Law Agent deployment is set up around your organization. Book a discovery call and we will scope yours with you.
           </p>
           <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 15, padding: "14px 32px", borderRadius: 8, textDecoration: "none" }}>
@@ -242,13 +242,13 @@ export default function LegalPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-12">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>FAQ</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>Frequently Asked Questions</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>Frequently Asked Questions</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {faqs.map((f, i) => (
               <div key={i} className="rounded-xl p-7" style={{ background: CREAM2, border: "1px solid rgba(11,23,41,0.07)" }}>
-                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{f.q}</h3>
-                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{f.a}</p>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{f.q}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{f.a}</p>
               </div>
             ))}
           </div>

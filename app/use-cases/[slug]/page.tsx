@@ -52,7 +52,7 @@ export default async function UseCasePage({ params }: Props) {
                   Case Study
                 </p>
                 <CaseStudyCard study={study} />
-                <p className="mt-4 font-mono text-xs" style={{ color: "rgba(11,23,41,0.35)" }}>
+                <p className="mt-4 font-mono text-xs" style={{ color: "#000000" }}>
                   {CASE_STUDY_DISCLAIMER}
                 </p>
               </>
@@ -61,7 +61,7 @@ export default async function UseCasePage({ params }: Props) {
                 <p className="font-mono mb-3 text-xs uppercase tracking-widest" style={{ color: "#D72B2B" }}>
                   Where It Fits
                 </p>
-                <p className="font-body text-[15px] leading-relaxed" style={{ color: "rgba(11,23,41,0.7)" }}>
+                <p className="font-body text-[15px] leading-relaxed" style={{ color: "#000000" }}>
                   Every agent is set up around how your business already works. Book a short call and we&apos;ll
                   show you what {uc.label.toLowerCase()} would look like with your tools and your team.
                 </p>
@@ -70,7 +70,7 @@ export default async function UseCasePage({ params }: Props) {
           </div>
           <div className="space-y-8">
             <div>
-              <p className="font-mono mb-3 text-xs uppercase tracking-widest" style={{ color: "rgba(11,23,41,0.5)" }}>
+              <p className="font-mono mb-3 text-xs uppercase tracking-widest" style={{ color: "#000000" }}>
                 Used By
               </p>
               <ul className="flex flex-wrap gap-2">
@@ -79,7 +79,7 @@ export default async function UseCasePage({ params }: Props) {
                     <Link
                       href={r.to}
                       className="font-body inline-block rounded-full px-4 py-2 text-[13px] font-semibold transition-colors hover:border-black/30"
-                      style={{ border: "1px solid rgba(11,23,41,0.15)", background: "#fff", color: "#0B1729" }}
+                      style={{ border: "1px solid rgba(11,23,41,0.15)", background: "#fff", color: "#000000" }}
                     >
                       {r.label} &rarr;
                     </Link>
@@ -89,16 +89,16 @@ export default async function UseCasePage({ params }: Props) {
             </div>
             {others.length > 0 && (
               <div>
-                <p className="font-mono mb-3 text-xs uppercase tracking-widest" style={{ color: "rgba(11,23,41,0.5)" }}>
+                <p className="font-mono mb-3 text-xs uppercase tracking-widest" style={{ color: "#000000" }}>
                   More in {uc.group}
                 </p>
                 <ul className="space-y-2">
                   {others.map((o) => (
                     <li key={o.slug}>
-                      <Link href={`/use-cases/${o.slug}`} className="font-body text-[14px] font-semibold underline-offset-2 hover:underline" style={{ color: "#0B1729" }}>
+                      <Link href={`/use-cases/${o.slug}`} className="font-body text-[14px] font-semibold underline-offset-2 hover:underline" style={{ color: "#000000" }}>
                         {o.label}
                       </Link>
-                      <span className="font-body text-[13px]" style={{ color: "rgba(11,23,41,0.55)" }}>
+                      <span className="font-body text-[13px]" style={{ color: "#000000" }}>
                         {" "}
                         &mdash; {o.summary}
                       </span>

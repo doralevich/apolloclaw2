@@ -111,10 +111,10 @@ export default function PersonalInjuryLawPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-14">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>The PI Problem</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4" style={{ color: NAVY }}>
+            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4" style={{ color: "#000000" }}>
               Personal Injury Is Won at Intake and Lost in the Follow-Up
             </h2>
-            <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
+            <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "#000000" }}>
               PI firms don&apos;t lose cases in court. They lose them to the voicemail box, the slow
               callback, the records request nobody chased, and the client who stopped hearing from you.
             </p>
@@ -123,8 +123,8 @@ export default function PersonalInjuryLawPage() {
             {pains.map((p, i) => (
               <div key={i} className="rounded-xl p-7" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.07)" }}>
                 <div className="w-8 h-[2px] mb-4 rounded-full" style={{ background: RED }} />
-                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{p.title}</h3>
-                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{p.desc}</p>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{p.title}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{p.desc}</p>
               </div>
             ))}
           </div>
@@ -174,13 +174,13 @@ export default function PersonalInjuryLawPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-12">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>FAQ</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>Questions Personal Injury Firms Ask</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>Questions Personal Injury Firms Ask</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {PERSONAL_INJURY_FAQS.map((f) => (
               <div key={f.q} className="rounded-xl p-7" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.07)" }}>
-                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{f.q}</h3>
-                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{f.a}</p>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{f.q}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{f.a}</p>
               </div>
             ))}
           </div>
@@ -191,10 +191,10 @@ export default function PersonalInjuryLawPage() {
       <section style={{ background: CREAM }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8 text-center">
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>Get Started</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>
             Built for PI Firms That Are Done Losing Cases to a Faster Phone
           </h2>
-          <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "#000000" }}>
             Headquartered in Roslyn Heights, NY. Serving firms nationwide. Every deployment is set up around your
             firm&apos;s case criteria, intake volume, and systems. Book a discovery call and we will scope yours with you.
           </p>
@@ -208,13 +208,13 @@ export default function PersonalInjuryLawPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-12">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>AI for Law Firms</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>Every Practice Area We Build For</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>Every Practice Area We Build For</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {LAW_CLUSTER.filter((c) => c.slug !== "personal-injury-law").map((c) => (
               <Link key={c.href} href={c.href} className="block rounded-xl p-6 transition-transform hover:-translate-y-0.5" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.07)", textDecoration: "none" }}>
-                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{c.label}</h3>
-                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{c.desc}</p>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{c.label}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{c.desc}</p>
                 <span className="font-body text-sm font-bold mt-3 inline-block" style={{ color: RED }}>Read more →</span>
               </Link>
             ))}

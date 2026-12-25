@@ -135,19 +135,19 @@ export default function UseCaseTemplate({ uc, path }: { uc: UseCase; path?: stri
       )}
 
       {/* CHALLENGES - cream */}
-      <section style={{ background: "#F2F1ED", color: "#1A1A1A" }} className="relative overflow-hidden">
+      <section style={{ background: "#F2F1ED", color: "#000000" }} className="relative overflow-hidden">
         <div className="container mx-auto px-5 md:px-8 py-20 md:py-24 max-w-7xl">
           <ScrollReveal>
             <div style={{ textAlign: "center", marginBottom: 48 }}>
               <span
                 className="inline-block font-mono uppercase mb-4"
-                style={{ fontSize: 11, letterSpacing: "0.16em", color: "#888888" }}
+                style={{ fontSize: 11, letterSpacing: "0.16em", color: "#000000" }}
               >
                 [ The Problem ]
               </span>
               <h2
                 className="font-display leading-[1.05] tracking-tight"
-                style={{ fontSize: "clamp(28px, 3.6vw, 44px)", fontWeight: 800, color: "#1A1A1A", margin: 0 }}
+                style={{ fontSize: "clamp(28px, 3.6vw, 44px)", fontWeight: 800, color: "#000000", margin: 0 }}
               >
                 The Daily <span style={{ color: "#D72B2B" }}>Challenges</span>
               </h2>
@@ -192,7 +192,7 @@ export default function UseCaseTemplate({ uc, path }: { uc: UseCase; path?: stri
                   >
                     →
                   </span>
-                  <p className="font-body" style={{ fontSize: 14.5, lineHeight: 1.6, color: "#333333", margin: 0 }}>
+                  <p className="font-body" style={{ fontSize: 14.5, lineHeight: 1.6, color: "#000000", margin: 0 }}>
                     {c}
                   </p>
                 </div>
@@ -275,19 +275,19 @@ export default function UseCaseTemplate({ uc, path }: { uc: UseCase; path?: stri
       </section>
 
       {/* RESULTS - cream */}
-      <section style={{ background: "#FAFAF7", color: "#1A1A1A" }} className="relative overflow-hidden">
+      <section style={{ background: "#FAFAF7", color: "#000000" }} className="relative overflow-hidden">
         <div className="container mx-auto px-5 md:px-8 py-20 md:py-24 max-w-7xl">
           <ScrollReveal>
             <div style={{ textAlign: "center", marginBottom: 48 }}>
               <span
                 className="inline-block font-mono uppercase mb-4"
-                style={{ fontSize: 11, letterSpacing: "0.16em", color: "#888888" }}
+                style={{ fontSize: 11, letterSpacing: "0.16em", color: "#000000" }}
               >
                 [ The Outcome ]
               </span>
               <h2
                 className="font-display leading-[1.05] tracking-tight"
-                style={{ fontSize: "clamp(28px, 3.6vw, 44px)", fontWeight: 800, color: "#1A1A1A", margin: 0 }}
+                style={{ fontSize: "clamp(28px, 3.6vw, 44px)", fontWeight: 800, color: "#000000", margin: 0 }}
               >
                 What You <span style={{ color: "#D72B2B" }}>Get Back</span>
               </h2>
@@ -320,7 +320,7 @@ export default function UseCaseTemplate({ uc, path }: { uc: UseCase; path?: stri
                   }}
                 >
                   <CheckCircle size={18} color="#D72B2B" strokeWidth={2} style={{ flexShrink: 0, marginTop: 1 }} />
-                  <p className="font-body" style={{ fontSize: 14.5, lineHeight: 1.6, color: "#333333", margin: 0 }}>
+                  <p className="font-body" style={{ fontSize: 14.5, lineHeight: 1.6, color: "#000000", margin: 0 }}>
                     {r}
                   </p>
                 </div>

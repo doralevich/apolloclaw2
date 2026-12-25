@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   },
 };
 
-const NAVY = "#0B1729";
 const RED = "#D72B2B";
 
 // How the industries group on this page. Law Firms (the Litigation study) and Personal Injury Law
@@ -65,7 +64,7 @@ export default function UseCasesHub() {
             return (
               <div key={label}>
                 <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
-                  <h2 className="font-display text-xl font-extrabold tracking-tight" style={{ color: NAVY }}>
+                  <h2 className="font-display text-xl font-extrabold tracking-tight" style={{ color: "#000000" }}>
                     {label}
                   </h2>
                   <div className="flex flex-wrap gap-x-6 gap-y-2">
@@ -84,7 +83,7 @@ export default function UseCasesHub() {
               </div>
             );
           })}
-          <p className="text-center font-mono text-xs" style={{ color: "rgba(11,23,41,0.35)" }}>
+          <p className="text-center font-mono text-xs" style={{ color: "#000000" }}>
             {CASE_STUDY_DISCLAIMER} {CASE_STUDY_EXAMPLE_NOTE}
           </p>
         </div>

@@ -99,7 +99,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ].map(({ path, priority, changed }) => ({
     url: `https://apolloclaw.ai${path}`,
     // lib/page-dates.ts wins for every page it lists (Dec 21, 2026), so lastmod matches the
-    // page's dateModified and its visible "Last updated". `changed` above is the fallback for
+    // page's dateModified. `changed` above is the fallback for
     // pages it does not list (the podcast, whose dates come from the uploads).
     lastModified: new Date(`${PAGE_DATES[path]?.modified ?? changed}T12:00:00Z`),
     changeFrequency: "monthly" as const,

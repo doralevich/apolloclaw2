@@ -10,9 +10,9 @@ import ScrollReveal from "@/components/ScrollReveal";
 
 const NAVY = "#0B1729";
 const RED = "#D72B2B";
-const INK = "#1A1A1A";
-const MUTED = "#555555";
-const LABEL = "#888888";
+const INK = "#000000";
+const MUTED = "#000000";
+const LABEL = "#000000";
 
 export interface ColumnsSection {
   type: "columns";
@@ -106,7 +106,7 @@ export interface SeoLandingData {
     cta?: { label: string; href: string };
   };
   /** Rendered straight under the hero, on the first section's ground: the place for a page's
-   *  "Last updated" line and byline (components/PageDates.tsx). */
+   *  founder byline (components/PageDates.tsx). */
   afterHero?: React.ReactNode;
   sections: Section[];
 }
@@ -276,7 +276,7 @@ export default function SeoLanding({ data }: { data: SeoLandingData }) {
                           height: "100%",
                         }}
                       >
-                        <h3 style={{ fontFamily: "var(--font-body), Inter, sans-serif", fontSize: 18, fontWeight: 800, color: NAVY, margin: "0 0 10px", letterSpacing: "-0.01em" }}>
+                        <h3 style={{ fontFamily: "var(--font-body), Inter, sans-serif", fontSize: 18, fontWeight: 800, color: "#000000", margin: "0 0 10px", letterSpacing: "-0.01em" }}>
                           {it.title}
                         </h3>
                         <p style={{ fontSize: 14, lineHeight: 1.65, color: MUTED, margin: 0 }}>{it.desc}</p>
@@ -335,7 +335,7 @@ export default function SeoLanding({ data }: { data: SeoLandingData }) {
                     <ScrollReveal key={j} delay={(j % 4) * 70}>
                       <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
                         <span style={{ color: RED, fontWeight: 800, fontSize: 16, lineHeight: 1.5, flexShrink: 0 }}>→</span>
-                        <span style={{ fontSize: 15, lineHeight: 1.55, color: "#333333" }}>{b}</span>
+                        <span style={{ fontSize: 15, lineHeight: 1.55, color: "#000000" }}>{b}</span>
                       </div>
                     </ScrollReveal>
                   ))}
@@ -357,7 +357,7 @@ export default function SeoLanding({ data }: { data: SeoLandingData }) {
                               role="columnheader"
                               scope="col"
                               className="px-4 py-4 text-left align-bottom text-[15px] sm:px-5 sm:text-[17px]"
-                              style={{ fontFamily: "var(--font-body), Inter, sans-serif", fontWeight: 800, color: NAVY, borderBottom: `3px solid ${RED}` }}
+                              style={{ fontFamily: "var(--font-body), Inter, sans-serif", fontWeight: 800, color: "#000000", borderBottom: `3px solid ${RED}` }}
                             >
                               {c}
                             </th>
@@ -407,7 +407,7 @@ export default function SeoLanding({ data }: { data: SeoLandingData }) {
                       <details style={{ background: "#FFFFFF", border: "1px solid rgba(0,0,0,0.08)", borderRadius: 10, padding: "6px 22px" }}>
                         <summary
                           className="font-display"
-                          style={{ cursor: "pointer", padding: "14px 0", fontSize: 17, fontWeight: 700, color: NAVY, listStyle: "none" }}
+                          style={{ cursor: "pointer", padding: "14px 0", fontSize: 17, fontWeight: 700, color: "#000000", listStyle: "none" }}
                         >
                           {f.q}
                         </summary>
@@ -429,7 +429,7 @@ export default function SeoLanding({ data }: { data: SeoLandingData }) {
                         className="block transition-transform hover:-translate-y-0.5"
                         style={{ background: "#FFFFFF", border: "1px solid rgba(0,0,0,0.08)", borderRadius: 10, padding: "22px 24px", height: "100%", textDecoration: "none" }}
                       >
-                        <span style={{ display: "block", fontFamily: "var(--font-body), Inter, sans-serif", fontSize: 17, fontWeight: 800, color: NAVY, marginBottom: 8 }}>{l.label}</span>
+                        <span style={{ display: "block", fontFamily: "var(--font-body), Inter, sans-serif", fontSize: 17, fontWeight: 800, color: "#000000", marginBottom: 8 }}>{l.label}</span>
                         <span style={{ display: "block", fontSize: 14, lineHeight: 1.6, color: MUTED }}>{l.desc}</span>
                         <span style={{ display: "inline-block", marginTop: 14, fontSize: 13, fontWeight: 700, color: RED }}>Read more →</span>
                       </Link>

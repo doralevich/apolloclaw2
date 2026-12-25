@@ -45,10 +45,10 @@ export const metadata: Metadata = {
 
 const CREAM = "#F2F0EB";
 const WHITE = "#FFFFFF";
-const INK = "#1A1A1A";
+const INK = "#000000";
 const RED = "#D72B2B";
-const MUTED = "#555555";
-const LABEL = "#888888";
+const MUTED = "#000000";
+const LABEL = "#000000";
 const BORDER = "rgba(0,0,0,0.08)";
 const GREEN = "#1E8E3E";
 const AMBER = "#B8860B";
@@ -298,11 +298,7 @@ export default function SecurityPage() {
         titleAccent="You Can Verify"
         description="Every agent is private and secure: encrypted, reserved for your business, with access only to the systems you connect and your approval before anything goes out. HIPAA-ready where the work needs it."
       />
-      <div style={{ background: CREAM }}>
-        <div className="container mx-auto max-w-7xl px-5 pt-8 md:px-8">
-          <PageDates url="https://apolloclaw.ai/security" name="Security You Can Verify" dateModified={UPDATED} show />
-        </div>
-      </div>
+      <PageDates url="https://apolloclaw.ai/security" name="Security You Can Verify" dateModified={UPDATED} />
 
       {/* DEPLOYMENT MODELS - the two ways an agent actually runs, cream bg, side by side.
           First section after the hero, on purpose: this is the concrete, specific answer, and

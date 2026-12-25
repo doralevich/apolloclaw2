@@ -16,8 +16,8 @@ export default function WorkflowSteps({ heading, intro, steps, background }: Wor
       <div className="container mx-auto max-w-7xl px-5 md:px-8">
         <div className="text-center mb-14">
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>The Workflow</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4" style={{ color: NAVY }}>{heading}</h2>
-          <p className="font-body text-lg leading-relaxed" style={{ color: "rgba(11,23,41,0.65)" }}>{intro}</p>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4" style={{ color: "#000000" }}>{heading}</h2>
+          <p className="font-body text-lg leading-relaxed" style={{ color: "#000000" }}>{intro}</p>
         </div>
         <ol className="flex flex-col">
           {steps.map((s, i) => (
@@ -27,8 +27,8 @@ export default function WorkflowSteps({ heading, intro, steps, background }: Wor
                 {i < steps.length - 1 && <div className="w-[1px] flex-1 my-1" style={{ background: "rgba(11,23,41,0.12)" }} />}
               </div>
               <div className="pb-8">
-                <h3 className="font-display text-xl font-bold mb-2" style={{ color: NAVY }}>{s.title}</h3>
-                <p className="font-body text-base leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{s.desc}</p>
+                <h3 className="font-display text-xl font-bold mb-2" style={{ color: "#000000" }}>{s.title}</h3>
+                <p className="font-body text-base leading-relaxed" style={{ color: "#000000" }}>{s.desc}</p>
               </div>
             </li>
           ))}
