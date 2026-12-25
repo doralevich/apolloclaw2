@@ -16,7 +16,7 @@ const BRIEFING_VIDEO_LD = {
 // How we work with a client, in four short steps. They were a page of their own, /how-it-works,
 // until David took it down (Dec 25 2026); that address now lands on this list.
 const STEPS = [
-  { title: "Discovery Call", desc: "A free 45-minute conversation about your business and your biggest time drains." },
+  { title: "Discovery Call", desc: "A free 30-minute conversation about your business and your biggest time drains." },
   { title: "Plan", desc: "We map out which work your agent takes on and which tools it connects to." },
   { title: "Build", desc: "We build it, connect your tools, and test it on real scenarios before go-live." },
   { title: "Support", desc: "We monitor it, tune it, and add to it as your needs change." },
