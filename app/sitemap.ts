@@ -5,6 +5,7 @@ import { USE_CASES } from "@/config/useCases";
 import { isBlogMerged, isBlogNoindex } from "@/lib/blog-triage";
 import { PODCAST_VIDEOS, videoDay } from "@/lib/podcast";
 import { PAGE_DATES } from "@/lib/page-dates";
+import { allLetters } from "@/lib/letters";
 
 export const revalidate = 3600;
 
@@ -96,6 +97,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: v.isShort ? 0.5 : 0.6,
       changed: videoDay(v.uploadDate),
     })),
+    // Notes from Dave O: the index moves with its latest issue, and each issue keeps its send date.
+    { path: "/notes", priority: 0.6, changed: allLetters()[0].date },
+    ...allLetters().map((l) => ({ path: `/notes/${l.slug}`, priority: 0.5, changed: l.date })),
   ].map(({ path, priority, changed }) => ({
     url: `https://apolloclaw.ai${path}`,
     // lib/page-dates.ts wins for every page it lists (Dec 21, 2026), so lastmod matches the

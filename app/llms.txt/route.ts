@@ -41,6 +41,7 @@ const PAGES: [string, string][] = [
   ["/careers", "Open roles at Apollo Claw, and how to apply."],
   ["/faq", "Every question the site answers, in one place."],
   ["/blog", "Guides on what AI agents do for law firms, medical practices, insurance agencies and real estate teams."],
+  ["/notes", "Notes from Dave O: every issue of The Weekly Claw, David Oralevich's Monday email on AI for business owners."],
   ["/podcast", "The Apollo Claw podcast: David Oralevich on AI agents for real businesses, with short clips."],
   ["/contact", "Book a discovery call."],
 ];
