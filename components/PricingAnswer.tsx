@@ -4,7 +4,7 @@ import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 // "What does it cost?" answered in the page itself (AEO brief, Dec 21, 2026): the same sentence
 // as every pricing FAQ (config/agent-plans.ts PRICING_FAQ_ANSWER), server-rendered so a crawler
 // without JavaScript reads it, with the call as the next step rather than the only answer.
-// On /how-it-works and /ai-agent-for-business.
+// On /ai-agent-for-business.
 export default function PricingAnswer() {
   return (
     <section className="py-20" style={{ background: "#ffffff" }} aria-labelledby="pricing-answer">

@@ -1,55 +1,14 @@
-import { NAVY, PAPER, PAPER_MUTED, PrimaryButton, TextureBackground } from "@/components/home/ui";
-import { Bracket } from "@/components/Bracket";
-import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
+import { NAVY, TextureBackground } from "@/components/home/ui";
+import { HeroRotator } from "@/components/home/HeroRotator";
+import { HOME_AGENTS } from "@/components/home/agents";
 
-// The dark navy hero (David, Sept 27 2026), cut to one line, one button and one large robot in
-// the visual rebuild of Dec 2026 (David: "too much content, not enough imagery"). The robot
-// stands inside the brackets from the logo. The chat card that sat here came out with it; the
-// chat bubble in the corner is still on every page.
+// The dark navy hero: one agent at a time, robot and words changing together. See HeroRotator.
 export function Hero() {
   return (
     <section style={{ background: NAVY }} className="relative overflow-hidden">
       <TextureBackground />
       <div className="container relative z-10 mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid items-center gap-10 pt-14 md:grid-cols-[1.35fr_1fr] md:gap-8 md:pt-0">
-          <div className="md:py-24">
-            {/* The H1 is David's exact words (Oct 19 2026). */}
-            <h1
-              className="font-heading text-[clamp(2.4rem,5.1vw,4.25rem)] font-extrabold leading-[1.02] tracking-tight"
-              style={{ color: PAPER }}
-            >
-              <span className="block">Custom AI Agents,</span> Built for Your&nbsp;Business
-            </h1>
-            <p className="font-body mt-6 max-w-[30rem] text-[1.2rem] leading-[1.55]" style={{ color: PAPER_MUTED }}>
-              Private, secure AI agents for businesses and law firms, trained on how you work and
-              connected to the tools you already use.
-            </p>
-            <div className="mt-9">
-              <PrimaryButton href={SCHEDULE_CONSULT_URL} external>
-                Book a Discovery Call
-              </PrimaryButton>
-            </div>
-          </div>
-
-          <div className="relative mx-auto flex w-full max-w-[460px] items-end justify-center self-end md:pt-10">
-            <div
-              aria-hidden
-              className="absolute inset-0"
-              style={{ background: "radial-gradient(ellipse 60% 55% at 50% 55%, rgba(225,46,48,0.32) 0%, transparent 70%)" }}
-            />
-            <Bracket side="left" />
-            <Bracket side="right" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/agents/robots/ceo.webp"
-              alt="An Apollo Claw agent, a white and red robot standing with its arms crossed"
-              width={450}
-              height={975}
-              fetchPriority="high"
-              className="relative h-[420px] w-auto md:h-[clamp(440px,46vw,620px)]"
-            />
-          </div>
-        </div>
+        <HeroRotator slides={HOME_AGENTS.map(({ label, hero, to, robot }) => ({ label, hero, to, robot }))} />
       </div>
     </section>
   );

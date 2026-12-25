@@ -12,7 +12,7 @@ const USE_CASE_MAP: Record<string, string> = {
   insurance: "/industries/insurance",
   accounting: "/industries/accounting-firms",
   ecommerce: "/industries/ecommerce",
-  nonprofit: "/industries/nonprofit",
+  nonprofit: "/ai-agents",
   finance: "/industries/financial-services",
   ceo: "/ai-agents/ceo",
   cfo: "/ai-agents/cfo",
@@ -166,6 +166,18 @@ const nextConfig: NextConfig = {
         // Case Studies folded into Use Cases (David's call); the results live on the hub now.
         source: "/case-studies",
         destination: "/use-cases#results",
+        permanent: true,
+      },
+      {
+        // Page removed (David, Dec 25 2026).
+        source: "/industries/nonprofit",
+        destination: "/ai-agents",
+        permanent: true,
+      },
+      {
+        // Page removed (David, Dec 25 2026); its four steps are on the home page beside the demo.
+        source: "/how-it-works",
+        destination: "/#how-it-works",
         permanent: true,
       },
       {

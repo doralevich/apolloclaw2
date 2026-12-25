@@ -17,7 +17,6 @@ import {
   PrimaryButton,
   RED,
   Section,
-  SecondaryButton,
   TAN,
   TAN_INK,
   TAN_INK_MUTED,
@@ -150,7 +149,6 @@ export default function FleetPage() {
               <PrimaryButton href={SCHEDULE_CONSULT_URL} external>
                 Book a Discovery Call
               </PrimaryButton>
-              <SecondaryButton href="/how-it-works">How It Works</SecondaryButton>
             </div>
             <div className="mt-8">
               <PageDates

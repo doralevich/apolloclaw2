@@ -13,7 +13,6 @@ const WHITE_SUBTLE = "rgba(255,255,255,0.45)";
 const navLinks = [
   { label: "Company", to: "/company" },
   { label: "What We Do", to: "/what-we-do" },
-  { label: "How It Works", to: "/how-it-works" },
   { label: "Case Studies", to: "/use-cases" },
   { label: "Enterprise", to: "/enterprise" },
   { label: "Custom Software", to: "/custom-software" },
@@ -100,7 +99,7 @@ export default function Footer() {
               >
                 Industries
               </p>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col">
                 {industryLinks.map((link) => (
                   <Link
                     key={link.to}
@@ -121,7 +120,7 @@ export default function Footer() {
               >
                 AI Agents
               </p>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col">
                 {agentLinks.map((link) => (
                   <Link
                     key={link.to}
@@ -143,7 +142,7 @@ export default function Footer() {
               >
                 Navigate
               </p>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col">
                 {navLinks.map((link) => (
                   <Link
                     key={link.to}
@@ -164,7 +163,7 @@ export default function Footer() {
               >
                 Resources
               </p>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col">
                 {resourceLinks.map((link) =>
                   link.external ? (
                     <a

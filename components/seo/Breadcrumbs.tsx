@@ -35,7 +35,6 @@ const INDUSTRIES: Record<string, string> = {
   insurance: "Insurance",
   "law-firms": "Law Firms",
   "medical-practices": "Medical Practices",
-  nonprofit: "Nonprofits",
   "personal-injury-law": "Personal Injury Law",
   "private-equity": "Private Equity",
   "professional-services": "Professional Services",

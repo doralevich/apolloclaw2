@@ -9,7 +9,6 @@ import {
   PAPER_MUTED,
   PrimaryButton,
   RED,
-  SecondaryButton,
   TAN,
   TextureBackground,
 } from "@/components/home/ui";
@@ -77,7 +76,6 @@ export default function IntegrationsPage() {
             <PrimaryButton href={SCHEDULE_CONSULT_URL} external>
               Book a Discovery Call
             </PrimaryButton>
-            <SecondaryButton href="/how-it-works">How It Works</SecondaryButton>
           </div>
         </div>
       </section>

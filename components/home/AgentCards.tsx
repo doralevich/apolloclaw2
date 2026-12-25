@@ -1,44 +1,22 @@
 import Link from "next/link";
-import { AGENTS } from "@/config/navigation";
-import { agentBrand, onLightCard } from "@/lib/agentBrand";
-import { H2, Section, SoftLink, TAN } from "@/components/home/ui";
+import { HOME_AGENTS } from "@/components/home/agents";
+import { H2, Section, SoftLink, TAN, TAN_INK, TAN_INK_MUTED } from "@/components/home/ui";
 
-// The agents (David's spec, Sept 27 2026: every one in AGENTS except The College Agent, each with
-// its own mascot), as large robots on their own brand colours with one short line each (visual
-// rebuild, Dec 2026). Destinations come from AGENTS in config/navigation.ts, so a tile always goes
-// where the menu row goes. The tenth tile is for the business that is none of the nine.
-const HOME_AGENTS: { label: string; line: string }[] = [
-  { label: "The CEO Agent", line: "Briefs you before every meeting." },
-  { label: "The Law Agent", line: "Drafts, redlines and tracks dates." },
-  { label: "The CFO Agent", line: "Has the reports ready for close." },
-  { label: "The Medical Agent", line: "Keeps the schedule full." },
-  { label: "The Sales Agent", line: "Follows up until it's booked." },
-  { label: "The Insurance Agent", line: "Tracks every renewal." },
-  { label: "The Real Estate Agent", line: "Answers leads in minutes." },
-  { label: "The Recruiting Agent", line: "Screens and schedules candidates." },
-  { label: "The Personal Agent", line: "Runs your inbox and calendar." },
-];
-
-const TILES = [
-  ...HOME_AGENTS.map((h) => {
-    const agent = AGENTS.find((a) => a.label === h.label);
-    if (!agent) throw new Error(`AgentCards: no AGENTS entry named "${h.label}"`);
-    const brand = agentBrand(agent.agentTypeId);
-    if (!brand.robot) throw new Error(`AgentCards: no robot for "${h.label}"`);
-    // onLightCard: dark enough against white to carry white text.
-    return { ...h, to: agent.to, image: brand.robot, ground: onLightCard(brand.color) };
-  }),
+// The agents, as large robots on plain white cards (David, Dec 25 2026: "I don't like all the
+// colors"; the robots carry the color). The tenth card is for the business that is none of the
+// nine.
+const CARDS = [
+  ...HOME_AGENTS.map(({ label, line, to, robot }) => ({ label, line, to, image: robot })),
   {
     label: "Your Agent",
     line: "Built around what you do.",
     to: "/create-an-agent",
     image: "/images/create-an-agent-how-built.png",
-    ground: "#0B1729",
   },
 ];
 
-// Phones get one swipeable row with the next tile showing at the edge; from sm up, a grid. In the
-// three-column grid the tenth tile takes the whole last row.
+// Phones get one swipeable row with the next card showing at the edge; from sm up, a grid. In the
+// three-column grid the tenth card takes the whole last row.
 export function AgentCards() {
   return (
     <Section bg={TAN}>
@@ -50,12 +28,12 @@ export function AgentCards() {
       </div>
 
       <ul className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5">
-        {TILES.map(({ label, line, to, image, ground }) => (
+        {CARDS.map(({ label, line, to, image }) => (
           <li key={label} className="w-[68vw] shrink-0 snap-start sm:w-auto sm:max-lg:last:col-span-3">
             <Link
               href={to}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl text-white"
-              style={{ background: ground, textDecoration: "none" }}
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-shadow hover:shadow-lg"
+              style={{ borderColor: "rgba(11,23,41,0.1)", color: TAN_INK, textDecoration: "none" }}
             >
               <span className="flex h-[350px] items-end justify-center px-3 pt-5 sm:h-[320px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -68,7 +46,7 @@ export function AgentCards() {
               </span>
               <span className="block p-5">
                 <span className="font-heading block text-[17px] font-bold leading-[1.25]">{label}</span>
-                <span className="font-body mt-1.5 block text-[14.5px] leading-[1.45]">{line}</span>
+                <span className="font-body mt-1.5 block text-[14.5px] leading-[1.45]" style={{ color: TAN_INK_MUTED }}>{line}</span>
               </span>
             </Link>
           </li>

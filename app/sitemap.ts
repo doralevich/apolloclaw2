@@ -27,7 +27,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // their date from Sanity below and are not listed here.
   const staticPages = [
     { path: "/",                 priority: 1.0, changed: "2026-10-19" },
-    { path: "/how-it-works",     priority: 0.9, changed: "2026-09-27" },
     // /pricing is hidden (Oct 26 2026, redirects to /contact); it returns here with the page.
     { path: "/privacy",          priority: 0.3, changed: "2026-09-26" },
     { path: "/cookies",          priority: 0.3, changed: "2026-09-26" },
@@ -51,7 +50,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/industries/accounting-firms",   priority: 0.9, changed: "2026-09-04" },
     { path: "/industries/ecommerce",    priority: 0.9, changed: "2026-09-08" },
     { path: "/industries/financial-services",      priority: 0.9, changed: "2026-09-22" },
-    { path: "/industries/nonprofit",    priority: 0.9, changed: "2026-09-04" },
     { path: "/ai-agents/sales",        priority: 0.9, changed: "2026-09-08" },
     { path: "/ai-agents/receptionist", priority: 0.9, changed: "2026-09-04" },
     { path: "/ai-agents/hr",           priority: 0.9, changed: "2026-09-22" },

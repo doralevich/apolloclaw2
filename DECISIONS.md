@@ -1255,6 +1255,23 @@ home page was about 1,100 words and 19 cards with one large image. It is now und
 - **Menu:** at 1280px the eight links pushed Book a Discovery Call past the page margin (the
   Dec 25 note above says it fit; it did not). The gap and type are tighter from 1280 to 1400px.
 
+**Later the same day, changes from David:**
+
+- **Hero:** it shows one agent at a time, starting with the CEO, then the CFO, then the Medical. The
+  robot and the words fade out and in together. The H1 keeps its exact words as the line above the
+  agent's name, so search sees one steady headline. All nine agents' words are in the page source.
+  There is a pause button, and reduced motion holds it on the CEO Agent.
+- **Agents section:** plain white cards. "I don't like all the colors", so the brand-colour grounds
+  are gone and the robots carry the color. Names and lines live in components/home/agents.ts, shared
+  with the hero.
+
+- **How It Works:** the page is gone and /how-it-works redirects to the four steps, now beside the
+  Donna demo on the home page. Its cost section still runs on /ai-agent-for-business.
+- **AI for Nonprofits:** the page is gone; /industries/nonprofit redirects to /ai-agents. The forms still
+  offer Nonprofit as an answer, so an inquiry from one is recorded correctly.
+- **Menus:** Security moved out of the top menu; it is in the footer twice (Resources and the
+  bottom row). The footer columns lost the gap between links.
+
 ## Large robots on the agent pages (Dec 25, 2026)
 
 After the home page went out, the same large robots went onto every page with the shared agent hero

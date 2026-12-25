@@ -237,7 +237,7 @@ export function plansBeside(tier: AgentTier): readonly AgentTier[] {
 }
 
 /** The one answer to "how much does it cost" on the public site: every FAQ that asks (the
- *  industry and agent pages, /faq) and the cost sections on /how-it-works and
+ *  industry and agent pages, /faq) and the cost section on
  *  /ai-agent-for-business (components/PricingAnswer.tsx). Plain server-rendered text, so a crawler
  *  without JavaScript reads it.
  *

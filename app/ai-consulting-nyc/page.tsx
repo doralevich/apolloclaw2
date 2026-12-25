@@ -116,7 +116,6 @@ const data: SeoLandingData = {
         "Healthcare and medical practices",
         "E-commerce and retail",
         "Hospitality and food service",
-        "Nonprofits and associations",
       ],
     },
     {

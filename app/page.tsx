@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
 // Five sections and a close (visual rebuild, Dec 2026, David: "too much content, not enough
 // imagery"): Hero, the Donna demo, the agents, the results, the blog, the call to action. What
-// came off lives on its own page: the steps on /how-it-works, the questions (and their FAQPage
+// came off lives on its own page: the questions (and their FAQPage
 // markup) on /faq, the four stories on /use-cases. Backgrounds: navy, white, cream, navy, white,
 // red. The sitewide PreFooter is skipped here (RootShell) because FinalCta closes the page.
 export default function HomePage() {
