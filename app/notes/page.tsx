@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { RED, Section, TAN, TAN_INK, TAN_INK_MUTED } from "@/components/home/ui";
 import { allLetters, type Letter } from "@/lib/letters";
 import { OG_IMAGES, breadcrumbJsonLd, humanDate, webPageJsonLd } from "@/lib/seo";
@@ -39,16 +40,23 @@ export default function NotesPage() {
       <PageHero title="Notes from" titleAccent="Dave O" description="Every issue of The Weekly Claw, my Monday email on AI and business." />
 
       <Section bg={TAN}>
-        <Link href={`/notes/${latest.slug}`} className="group block rounded-2xl bg-white p-7 md:p-10" style={{ color: TAN_INK, borderTop: `4px solid ${RED}` }}>
-          <span className="font-heading text-[15px] font-bold" style={{ color: RED }}>Latest: {humanDate(latest.date)}</span>
-          <h2 className="font-heading mt-3 text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold leading-[1.12] tracking-tight" style={{ textWrap: "balance" }}>
-            {latest.title}
-          </h2>
-          <p className="font-body mt-3 max-w-[60ch] text-[18px] leading-[1.6]" style={{ color: TAN_INK_MUTED }}>{latest.summary}</p>
-          <span className="font-heading mt-6 inline-block text-[15px] font-bold underline-offset-4 group-hover:underline">
-            Read It <span aria-hidden style={{ color: RED }}>→</span>
-          </span>
-        </Link>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[3fr_2fr]">
+          <Link href={`/notes/${latest.slug}`} className="group block rounded-2xl bg-white p-7 md:p-10" style={{ color: TAN_INK, borderTop: `4px solid ${RED}` }}>
+            <span className="font-heading text-[15px] font-bold" style={{ color: RED }}>Latest: {humanDate(latest.date)}</span>
+            <h2 className="font-heading mt-3 text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold leading-[1.12] tracking-tight" style={{ textWrap: "balance" }}>
+              {latest.title}
+            </h2>
+            <p className="font-body mt-3 max-w-[60ch] text-[18px] leading-[1.6]" style={{ color: TAN_INK_MUTED }}>{latest.summary}</p>
+            <span className="font-heading mt-6 inline-block text-[15px] font-bold underline-offset-4 group-hover:underline">
+              Read It <span aria-hidden style={{ color: RED }}>→</span>
+            </span>
+          </Link>
+          <div className="rounded-2xl bg-white p-7 md:p-10" style={{ color: TAN_INK }}>
+            <h2 className="font-heading text-[24px] font-bold leading-[1.2] tracking-tight">Get the Next One</h2>
+            <p className="font-body mb-5 mt-2 text-[17px] leading-[1.5]" style={{ color: TAN_INK_MUTED }}>The Weekly Claw, in your inbox every Monday.</p>
+            <NewsletterForm />
+          </div>
+        </div>
       </Section>
 
       <Section bg="#FFFFFF">

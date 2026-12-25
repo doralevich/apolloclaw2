@@ -1414,6 +1414,7 @@ David: "a history of all of the newsletters we've ever done." /notes lists all 3
 April 20 to December 21, 2026, one page each, linked from the footer. The words are as sent, from the mailbox.
 Taken out: booking pitches, setup times, agent costs, compliance and hosting claims, and names of private people.
 "Hit reply" became an email link. Issues are markdown files in content/letters, so adding one means adding a file.
+The sign-up sits beside the latest issue, and the pop-up links to past issues.
 
 ## "Questions Buyers Ask" lives on /faq (Dec 25, 2026)
 
