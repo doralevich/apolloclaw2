@@ -8,10 +8,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://apolloclaw.ai/privacy" },
 };
 
-const EFFECTIVE = "2026-08-03";
+const EFFECTIVE = "2026-12-25";
 
 // Written against what this codebase actually does, not a template: every processor listed
-// below corresponds to a real integration (lib/sendy.ts, lib/attio.ts, lib/email.ts,
+// below corresponds to a real integration (lib/sendy.ts, lib/email.ts,
 // lib/telegram.ts, lib/sanity.ts, lib/stripe/*, lib/supabase/*, app/api/chat).
 const SECTIONS: LegalSection[] = [
   {
@@ -80,11 +80,10 @@ const SECTIONS: LegalSection[] = [
         kind: "table",
         head: ["Provider", "What it handles"],
         rows: [
-          ["Supabase", "Account records, authentication sessions, agent configuration, and uploaded files"],
+          ["Supabase", "Account records, authentication sessions, agent configuration, uploaded files, and our CRM record of your enquiry"],
           ["Stripe", "Payment processing and subscription billing"],
           ["Sendy", "Newsletter subscriptions and marketing email (self-hosted by us)"],
           ["xCloud (Elastic Email relay)", "Transactional email, including confirmations and the PDF summary of your intake form"],
-          ["Attio", "Our sales CRM record of your enquiry"],
           ["Anthropic", "Processing messages you send to the site assistant so it can reply"],
           ["Google Analytics", "Aggregate site usage measurement, only after you accept analytics cookies"],
           ["Sanity", "Hosting our blog content"],
@@ -131,7 +130,7 @@ const SECTIONS: LegalSection[] = [
       },
       {
         kind: "prose",
-        text: "To exercise any of them, email hello@apolloclaw.ai. We will respond within the timeframe the applicable law requires, and we may need to verify your identity first. Deletion is available on request today; a self-service export is not yet built. You can withdraw analytics consent at any time by clearing this site's cookies and data in your browser, which brings the cookie banner back.",
+        text: "To exercise any of them, email hello@apolloclaw.ai. We will respond within the timeframe the applicable law requires, and we may need to verify your identity first. Deletion and data export are available on request. You can withdraw analytics consent at any time by clearing this site's cookies and data in your browser, which brings the cookie banner back.",
       },
     ],
   },

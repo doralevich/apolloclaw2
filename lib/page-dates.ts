@@ -41,7 +41,7 @@ export const PAGE_DATES: Record<string, PageDate> = {
   "/industries/law-firms/immigration": { name: "AI Agent for Immigration Law Firms", modified: "2026-12-22", ownNode: true },
   "/security": { name: "Security You Can Verify", modified: "2026-12-25", ownNode: true, shown: true },
   "/terms": { name: "Terms of Service", modified: "2026-11-12", ownNode: true, shown: true },
-  "/privacy": { name: "Privacy Policy", modified: "2026-09-26", ownNode: true, shown: true },
+  "/privacy": { name: "Privacy Policy", modified: "2026-12-25", ownNode: true, shown: true },
   "/cookies": { name: "Cookie Policy", modified: "2026-09-26", ownNode: true, shown: true },
   // Listed only in the sitemap until now; it has no WebPage node of its own.
   "/blog/ai-assistant-for-ceo": { name: "AI Assistant for CEOs", modified: "2026-09-21" },
