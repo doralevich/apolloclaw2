@@ -1315,6 +1315,9 @@ After the home page went out, the same large robots went onto every page with th
 - **Text in a brand colour on navy** goes through `vividOnDark()`. The CFO's navy badge and punch
   line were all but unreadable on the navy hero.
 - Marketing and College have no large file yet, so they fall back to `mascot`.
+- **The rotating banner is on /ai-agents** (David, later the same day: "put the scrolling image of the
+  agents on the main AI agents page"). It is components/agents/AgentRotator.tsx, the home page's earlier
+  hero with a smaller robot and the AI Receptionist added. The intro and the date sit above the cards.
 
 ## What We Do, rebuilt (Dec 25, 2026)
 
