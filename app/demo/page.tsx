@@ -34,7 +34,7 @@ export default function DemoPage() {
       </h1>
       {/* Short on purpose. On a phone every line here is a line between the visitor and the
           thing they came to try, and the chat introduces itself anyway. */}
-      <p className="mt-5 text-base leading-relaxed text-[#4A4A4A] sm:text-lg">
+      <p className="mt-5 text-base leading-relaxed text-black sm:text-lg">
         She is our Chief of Staff and she is an AI agent, built on the same thing we build
         for clients. Ask her what one of these could do for your business. She can put a call in
         the diary while you are here.
@@ -46,7 +46,7 @@ export default function DemoPage() {
 
       {/* Said plainly and up front. Somebody who works out for themselves halfway through that
           they have been talking to software feels tricked, and nothing about this needs to be. */}
-      <p className="mt-5 text-sm leading-relaxed text-[#6b6b6b]">
+      <p className="mt-5 text-sm leading-relaxed text-black">
         Donna is AI, not a person, and she will say so if you ask. She answers about our work and
         nothing else. If you would rather talk to David, he is at{" "}
         <a

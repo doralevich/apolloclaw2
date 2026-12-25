@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { PHONE_DISPLAY, PHONE_E164 } from "@/config/contact";
 import ApolloClawLogo from "@/components/ApolloClawLogo";
-import { NewsletterForm } from "@/components/layout/NewsletterForm";
+import { openNewsletterPopup } from "@/components/layout/NewsletterPopup";
 import { AGENTS, externalLinkProps } from "@/config/navigation";
 
 const NAVY = "#0B1729";
@@ -147,6 +147,15 @@ export default function Footer() {
                     </Link>
                   ),
                 )}
+                {/* Opens the pop-up, for anyone who wants the newsletter later (NewsletterPopup.tsx). */}
+                <button
+                  type="button"
+                  onClick={openNewsletterPopup}
+                  className="font-body text-left text-[14px] transition-colors hover:text-white"
+                  style={{ color: WHITE_MUTED }}
+                >
+                  The Weekly Claw
+                </button>
               </div>
             </div>
 
@@ -206,13 +215,6 @@ export default function Footer() {
                 >
                   Book a Discovery Call
                 </a>
-              </div>
-              {/* The newsletter, small and inside the column. It was a full-width row above the footer
-                  links until David asked for a smaller one (Dec 25 2026). */}
-              <div className="mt-7 max-w-[260px]">
-                <p className="font-heading text-[14px] font-bold" style={{ color: "#FFFFFF" }}>The Weekly Claw</p>
-                <p className="font-body mb-2.5 mt-0.5 text-[13px]" style={{ color: WHITE_MUTED }}>AI news, every Monday.</p>
-                <NewsletterForm />
               </div>
             </div>
           </div>

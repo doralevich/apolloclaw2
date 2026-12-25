@@ -7,7 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 // Posts to /api/enterprise-contact, which sends David a Telegram alert. Light, to sit
 // on the white strip (David, Oct 4 2026: the dark strip "gets lost").
 
-const INK = "#1A1A1A";
+const INK = "#000000";
 const RULE = "rgba(26,26,26,0.15)";
 const FIELD =
   "font-body w-full rounded-[8px] border bg-white px-3.5 py-2.5 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-[#E12E30]/40";

@@ -29,8 +29,10 @@ export const HAIRLINE = "rgba(245,246,248,0.1)";
 // Tan/cream contrast section (David's call: 2nd homepage section, "How It Works", against the
 // otherwise all-dark page). Same token used in components/home/LogoStrip.tsx.
 export const TAN = "#F2F0EB";
-export const TAN_INK = "#0B1729";
-export const TAN_INK_MUTED = "rgba(11,23,41,0.65)";
+// Text on every light ground is black (David, Dec 25 2026: "a little grayish now"). Size and weight
+// carry the hierarchy, never a lighter grey.
+export const TAN_INK = "#000000";
+export const TAN_INK_MUTED = "#000000";
 
 // Kept for anything still referencing the v1 light tokens by name.
 export const INK = PAPER;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AGENTS, externalLinkProps, type NavItem } from "@/config/navigation";
-import { agentBrand, onDarkCard } from "@/lib/agentBrand";
-import { HAIRLINE, PAPER, PAPER_MUTED } from "@/components/home/ui";
+import { agentBrand, onLightCard } from "@/lib/agentBrand";
+import { TAN_INK } from "@/components/home/ui";
 
 // The fleet, one card per agent, for /ai-agents.
 //
@@ -14,39 +14,36 @@ import { HAIRLINE, PAPER, PAPER_MUTED } from "@/components/home/ui";
 // config/navigation.ts puts it here with no edit to this file - which is the point, and is
 // the thing that had gone wrong everywhere these lists were retyped by hand.
 //
+// Four across (David, Dec 25 2026). Flex rather than grid, so a last row that is not full sits centered.
+//
 // `items` defaults to AGENTS but takes any NavItem list, so a page with its own smaller roster
 // can reuse this card rather than keep a second copy of this markup. (The retired /agent-invite
 // picker was the first to; nothing passes it today.)
 export function FleetGrid({ items = AGENTS }: { items?: NavItem[] }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((item, i) => {
+    <div className="flex flex-wrap justify-center gap-5">
+      {items.map((item) => {
         const brand = agentBrand(item.agentTypeId);
         const { Icon } = item;
-        // A count one past a full row (it was ten once) leaves the last card alone against the left
-        // edge, reading as an unfinished row. Centering it is one class.
-        const orphan = i === items.length - 1 && items.length % 3 === 1;
         return (
           <Link
             key={item.to}
             href={item.to}
             {...(item.external ? externalLinkProps : {})}
-            className={`group flex flex-col overflow-hidden rounded-2xl border transition-colors ${
-              orphan ? "lg:col-start-2" : ""
-            }`}
+            className="group flex w-full flex-col overflow-hidden rounded-2xl border transition-shadow hover:shadow-[0_10px_30px_rgba(11,23,41,0.1)] sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]"
             style={{
-              borderColor: HAIRLINE,
-              background: "rgba(245,246,248,0.03)",
+              borderColor: "rgba(11,23,41,0.1)",
+              background: "#FFFFFF",
               textDecoration: "none",
             }}
           >
             {/* Brand wash behind the mascot. The colour is the agent's own, read off its
                 wordmark, so the card matches the site the customer may have arrived from. */}
             <div
-              className={`relative flex h-[290px] justify-center ${brand.mascot ? "items-end" : "items-center"}`}
+              className={`relative flex h-[220px] justify-center ${brand.mascot ? "items-end" : "items-center"}`}
               style={{
-                background: `linear-gradient(180deg, rgba(${brand.colorRgb},0.22) 0%, rgba(${brand.colorRgb},0.05) 100%)`,
-                borderBottom: `1px solid rgba(${brand.colorRgb},0.25)`,
+                background: `linear-gradient(180deg, rgba(${brand.colorRgb},0.16) 0%, rgba(${brand.colorRgb},0.04) 100%)`,
+                borderBottom: `1px solid rgba(${brand.colorRgb},0.18)`,
               }}
             >
               {brand.mascot ? (
@@ -57,7 +54,7 @@ export function FleetGrid({ items = AGENTS }: { items?: NavItem[] }) {
                   aria-hidden="true"
                   className="transition-transform duration-300 group-hover:-translate-y-1"
                   loading="lazy"
-                  style={{ height: 260, width: "auto", display: "block" }}
+                  style={{ height: 196, width: "auto", display: "block" }}
                 />
               ) : (
                 // The documented fallback for an agent with no artwork yet (lib/agentBrand.ts):
@@ -72,20 +69,17 @@ export function FleetGrid({ items = AGENTS }: { items?: NavItem[] }) {
               )}
             </div>
 
-            <div className="flex flex-1 flex-col p-6">
-              <span className="font-heading text-[17px] font-bold leading-[1.3]" style={{ color: PAPER }}>
+            <div className="flex flex-1 flex-col p-5">
+              <span className="font-heading text-[17px] font-bold leading-[1.3]" style={{ color: TAN_INK }}>
                 {item.label}
               </span>
-              <span className="mt-2 flex-1 text-[13.5px] leading-[1.65]" style={{ color: PAPER_MUTED }}>
+              <span className="mt-2 flex-1 text-[13.5px] leading-[1.65]" style={{ color: TAN_INK }}>
                 {item.description}
               </span>
               <span
-                // onDarkCard, not brand.color: as a wordmark colour on white every one of
-                // these reads; as 11px text on this navy, not one of the ten clears AA. Full
-                // opacity for the same reason - dimming the only coloured text on the card to
-                // 0.8 was taking contrast back off after paying for it.
+                // onLightCard, not brand.color: it keeps every agent's colour readable at 11px.
                 className="font-mono mt-5 text-[11px] font-bold uppercase tracking-[0.12em]"
-                style={{ color: onDarkCard(brand.color) }}
+                style={{ color: onLightCard(brand.color) }}
               >
                 {item.cta ?? (item.external ? "Visit the site →" : "Explore →")}
               </span>

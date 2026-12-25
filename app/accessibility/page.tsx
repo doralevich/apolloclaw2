@@ -25,13 +25,10 @@ export default function AccessibilityPage() {
       />
       <div className="bg-background py-16">
       <div className="container mx-auto max-w-3xl px-4 md:px-8">
-        <div className="mb-6">
-          <PageDates url="https://apolloclaw.ai/accessibility" name="Accessibility Statement" dateModified={UPDATED} show />
-        </div>
-
+        <PageDates url="https://apolloclaw.ai/accessibility" name="Accessibility Statement" dateModified={UPDATED} />
         <div className="bauhaus-card p-8 md:p-12 space-y-6">
           <ScrollReveal>
-            <p className="font-body text-base text-foreground/80 leading-relaxed">
+            <p className="font-body text-base text-foreground leading-relaxed">
               Apollo[Claw] is committed to ensuring digital accessibility for people with disabilities.
               We are continually improving the user experience for everyone and applying the relevant
               accessibility standards.

@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
 
@@ -33,6 +34,18 @@ const SECTIONS: LegalSection[] = [
         rows: [
           ["Authentication session (set by Supabase)", "Keeps you signed in to the dashboard as you move between pages. Set only if you log in. Cleared when you sign out."],
           ["ac-cookie-consent (browser local storage)", "Remembers whether you accepted or declined analytics, so we stop asking. Strictly speaking this is local storage rather than a cookie, but it is listed here because it works the same way from your point of view."],
+        ],
+      },
+    ],
+  },
+  {
+    heading: "Remembering what you have seen",
+    blocks: [
+      {
+        kind: "table",
+        head: ["Cookie", "Purpose"],
+        rows: [
+          ["ac-weekly-claw-seen (browser local storage)", "Remembers that our newsletter invitation has been shown, so it appears once rather than on every visit. It stays in your browser and is never sent to us."],
         ],
       },
     ],
@@ -103,6 +116,7 @@ export default function CookiePolicyPage() {
       titleAccent="Policy"
       description="Every cookie this site sets, which ones you control, and how to change your mind."
       effective={EFFECTIVE}
+      updated={pageDate("/cookies")}
       url="https://apolloclaw.ai/cookies"
       sections={SECTIONS}
     />

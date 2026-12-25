@@ -2,7 +2,6 @@ import PageHero from "@/components/PageHero";
 import PageDates from "@/components/PageDates";
 import { humanDate } from "@/lib/seo";
 
-const NAVY = "#0B1729";
 const CREAM = "#FAFAF7";
 const RED = "#D72B2B";
 
@@ -46,7 +45,7 @@ export default function LegalPage({
       <PageDates url={url} name={`${title} ${titleAccent}`} description={description} datePublished={effective} dateModified={modified} />
       <div style={{ background: CREAM }} className="py-16 md:py-20">
         <div className="container mx-auto max-w-3xl px-5 md:px-8">
-          <p className="font-mono mb-12 text-xs uppercase tracking-widest" style={{ color: "rgba(11,23,41,0.45)" }}>
+          <p className="font-mono mb-12 text-xs uppercase tracking-widest" style={{ color: "#000000" }}>
             <time dateTime={effective}>Effective {humanDate(effective)}</time>
             {modified !== effective && (
               <>
@@ -57,13 +56,13 @@ export default function LegalPage({
 
           {sections.map((section) => (
             <section key={section.heading} className="mb-11">
-              <h2 className="font-display mb-4 text-xl font-bold md:text-2xl" style={{ color: NAVY }}>
+              <h2 className="font-display mb-4 text-xl font-bold md:text-2xl" style={{ color: "#000000" }}>
                 {section.heading}
               </h2>
               {section.blocks.map((block, i) => {
                 if (block.kind === "prose") {
                   return (
-                    <p key={i} className="font-body mb-4 text-[15px] leading-[1.75]" style={{ color: "rgba(11,23,41,0.72)" }}>
+                    <p key={i} className="font-body mb-4 text-[15px] leading-[1.75]" style={{ color: "#000000" }}>
                       {block.text}
                     </p>
                   );
@@ -74,7 +73,7 @@ export default function LegalPage({
                       {block.items.map((item) => (
                         <li key={item} className="flex gap-3">
                           <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: RED }} />
-                          <span className="font-body text-[15px] leading-[1.7]" style={{ color: "rgba(11,23,41,0.72)" }}>
+                          <span className="font-body text-[15px] leading-[1.7]" style={{ color: "#000000" }}>
                             {item}
                           </span>
                         </li>
@@ -91,7 +90,7 @@ export default function LegalPage({
                             <th
                               key={h}
                               className="font-mono border-b px-3 py-2.5 text-[11px] uppercase tracking-widest"
-                              style={{ color: "rgba(11,23,41,0.45)", borderColor: "rgba(11,23,41,0.12)" }}
+                              style={{ color: "#000000", borderColor: "rgba(11,23,41,0.12)" }}
                             >
                               {h}
                             </th>
@@ -103,13 +102,13 @@ export default function LegalPage({
                           <tr key={a}>
                             <td
                               className="font-body border-b px-3 py-3 align-top text-[14px] font-semibold"
-                              style={{ color: NAVY, borderColor: "rgba(11,23,41,0.07)" }}
+                              style={{ color: "#000000", borderColor: "rgba(11,23,41,0.07)" }}
                             >
                               {a}
                             </td>
                             <td
                               className="font-body border-b px-3 py-3 align-top text-[14px] leading-[1.65]"
-                              style={{ color: "rgba(11,23,41,0.7)", borderColor: "rgba(11,23,41,0.07)" }}
+                              style={{ color: "#000000", borderColor: "rgba(11,23,41,0.07)" }}
                             >
                               {b}
                             </td>

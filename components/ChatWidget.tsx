@@ -234,7 +234,7 @@ export default function ChatWidget({ token }: { token: string }) {
             borderRadius: "12px",
             flexShrink: 0,
           }}>
-            <p style={{ margin: "0 0 10px", fontSize: "13px", fontWeight: 700, color: "#1a1a1a", fontFamily: "Inter, sans-serif" }}>
+            <p style={{ margin: "0 0 10px", fontSize: "13px", fontWeight: 700, color: "#000000", fontFamily: "Inter, sans-serif" }}>
               Before we continue - can I get your info?
             </p>
             <input
@@ -259,7 +259,7 @@ export default function ChatWidget({ token }: { token: string }) {
               <button onClick={lead.submit} style={{ flex: 1, backgroundColor: "#E8342A", color: "#fff", border: "none", borderRadius: "6px", padding: "9px", fontSize: "13px", fontWeight: 700, cursor: "pointer", fontFamily: "Inter, sans-serif" }}>
                 Submit
               </button>
-              <button onClick={lead.dismiss} style={{ backgroundColor: "transparent", color: "#999", border: "1px solid #e5e7eb", borderRadius: "6px", padding: "9px 14px", fontSize: "12px", cursor: "pointer", fontFamily: "Inter, sans-serif" }}>
+              <button onClick={lead.dismiss} style={{ backgroundColor: "transparent", color: "#000000", border: "1px solid #e5e7eb", borderRadius: "6px", padding: "9px 14px", fontSize: "12px", cursor: "pointer", fontFamily: "Inter, sans-serif" }}>
                 Skip
               </button>
             </div>
@@ -293,7 +293,7 @@ export default function ChatWidget({ token }: { token: string }) {
               fontSize: "13px",
               fontFamily: "Inter, sans-serif",
               outline: "none",
-              color: "#111",
+              color: "#000000",
               backgroundColor: "#fafafa",
             }}
           />
@@ -331,7 +331,7 @@ export default function ChatWidget({ token }: { token: string }) {
             backgroundColor: "#ffffff",
           }}
         >
-          <p style={{ fontSize: "10px", color: "#aaa", fontFamily: "Inter, sans-serif", margin: 0 }}>
+          <p style={{ fontSize: "10px", color: "#000000", fontFamily: "Inter, sans-serif", margin: 0 }}>
             Powered by{" "}
             <a
               href="https://apolloclaw.ai"
