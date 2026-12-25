@@ -3,6 +3,7 @@ import { usePathname } from 'next/navigation';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { PreFooter } from '@/components/layout/PreFooter';
+import { NewsletterPopup } from '@/components/layout/NewsletterPopup';
 import ChatWidget from '@/components/ChatWidget';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import PageModified from '@/components/seo/PageModified';
@@ -81,6 +82,7 @@ export default function RootShell({
           applicants, so it closes on the careers address. */}
       {pathname !== '/' && pathname !== '/pricing' && pathname !== '/careers' && <PreFooter />}
       <Footer />
+      <NewsletterPopup />
       {showChat && <ChatWidget token={chatToken} />}
     </>
   );

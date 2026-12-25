@@ -1320,6 +1320,11 @@ byline stays where it was.
 The AI Agents page, the same day: the cards are white on the light tan ground, four across, for contrast with the navy
 banner, and "The Same Underneath" (Different jobs, one build) is gone with its four boxes.
 
+The Weekly Claw, the same day: off the footer ("bad there") and into a small corner pop-up,
+components/layout/NewsletterPopup.tsx. It shows once per visitor, after 20 seconds and 40% of a page, once
+the cookie banner is answered, and never on the contact, booking, checkout, legal or signed-in pages. A
+plain footer link under Resources opens it again. The cookie policy lists the one thing it stores.
+
 ## The Company page, shorter (Dec 25, 2026)
 
 David asked for a review: no mention of Apollo.io, the redundant sections merged, "Let's Find Out What

@@ -41,7 +41,7 @@ export const PAGE_DATES: Record<string, PageDate> = {
   "/security": { name: "Security You Can Verify", modified: "2026-12-25", ownNode: true },
   "/terms": { name: "Terms of Service", modified: "2026-11-12", ownNode: true },
   "/privacy": { name: "Privacy Policy", modified: "2026-12-25", ownNode: true },
-  "/cookies": { name: "Cookie Policy", modified: "2026-09-26", ownNode: true },
+  "/cookies": { name: "Cookie Policy", modified: "2026-12-25", ownNode: true },
   // Listed only in the sitemap until now; it has no WebPage node of its own.
   "/blog/ai-assistant-for-ceo": { name: "AI Assistant for CEOs", modified: "2026-09-21" },
   "/ai-101": { name: "AI 101 for Business Owners", modified: "2026-09-27" },
