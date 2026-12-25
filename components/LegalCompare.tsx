@@ -28,7 +28,7 @@ export type LegalCompareData = {
   punch: string;
   sub: string;
   /** The other product's side of the table. */
-  theirs: { builtFor: string; research: string; drafting: string; worksWith: string; start: string; sold: string };
+  theirs: { builtFor: string; research: string; drafting: string; worksWith: string; start: string };
   chooseThem: { title: string; desc: string }[];
   faqs: Faq[];
   sources: { label: string; href: string }[];
@@ -101,7 +101,6 @@ export default function LegalCompare({ data: d }: { data: LegalCompareData }) {
                 { label: "Drafting", a: d.theirs.drafting, b: "First drafts and redlines from your own templates and positions." },
                 { label: "Works with", a: d.theirs.worksWith, b: "Clio, Filevine, MyCase, PracticePanther, Outlook and shared drives." },
                 { label: "Getting started", a: d.theirs.start, b: "A discovery call, then a build around how your firm works." },
-                { label: "How it is sold", a: d.theirs.sold, b: "Scoped with your firm on a discovery call." },
                 { label: "Who decides", a: "Your attorneys.", b: "Your attorneys." },
               ],
               note: (

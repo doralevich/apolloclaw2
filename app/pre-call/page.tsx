@@ -243,7 +243,7 @@ export default function PreCall() {
               <div>
                 <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: R, marginBottom: 16 }}>8: Anything We Should Know Before We Talk?</p>
                 <FF label="Constraints, goals, or context you want us to keep in mind">
-                  <TArea value={form.anythingElse} onChange={v => set("anythingElse", v)} placeholder="Timeline, budget, concerns, dreams…" rows={4} />
+                  <TArea value={form.anythingElse} onChange={v => set("anythingElse", v)} placeholder="Timeline, concerns, dreams…" rows={4} />
                 </FF>
               </div>
             </Stack>

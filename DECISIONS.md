@@ -1342,3 +1342,8 @@ cost?" question about our agents are gone, from the pages, /faq and the FAQ JSON
 cost starter on /demo and the cost mentions in two meta descriptions and on the CFO Agent page.
 Marketing and content pages state no agent price. General cost topics stay. /pricing, plan data,
 checkout, billing, Stripe and the signed-in app are unchanged.
+
+Added the same day (#499): the custom software price FAQ, "How it is sold" on the Harvey and Lexis
+comparisons, the pricing line in the /contact description and a few cost phrases in copy are gone too.
+Two posts, "AI vs. Hiring: The Real Cost Comparison" and "AI Automation ROI: Real Numbers", redirect
+through BLOG_MERGES (lib/blog-triage.ts); their Sanity source stays. /terms keeps its billing section.

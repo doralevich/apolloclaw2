@@ -92,8 +92,8 @@ const data: SeoLandingData = {
       type: "compare",
       kicker: "Side by Side",
       heading: "What Each Route",
-      headingAccent: "Costs You",
-      intro: "Measured in time, attention and what you keep, since those are the costs an owner feels first.",
+      headingAccent: "Asks of You",
+      intro: "Measured in time, attention and what you keep, since those are what an owner feels first.",
       columns: ["Build in house", "Apollo Claw"],
       rows: [
         { label: "Who does the work", a: "Your IT person, a developer, or you, around the day job.", b: "A consultant who has set up agents for firms like yours, with your team in the room." },

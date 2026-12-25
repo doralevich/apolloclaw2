@@ -85,7 +85,7 @@ const data: SeoLandingData = {
       intro:
         "The businesses that move first are pulling ahead. The tools are finally good enough to do real work, and the gap between the owners who adopt and the ones who wait is widening every quarter.",
       items: [
-        { title: "Labor Is Tight and Expensive", desc: "Hiring on Long Island is hard and getting harder. An agent takes the repetitive load off the team you already have." },
+        { title: "Good Help Is Hard to Find", desc: "Hiring on Long Island is hard and getting harder. An agent takes the repetitive load off the team you already have." },
         { title: "The Tools Finally Work", desc: "AI has crossed from novelty to genuinely useful. The question is no longer if, but who sets it up right." },
         { title: "Your Competitors Are Moving", desc: "The local business next door is already testing this. First movers set the pace, and the pace is quickening." },
       ],
