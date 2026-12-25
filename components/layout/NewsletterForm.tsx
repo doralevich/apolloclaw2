@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 
 // Posts to /api/subscribe, which subscribes the address to the Sendy list "Apollo Claw: The AI Edge". This is
-// the real signup, not a placeholder. Shown in components/layout/NewsletterPopup.tsx, on white.
+// the real signup, not a placeholder. Shown in components/layout/NewsletterPopup.tsx
+// and on /notes, on white.
 export function NewsletterForm() {
+  // The letters page can show this and the pop-up at once, so the field id is per copy.
+  const id = useId();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -48,12 +51,12 @@ export function NewsletterForm() {
   return (
     <form onSubmit={handleSubmit}>
       <div className="flex gap-2">
-        <label htmlFor="weekly-claw-email" className="sr-only">
+        <label htmlFor={id} className="sr-only">
           Email address for The Weekly Claw
         </label>
         {/* 16px on phones, or iOS zooms the page when the field is tapped. */}
         <input
-          id="weekly-claw-email"
+          id={id}
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}

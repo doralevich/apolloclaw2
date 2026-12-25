@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
@@ -106,6 +107,9 @@ export function NewsletterPopup() {
       </div>
       <div className="border-t border-black/10 px-6 py-5">
         <NewsletterForm />
+        <Link href="/notes" onClick={() => setOpen(false)} className="font-heading mt-4 inline-block text-[15px] font-bold text-black hover:underline">
+          Read Past Issues <span aria-hidden style={{ color: "#E12E30" }}>→</span>
+        </Link>
       </div>
     </aside>
   );

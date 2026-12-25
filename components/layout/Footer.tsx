@@ -40,6 +40,7 @@ const agentLinks = [
 
 const resourceLinks = [
   { label: "AI 101", to: "/ai-101" },
+  { label: "Notes from Dave O", to: "/notes" },
   { label: "Integrations", to: "/integrations" },
   { label: "FAQ", to: "/faq" },
   { label: "Security", to: "/security" },
