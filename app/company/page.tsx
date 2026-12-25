@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Bracket } from "@/components/Bracket";
+import Link from "next/link";
 import FaqLink from "@/components/FaqLink";
 import PageDates from "@/components/PageDates";
 import PageHero from "@/components/PageHero";
+import { HOME_AGENTS } from "@/components/home/agents";
 import {
-  BodyLarge, H2, HAIRLINE, NAVY, PAPER, PAPER_MUTED, RED, Section, TAN, TAN_INK, TAN_INK_MUTED,
+  BodyLarge, H2, HAIRLINE, NAVY, PAPER, PAPER_MUTED, RED, Section, SoftLink, TAN, TAN_INK, TAN_INK_MUTED,
 } from "@/components/home/ui";
 import { SCHEDULE_CONSULT_CTA, SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 import { pageDate } from "@/lib/page-dates";
@@ -34,6 +35,14 @@ export const metadata: Metadata = {
   openGraph: { images: OG_IMAGES, title: TITLE, description: DESCRIPTION, url: URL },
 };
 
+// The five shown under the founder, always labeled as AI (David, Dec 25 2026). A person
+// appears on this page only with a real name and role.
+const TEAM_AGENTS = ["The CEO Agent", "The CFO Agent", "The Law Agent", "The Medical Agent", "The Sales Agent"].map((label) => {
+  const agent = HOME_AGENTS.find((a) => a.label === label);
+  if (!agent) throw new Error(`/company: no agent named "${label}"`);
+  return agent;
+});
+
 const AGENT_POINTS = [
   { title: "It Remembers.", body: "Your clients, your preferences and how you like things done." },
   { title: "It Acts.", body: "It works in the tools you already use and brings you the finished draft to approve." },
@@ -48,7 +57,7 @@ const STEPS = [
 
 // Rebuilt Dec 25 2026 (David). The page described the agent three times, in the opening, "What We
 // Make" and "The First Step"; it now does so once. Team members go beside the founder when David
-// supplies names, roles and photos.
+// supplies real names, roles and photos.
 export default function CompanyPage() {
   return (
     <>
@@ -65,7 +74,7 @@ export default function CompanyPage() {
       />
 
       <PageHero
-        title="The People Behind"
+        title="The Team Behind"
         titleAccent="Your AI Agent"
         description="Apollo Claw builds custom, private AI agents for businesses and law firms, and looks after them from the first call on."
         cta={{ label: SCHEDULE_CONSULT_CTA, href: SCHEDULE_CONSULT_URL }}
@@ -98,25 +107,38 @@ export default function CompanyPage() {
       </Section>
 
       <Section bg={TAN}>
-        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-          <div>
-            <H2 light>An Agent Built Around One Person or One Team.</H2>
-            <ul className="mt-7 max-w-[32rem]">
-              {AGENT_POINTS.map((p) => (
-                <li key={p.title} className="border-t py-4" style={{ borderColor: "rgba(11,23,41,0.14)" }}>
-                  <h3 className="font-heading text-[19px] font-bold" style={{ color: TAN_INK }}>{p.title}</h3>
-                  <p className="font-body mt-1 text-[16px] leading-[1.55]" style={{ color: TAN_INK_MUTED }}>{p.body}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="relative mx-auto flex w-full max-w-[420px] justify-center">
-            <Bracket side="left" />
-            <Bracket side="right" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/agents/robots/ceo.webp" alt="" loading="lazy" className="relative h-[380px] w-auto md:h-[480px]" />
-          </div>
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <H2 light>And the AI Agents We Build.</H2>
+          <SoftLink light href="/ai-agents">See All Agents →</SoftLink>
         </div>
+        {/* Phones get one swipeable row with the next robot showing at the edge. */}
+        <ul className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:px-0">
+          {TEAM_AGENTS.map((a) => (
+            <li key={a.label} className="w-[58vw] max-w-[260px] shrink-0 snap-start md:w-auto md:max-w-none">
+              <Link href={a.to} className="group block" style={{ color: TAN_INK, textDecoration: "none" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={a.robot}
+                  alt=""
+                  loading="lazy"
+                  className="h-[300px] w-full object-contain object-bottom transition-transform duration-300 group-hover:-translate-y-1.5 motion-reduce:transition-none md:h-[clamp(200px,25vw,320px)]"
+                />
+                <span className="mt-4 block border-t pt-3" style={{ borderColor: "rgba(11,23,41,0.14)" }}>
+                  <span className="font-heading block text-[17px] font-bold leading-[1.25]">{a.label}</span>
+                  <span className="font-body mt-1 block text-[14.5px]" style={{ color: TAN_INK_MUTED }}>AI agent</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-12 grid gap-6 md:grid-cols-3 md:gap-8">
+          {AGENT_POINTS.map((p) => (
+            <li key={p.title}>
+              <h3 className="font-heading text-[19px] font-bold" style={{ color: TAN_INK }}>{p.title}</h3>
+              <p className="font-body mt-1 text-[16px] leading-[1.55]" style={{ color: TAN_INK_MUTED }}>{p.body}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section bg={NAVY}>
