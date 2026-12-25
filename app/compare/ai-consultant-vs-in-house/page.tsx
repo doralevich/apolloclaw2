@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: "How long until an agent is useful?",
-    a: "With a scoped first job, the first week. The online build takes about 15 minutes; the rehearsal with real scenarios and the team's first days with it are what make it useful, and that is what the first month is for.",
+    a: "With a scoped first job, its first week live. The rehearsal with real scenarios and the team's first days with it are what make it useful, and that is what the first month is for.",
   },
 ];
 
@@ -97,7 +97,7 @@ const data: SeoLandingData = {
       columns: ["Build in house", "Apollo Claw"],
       rows: [
         { label: "Who does the work", a: "Your IT person, a developer, or you, around the day job.", b: "A consultant who has set up agents for firms like yours, with your team in the room." },
-        { label: "Time to a useful agent", a: "Weeks to months, most of it learning the runtime and deciding scope.", b: "The first week for a scoped job: about 15 minutes to build online, then rehearsal and training." },
+        { label: "Time to a useful agent", a: "Weeks to months, most of it learning the runtime and deciding scope.", b: "Its first week live, for a scoped job. We handle the build, the rehearsal and the training." },
         { label: "Scope", a: "Often everything at once, which is how an agent ends up doing each job poorly.", b: "One job first, named rules, then the second and third jobs on a schedule." },
         { label: "The agent's files", a: "Written by whoever installed it, in whatever shape they chose.", b: "Written from your intake in your words, and yours to read and change." },
         { label: "Privacy and security", a: "Wherever your person put it. Often a laptop at first.", b: "Private and secure from day one: encrypted, locked down and reserved for your business." },

@@ -71,7 +71,7 @@ const data: SeoLandingData = {
       intro:
         "In New York, the advantage goes to whoever executes first. We deploy agents that carry real weight from day one, not pilots that sit in a slide deck.",
       items: [
-        { title: "Speed to Value", desc: "The online build takes about 15 minutes; custom builds take longer. We handle the build, the integration, and the training so you see results fast." },
+        { title: "Speed to Value", desc: "We handle the build, the integration, and the training, so your team can start on the work that matters." },
         { title: "Enterprise-Grade, No Bloat", desc: "The security and rigor a serious business needs, without the enterprise price tag or the year-long rollout." },
         { title: "Hands-On, Not Hands-Off", desc: "We implement with you, in your tools and your workflows. You get a working agent, not a strategy document." },
       ],

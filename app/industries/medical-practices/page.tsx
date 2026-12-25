@@ -53,12 +53,12 @@ const features = [
 
 const process = [
   {
-    phase: "First 15 Minutes",
+    phase: "Setup",
     title: "Your Agent Is Built",
-    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, private, secure and HIPAA-ready. Connect your EHR and communication tools and it is set for your practice type and your scheduling workflow. Every technical step is handled for you.",
+    desc: "We build your agent around how you work, private, secure and HIPAA-ready, and run it through real scenarios before go-live. Connect your EHR and communication tools and it is set for your practice type and your scheduling workflow. Every technical step is handled for you.",
   },
   {
-    phase: "Week 1",
+    phase: "First Week Live",
     title: "Your Agent Goes to Work",
     desc: "Appointment reminders go out automatically. Intake forms arrive before visits. Follow-up sequences run after every encounter. Your team handles care, not coordination.",
   },
@@ -169,7 +169,7 @@ export default function HealthcarePage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-14">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>The Process</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>From Questionnaire to Running in About 15 Minutes</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>From First Call to Working Agent</h2>
           </div>
           <div className="flex flex-col gap-0">
             {process.map((p, i) => (
@@ -219,7 +219,7 @@ export default function HealthcarePage() {
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>Investment</p>
           <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>Built for Practices Ready to Deliver Better Care at Scale</h2>
           <p className="font-body text-lg leading-relaxed mb-6" style={{ color: "rgba(11,23,41,0.65)" }}>
-            Every Medical Agent deployment is set up around your practice, month to month with setup included. Book a consultation for a custom build.
+            Every Medical Agent deployment is set up around your practice. Book a discovery call and we will scope yours with you.
           </p>
           <div className="inline-flex items-center gap-2 mb-10 px-4 py-2 rounded-full" style={{ background: "rgba(11,23,41,0.06)", border: "1px solid rgba(11,23,41,0.1)" }}>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">

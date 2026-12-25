@@ -100,8 +100,8 @@ const data: SeoLandingData = {
       headingAccent: "Work",
       steps: [
         { title: "A Discovery Call", desc: "Forty-five minutes on how your week runs and where the time goes. Free, and the scope comes out of it." },
-        { title: "The Questionnaire", desc: "Your business, people, tools, voice and the job the agent should own first. About 15 minutes." },
-        { title: "The Build", desc: "Online in about 15 minutes, or a custom build for your organization, private and secure either way. Tools connected through their own permissions." },
+        { title: "The Questionnaire", desc: "Your business, people, tools, voice and the job the agent should own first." },
+        { title: "The Build", desc: "We build it around those answers, private and secure. Tools connected through their own permissions." },
         { title: "Rehearsal and Training", desc: "Real scenarios from your business before go-live, then hands-on onboarding with every custom build, with support a message away." },
       ],
     },

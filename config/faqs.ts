@@ -9,11 +9,11 @@ import { PRICING_FAQ_ANSWER } from "@/config/agent-plans";
 
 export type Faq = { q: string; a: string };
 
-/** The one answer to "how long does setup take?", everywhere (David, Oct 4 2026: the online
- *  build, custom agent included, takes about 15 minutes; hands-on training is an add-on, or part
- *  of a custom build, so it is kept out of this answer). */
+/** The one answer to "how long does setup take?", everywhere (David, Dec 25 2026: no
+ *  "15 minutes" on the site. That was only ever true of the online build, and most clients get a
+ *  custom one). DECISIONS.md, "No setup time on the site". */
 export const SETUP_TIME_ANSWER =
-  "About 15 minutes. Answer a short questionnaire and your custom agent is built for you online, private and secure from the start, and ready to connect to Telegram or Slack.";
+  "It depends on the tools you connect and the work your agent takes on. We map out both with you first, then build your agent and run it through real scenarios from your business before go-live.";
 
 export const HOME_FAQS: Faq[] = [
   {
@@ -69,7 +69,7 @@ export const GENERAL_FAQS: Faq[] = [
   },
   {
     q: "What if I want to cancel?",
-    a: "Plans run month to month after your initial setup period, and you can change or cancel your plan from your billing settings at any time.",
+    a: "You can change or cancel your plan from your billing settings at any time.",
   },
   {
     // From /terms and /privacy (AEO, Dec 25, 2026). Change with those pages.

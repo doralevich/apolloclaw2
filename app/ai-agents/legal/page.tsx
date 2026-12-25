@@ -53,12 +53,12 @@ const features = [
 
 const process = [
   {
-    phase: "First 15 Minutes",
+    phase: "Setup",
     title: "Your Agent Is Built",
-    desc: "Answer a short questionnaire and your custom agent is built online in about 15 minutes, private and secure from the start. Load your templates and standard positions, connect the tools your documents live in, and set the rules for what it drafts, reviews, and escalates. Every technical step is handled for you.",
+    desc: "We build your agent around how you work, private and secure, and run it through real scenarios before go-live. Load your templates and standard positions, connect the tools your documents live in, and set the rules for what it drafts, reviews, and escalates. Every technical step is handled for you.",
   },
   {
-    phase: "Week 1",
+    phase: "First Week Live",
     title: "Your Agent Goes to Work",
     desc: "First drafts come back from your templates. Incoming contracts get summarized and redlined against your playbook. Renewal dates start showing up before they matter, not after.",
   },
@@ -179,7 +179,7 @@ export default function LegalPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-14">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>The Process</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>From Questionnaire to Running in About 15 Minutes</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>From First Call to Working Agent</h2>
           </div>
           <div className="flex flex-col gap-0">
             {process.map((p, i) => (
@@ -229,7 +229,7 @@ export default function LegalPage() {
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>Investment</p>
           <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>Built for Teams Who Are Done Retyping Contracts</h2>
           <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "rgba(11,23,41,0.65)" }}>
-            Every Law Agent deployment is set up around your organization, month to month with setup included. Book a consultation for a custom build.
+            Every Law Agent deployment is set up around your organization. Book a discovery call and we will scope yours with you.
           </p>
           <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-bold uppercase transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 13, letterSpacing: "0.1em", padding: "14px 32px", borderRadius: 4, textDecoration: "none", boxShadow: "0 8px 24px rgba(215,43,43,0.35)" }}>
             Schedule Your Consultation
