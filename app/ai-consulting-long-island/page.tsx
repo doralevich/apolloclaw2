@@ -4,7 +4,7 @@ import SeoLanding, { type SeoLandingData } from "@/components/SeoLanding";
 import PageDates from "@/components/PageDates";
 import { OG_IMAGES, ORG_REF, breadcrumbJsonLd } from "@/lib/seo";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
-import { LONG_ISLAND_FAQS, faqEntities } from "@/config/faqs";
+import FaqLink from "@/components/FaqLink";
 
 // The day this page's words last changed. Drives the WebPage dateModified and the visible
 // "Last updated" line at once (components/PageDates.tsx); app/sitemap.ts carries the same day.
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 // A Service offered on Long Island, provided by the one Organization in app/layout.tsx. This was
 // a second ProfessionalService with its own name and address, so the site described two businesses.
 // Beside it (Oct 27 2026): the crumb trail, which components/seo/Breadcrumbs.tsx leaves to
-// one-level pages, and the FAQ section's questions from the same list the page renders. The
+// one-level pages. The
 // WebPage node with dateModified comes from <PageDates> under the hero.
 const jsonLd = {
   "@context": "https://schema.org",
@@ -54,11 +54,6 @@ const jsonLd = {
       { name: "Home", url: "https://apolloclaw.ai/" },
       { name: "AI Consulting for Long Island", url: "https://apolloclaw.ai/ai-consulting-long-island" },
     ]),
-    {
-      "@type": "FAQPage",
-      "@id": "https://apolloclaw.ai/ai-consulting-long-island#faq",
-      mainEntity: faqEntities(LONG_ISLAND_FAQS),
-    },
   ],
 };
 
@@ -123,13 +118,6 @@ const data: SeoLandingData = {
       ],
     },
     {
-      type: "faq",
-      kicker: "Questions Buyers Ask",
-      heading: "Before You",
-      headingAccent: "Call",
-      items: LONG_ISLAND_FAQS,
-    },
-    {
       type: "cta",
       heading: "Book a Free Discovery Call. We Come to",
       headingAccent: "You.",
@@ -144,6 +132,7 @@ export default function AiConsultingLongIslandPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SeoLanding data={data} />
+      <FaqLink group="long-island" text="Questions about working with us on Long Island?" />
     </>
   );
 }

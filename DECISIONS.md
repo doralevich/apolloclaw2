@@ -1315,3 +1315,11 @@ monthly rate. Agent pages, comparison pages, FAQs and llms.txt name no contract 
 call setup included. This replaces the wording set on Oct 19, 2026. Two places still describe the
 online plans, because they state what a buyer is charged: /terms and the checkout step of the
 onboarding form. Changing those is David's call.
+
+## "Questions Buyers Ask" lives on /faq (Dec 25, 2026)
+
+David: "Questions before Users Buy, shouldn't that go in FAQ?" The question lists on /ai-agents,
+/ai-consulting-nyc and /ai-consulting-long-island are gone (/company: its own rebuild), with their FAQPage markup. Each
+page has one line and a link (components/FaqLink.tsx) to its group on /faq, which already carried
+every one of those questions. This replaces the Oct 27 rule that those pages show their own list.
+Pages for one agent, one industry or one comparison keep theirs.

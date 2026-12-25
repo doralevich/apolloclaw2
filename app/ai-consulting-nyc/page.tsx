@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SeoLanding, { type SeoLandingData } from "@/components/SeoLanding";
 import { OG_IMAGES, ORG_REF, breadcrumbJsonLd } from "@/lib/seo";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
-import { NYC_FAQS, faqEntities } from "@/config/faqs";
+import FaqLink from "@/components/FaqLink";
 
 export const metadata: Metadata = {
   title: { absolute: "AI Consulting New York City: Custom Agents | Apollo Claw" },
@@ -45,11 +45,6 @@ const jsonLd = {
       { name: "Home", url: "https://apolloclaw.ai/" },
       { name: "AI Consulting New York City", url: "https://apolloclaw.ai/ai-consulting-nyc" },
     ]),
-    {
-      "@type": "FAQPage",
-      "@id": "https://apolloclaw.ai/ai-consulting-nyc#faq",
-      mainEntity: faqEntities(NYC_FAQS),
-    },
   ],
 };
 
@@ -119,13 +114,6 @@ const data: SeoLandingData = {
       ],
     },
     {
-      type: "faq",
-      kicker: "Questions Buyers Ask",
-      heading: "AI Consulting in NYC:",
-      headingAccent: "Answers",
-      items: NYC_FAQS,
-    },
-    {
       type: "cta",
       heading: "Ready to Put AI to Work in Your",
       headingAccent: "Business?",
@@ -140,6 +128,7 @@ export default function AiConsultingNycPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SeoLanding data={data} />
+      <FaqLink group="new-york-city" text="Questions about working with us in New York City?" />
     </>
   );
 }
