@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Phone, Mail, MapPin, Send } from "lucide-react";
+import { PHONE_DISPLAY, PHONE_E164 } from "@/config/contact";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -218,12 +219,12 @@ export default function ContactClient() {
               <div>
                 <h2 className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-4">Reach Us Directly</h2>
                 <div className="flex flex-col gap-5">
-                  <a href="tel:+19173635487" className="flex items-start gap-4 group">
+                  <a href={`tel:${PHONE_E164}`} className="flex items-start gap-4 group">
                     <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
                       <Phone className="w-4 h-4 text-primary" />
                     </div>
                     <div>
-                      <p className="font-body text-sm font-medium text-foreground group-hover:text-primary transition-colors">(917) 363-5487</p>
+                      <p className="font-body text-sm font-medium text-foreground group-hover:text-primary transition-colors">{PHONE_DISPLAY}</p>
                       <p className="font-body text-xs text-muted-foreground">Mon - Fri, 9am - 6pm ET</p>
                     </div>
                   </a>

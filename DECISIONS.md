@@ -1045,6 +1045,14 @@ indexed page; pricing is discussed on a discovery call.
   still says "An engagement that costs $5,000 and recovers even half of that has a 1-month
   payback." It needs a content edit in Sanity.
 
+## The public phone number is the AI receptionist's (Dec 25, 2026)
+
+(516) 814-9976 replaced David's own cell everywhere the site shows a number: the footer, /contact,
+/get-started, the structured data, /llms.txt, public/hello.html and public/karan.html. It lives in
+config/contact.ts. The two standalone pages said "reach me directly" beside the number, which is no longer
+what happens, so they now say "get in touch". The Google Business Profile and other listings have to change
+to match, and that is done outside this repo.
+
 ## Uploaded Word, Excel and PowerPoint files are read in full (Nov 13, 2026)
 
 Until now the agent read only PDFs and text files from an upload; a .docx brand guide or an

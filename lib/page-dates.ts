@@ -65,7 +65,7 @@ export const PAGE_DATES: Record<string, PageDate> = {
   "/custom-software": { name: "Custom Software Development for Law Firms", modified: "2026-12-25" },
   "/enterprise": { name: "Enterprise AI Agents", modified: "2026-12-25" },
   "/faq": { name: "FAQ | AI Consulting Questions Answered", modified: "2026-12-25" },
-  "/get-started": { name: "Get Started with Custom AI Implementation", modified: "2026-09-04" },
+  "/get-started": { name: "Get Started with Custom AI Implementation", modified: "2026-12-25" },
   "/industries/accounting-firms": { name: "AI Agent for Accounting Firms and CPAs", modified: "2026-09-04" },
   "/industries/insurance": { name: "AI Agent for Insurance Agencies and Brokers", modified: "2026-12-25" },
   "/industries/medical-practices": { name: "AI Agent for Medical and Dental Practices", modified: "2026-12-25" },
