@@ -1363,6 +1363,11 @@ the FAQ link should not be on it). After the founder: What We Stand For, the hom
 results (components/home/Proof.tsx), and two panels, headquarters and open roles. Team members still
 wait for real names, roles and photos.
 
+**A team of four, the same night** (David: "We need to put four people who work there"). David, Donna and two
+of the agents that work with her, each agent tagged "AI Agent", under "We Run on What We Build." David has no
+staff to list and asked for made-up people; the page does not carry any, because clients look people up. A
+real employee, contractor or partner can take one of the spots.
+
 ## Large robots on the agent pages (Dec 25, 2026)
 
 After the home page went out, the same large robots went onto every page with the shared agent hero
