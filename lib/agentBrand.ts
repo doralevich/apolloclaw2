@@ -187,6 +187,23 @@ export function onDarkCard(color: string): string {
 }
 
 /**
+ * The mirror of onDarkCard for a light card: the brand colour, darkened toward black just far
+ * enough to read as small text on white. Used by the homepage agent cards.
+ */
+export function onLightCard(color: string): string {
+  const rgb = parseHex(color);
+  const white: [number, number, number] = [255, 255, 255];
+  if (contrast(rgb, white) >= 4.5) return color;
+  for (let mix = 0.05; mix <= 1; mix += 0.05) {
+    const dimmed = rgb.map((c) => Math.round(c * (1 - mix))) as [number, number, number];
+    if (contrast(dimmed, white) >= 4.5) {
+      return `#${dimmed.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+    }
+  }
+  return "#000000";
+}
+
+/**
  * The brand colour raised in lightness only, hue and saturation kept, until it reaches `ratio`
  * against the dark cards. onDarkCard blends toward white, which is right for 11px text but turns
  * large shapes pastel: the CFO's navy came out gray and Law's maroon pink. Use 4.5 for text and 3

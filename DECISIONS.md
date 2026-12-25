@@ -1270,9 +1270,12 @@ home page was about 1,100 words and 19 cards with one large image. It is now und
   robot and the words fade out and in together. The H1 keeps its exact words as the line above the
   agent's name, so search sees one steady headline. All nine agents' words are in the page source.
   There is a pause button, and reduced motion holds it on the CEO Agent.
-- **Agents section:** plain white cards. "I don't like all the colors", so the brand-colour grounds
-  are gone and the robots carry the color. Names and lines live in components/home/agents.ts, shared
-  with the hero.
+- **Hero again:** the rotating robot came out and the banner from before the rebuild is back, words on
+  the left and the chat panel on the right (David: "I kind of like my top banner from the original").
+  Two lines changed: the call is 30 minutes to an hour, and the panel no longer quotes a build time.
+- **Agents section again:** back to the nine small cards from before the rebuild, three across, a small
+  robot beside each description. The large robots were "too big". The sentences live in
+  components/home/agents.ts.
 
 - **How It Works:** the page is gone and /how-it-works redirects to the four steps, now beside the
   Donna demo on the home page. Its cost section still runs on /ai-agent-for-business.
