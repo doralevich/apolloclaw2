@@ -4,7 +4,7 @@ import { FleetGrid } from "@/components/agents/FleetGrid";
 import { AGENTS } from "@/config/navigation";
 import { OG_IMAGES, breadcrumbJsonLd } from "@/lib/seo";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
-import { FLEET_FAQS, faqEntities } from "@/config/faqs";
+import FaqLink from "@/components/FaqLink";
 import PageDates from "@/components/PageDates";
 import {
   BodyLarge,
@@ -74,16 +74,10 @@ const jsonLd = {
   })),
 };
 
-// The FAQ section's questions as structured data, from the same list the cards render, and the
-// crumb trail (one level deep, so components/seo/Breadcrumbs.tsx leaves this page alone).
-const faqJsonLd = {
+// The crumb trail (one level deep, so components/seo/Breadcrumbs.tsx leaves this page alone).
+const crumbJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "FAQPage",
-      "@id": "https://apolloclaw.ai/ai-agents#faq",
-      mainEntity: faqEntities(FLEET_FAQS),
-    },
     breadcrumbJsonLd([
       { name: "Home", url: "https://apolloclaw.ai/" },
       { name: "AI Agents", url: "https://apolloclaw.ai/ai-agents" },
@@ -122,7 +116,7 @@ export default function FleetPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbJsonLd) }} />
 
       <section style={{ background: NAVY }} className="relative overflow-hidden">
         <TextureBackground />
@@ -215,31 +209,7 @@ export default function FleetPage() {
         </div>
       </Section>
 
-      {/* FAQ: the questions buyers ask before they pick an agent (David, Oct 27 2026). The list
-          is FLEET_FAQS in config/faqs.ts, the same list the FAQPage node above is built from and
-          /faq renders, so the markup can never ask a question the page does not answer. */}
-      <Section bg={NAVY_ELEVATED}>
-        <div className="mx-auto max-w-7xl text-center">
-          <BracketLabel>Questions Buyers Ask</BracketLabel>
-          <H2>Before You Pick an Agent</H2>
-        </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {FLEET_FAQS.map((f) => (
-            <div
-              key={f.q}
-              className="rounded-2xl border p-7"
-              style={{ borderColor: "rgba(245,246,248,0.1)", background: "rgba(255,255,255,0.04)" }}
-            >
-              <h3 className="font-heading text-[1.125rem] font-semibold leading-[1.3]" style={{ color: PAPER }}>
-                {f.q}
-              </h3>
-              <p className="font-body mt-3 text-[0.95rem] leading-[1.7]" style={{ color: PAPER_MUTED }}>
-                {f.a}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Section>
+      <FaqLink group="fleet" text="Questions before you pick an agent?" dark />
 
       {/* NO CLOSING CTA HERE. components/layout/PreFooter.tsx already appends one sitewide
           ("Ready to move from AI curiosity to AI Implemented?"), so a closing band of my own
