@@ -1,5 +1,6 @@
 import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
+import { AgentRotator } from "@/components/agents/AgentRotator";
 import { FleetGrid } from "@/components/agents/FleetGrid";
 import { AGENTS } from "@/config/navigation";
 import { OG_IMAGES, breadcrumbJsonLd } from "@/lib/seo";
@@ -14,8 +15,6 @@ import {
   NAVY_ELEVATED,
   PAPER,
   PAPER_MUTED,
-  PrimaryButton,
-  RED,
   Section,
   TAN,
   TAN_INK,
@@ -120,46 +119,28 @@ export default function FleetPage() {
 
       <section style={{ background: NAVY }} className="relative overflow-hidden">
         <TextureBackground />
-        <div className="container relative z-20 mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-14">
-          <div className="max-w-7xl">
-            <span
-              className="font-mono mb-5 inline-block text-[12px] font-bold uppercase tracking-[0.16em]"
-              style={{ color: RED }}
-            >
-              The Fleet
-            </span>
-            <h1
-              className="font-heading text-[clamp(1.875rem,3.4vw,3rem)] font-extrabold leading-[1.12] tracking-tight"
-              style={{ color: PAPER, textWrap: "balance" }}
-            >
-              Every Agent We Build, in One Place
-            </h1>
-            <p className="font-body mt-6 text-[1.125rem] leading-[1.65]" style={{ color: PAPER_MUTED }}>
-              {AGENTS.length} agents, each one scoped to a job somebody is currently doing by hand.
-              Same platform underneath, same connection to your tools, same approval before
-              anything leaves the building. What changes is what it is pointed at.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <PrimaryButton href={SCHEDULE_CONSULT_URL} external>
-                Book a Discovery Call
-              </PrimaryButton>
-            </div>
-            <div className="mt-8">
-              <PageDates
-                url="https://apolloclaw.ai/ai-agents"
-                name="Our Fleet of AI Agents"
-                description="Every agent Apollo Claw builds, each scoped to a job and wired to your tools."
-                dateModified={UPDATED}
-                show
-                byline
-                tone="dark"
-              />
-            </div>
-          </div>
+        <div className="container relative z-20 mx-auto max-w-7xl px-5 md:px-8">
+          <AgentRotator title="Every Agent We Build, in One Place" />
         </div>
       </section>
 
       <Section bg={NAVY_ELEVATED}>
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+          <p className="font-body max-w-[46rem] text-[1.125rem] leading-[1.65]" style={{ color: PAPER_MUTED }}>
+            {AGENTS.length} agents, each one scoped to a job somebody is currently doing by hand.
+            Same platform underneath, same connection to your tools, same approval before
+            anything leaves the building. What changes is what it is pointed at.
+          </p>
+          <PageDates
+            url="https://apolloclaw.ai/ai-agents"
+            name="Our Fleet of AI Agents"
+            description="Every agent Apollo Claw builds, each scoped to a job and wired to your tools."
+            dateModified={UPDATED}
+            show
+            byline
+            tone="dark"
+          />
+        </div>
         <FleetGrid />
         <p className="mt-10 text-center text-[14px] leading-[1.7]" style={{ color: PAPER_MUTED }}>
           Not sure which one?{" "}
@@ -181,7 +162,7 @@ export default function FleetPage() {
           <BracketLabel light>The Same Underneath</BracketLabel>
           {/* Not "Ten names, one build" - a headline carrying the roster count is a headline
               that goes quietly wrong the first time an agent is added. The count appears once,
-              in the hero, where it is interpolated from AGENTS.length. */}
+              above the grid, where it is interpolated from AGENTS.length. */}
           <H2 light>Different jobs, one build.</H2>
           <div className="mx-auto mt-4 max-w-xl">
             <BodyLarge light>
