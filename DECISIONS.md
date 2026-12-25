@@ -1324,6 +1324,11 @@ on /ai-agents and in the footer (David: "keep AI receptionist options out there"
 the agents in two short columns, because one list of twelve was too long, and
 The Weekly Claw sign-up moved from a full-width row to a small field under Let's Talk.
 
+**Fuller again, the same evening** (David: "we need to do more on our company page", and "How We Work" and
+the FAQ link should not be on it). After the founder: What We Stand For, the home page's three client
+results (components/home/Proof.tsx), and two panels, headquarters and open roles. Team members still
+wait for real names, roles and photos.
+
 ## Large robots on the agent pages (Dec 25, 2026)
 
 After the home page went out, the same large robots went onto every page with the shared agent hero
