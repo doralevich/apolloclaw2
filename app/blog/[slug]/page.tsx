@@ -7,7 +7,7 @@ import { POST_BY_SLUG_QUERY, ALL_POST_SLUGS_QUERY, POSTS_QUERY } from "@/lib/san
 import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Button } from "@/components/ui/button";
 import { isBlogMerged, isBlogNoindex } from "@/lib/blog-triage";
-import { OG_IMAGES, ORG_REF, PERSON_REF, breadcrumbJsonLd, humanDate } from "@/lib/seo";
+import { OG_IMAGES, ORG_REF, PERSON_REF, breadcrumbJsonLd } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -215,9 +215,6 @@ export default async function BlogPostPage({
   // under the article and become FAQPage markup from the same text.
   const summary: string = typeof post.summary === "string" ? post.summary.trim() : "";
   const faqs = postFaqs(post.faqs);
-  // The visible "Last updated" is the same instant as dateModified and the sitemap lastmod:
-  // Sanity's _updatedAt.
-  const updatedDay: string = typeof post._updatedAt === "string" ? post._updatedAt.slice(0, 10) : "";
 
   // BlogPosting structured data. Posts carried no schema at all, so Google had no author, no
   // dates and no image to show. dateModified falls back to publishedAt when Sanity gives us
@@ -302,9 +299,6 @@ export default async function BlogPostPage({
                     day: "numeric",
                   })}
                 </span>
-              )}
-              {updatedDay && (
-                <time dateTime={post._updatedAt}>Last updated: {humanDate(updatedDay)}</time>
               )}
             </div>
             <ShareLinks url={postUrl} title={post.title} className="mt-5 mb-8 pb-6 border-b border-border/40" />

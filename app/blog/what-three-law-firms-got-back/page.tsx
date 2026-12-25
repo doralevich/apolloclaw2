@@ -149,7 +149,7 @@ export default function WhatThreeLawFirmsGotBackPost() {
           <div className="font-mono text-xs uppercase tracking-widest mt-8" style={{ color: "rgba(255,255,255,0.5)" }}>
             <p style={{ margin: 0 }}>{FOUNDER_BYLINE}</p>
             <p style={{ margin: "6px 0 0" }}>
-              <time dateTime={UPDATED}>Last updated: {humanDate(UPDATED)}</time>
+              <time dateTime={PUBLISHED}>{humanDate(PUBLISHED)}</time>
             </p>
           </div>
           <ShareLinks url={URL} title={TITLE} tone="dark" className="mt-6" />

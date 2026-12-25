@@ -1071,7 +1071,9 @@ help line now names the formats.
 David: "I don't see share icons on the Apollo Claw website by the blog". Every post has them under the title
 and again after the last paragraph: LinkedIn, X, Facebook, email and copy link
 (components/blog/ShareLinks.tsx). They are plain links, with no third-party script or tracking. Posts
-without a featured image used to share under the home page's title; they now carry their own.
+without a featured image used to share under the home page's title; they now carry their own. Posts show the
+day they were published, and no longer a "Last updated" line (David, the same day); dateModified stays in
+the structured data.
 
 ## Blog triage, Organization schema and the map pin (Nov 14, 2026)
 
