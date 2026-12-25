@@ -339,9 +339,9 @@ export default async function BlogPostPage({
             )}
 
             <div className="mt-16 bauhaus-card p-8 text-center">
-              <h3 className="font-display text-2xl text-foreground mb-3">
+              <h2 className="font-display text-2xl text-foreground mb-3">
                 Ready to put AI to work?
-              </h3>
+              </h2>
               <p className="font-body text-muted-foreground mb-6">
                 Schedule a consultation and let&apos;s talk about your business.
               </p>

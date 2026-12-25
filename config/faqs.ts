@@ -72,6 +72,11 @@ export const GENERAL_FAQS: Faq[] = [
     a: "Plans run month to month after your initial setup period, and you can change or cancel your plan from your billing settings at any time.",
   },
   {
+    // From /terms and /privacy (AEO, Dec 25, 2026). Change with those pages.
+    q: "What happens to my data if I leave?",
+    a: "What you put in stays yours: we claim no ownership of your questionnaire answers, documents, conversations, or anything your agent works on. After you cancel, you keep dashboard access for 10 days, so save what you need in that window. To have your data deleted, email hello@apolloclaw.ai. Billing records are kept as long as tax and accounting law requires. Our Terms and Privacy Policy have the full detail.",
+  },
+  {
     q: "How is Apollo[Claw] different from just using ChatGPT?",
     a: "ChatGPT is a conversation tool. Apollo[Claw] agents are connected to your business systems and take action on their own. The difference is like having a calculator versus having a bookkeeper.",
   },

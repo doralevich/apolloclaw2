@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BracketLabel, TAN, TAN_INK, TAN_INK_MUTED } from "@/components/home/ui";
 
 // Directly under the hero: what Apollo[Claw] makes, in David's words from the Category Design
@@ -18,6 +19,12 @@ export function WhatWeDo() {
           <p className="font-body mt-5 text-[1.0625rem] leading-[1.65]" style={{ color: TAN_INK_MUTED }}>
             Chat tools reset, automation platforms leave the logic to you, and assistant services scale with
             headcount. This is the first usable version of something different.
+          </p>
+          <p className="font-body mt-5 text-[0.95rem] leading-[1.65]" style={{ color: TAN_INK_MUTED }}>
+            Founded by David Oralevich. AI consulting and implementation from Roslyn, NY.{" "}
+            <Link href="/company" className="underline underline-offset-4">
+              About the company
+            </Link>
           </p>
         </div>
       </div>

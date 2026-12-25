@@ -65,9 +65,9 @@ export default function UseCasesHub() {
             return (
               <div key={label}>
                 <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
-                  <h3 className="font-display text-xl font-extrabold tracking-tight" style={{ color: NAVY }}>
+                  <h2 className="font-display text-xl font-extrabold tracking-tight" style={{ color: NAVY }}>
                     {label}
-                  </h3>
+                  </h2>
                   <div className="flex flex-wrap gap-x-6 gap-y-2">
                     {links.map((l) => (
                       <Link key={l.href} href={l.href} className="font-mono text-xs font-bold uppercase tracking-widest" style={{ color: RED }}>

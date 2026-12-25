@@ -93,12 +93,12 @@ export default function Footer() {
 
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
             <div>
-              <h4
-                className="font-mono uppercase mb-4"
+              <p
+                className="font-display uppercase mb-4"
                 style={{ fontSize: 11, letterSpacing: "0.16em", color: RED, fontWeight: 700 }}
               >
                 Industries
-              </h4>
+              </p>
               <div className="flex flex-col gap-2">
                 {industryLinks.map((link) => (
                   <Link
@@ -114,12 +114,12 @@ export default function Footer() {
             </div>
 
             <div>
-              <h4
-                className="font-mono uppercase mb-4"
+              <p
+                className="font-display uppercase mb-4"
                 style={{ fontSize: 11, letterSpacing: "0.16em", color: RED, fontWeight: 700 }}
               >
                 AI Agents
-              </h4>
+              </p>
               <div className="flex flex-col gap-2">
                 {agentLinks.map((link) => (
                   <Link
@@ -136,12 +136,12 @@ export default function Footer() {
             </div>
 
             <div>
-              <h4
-                className="font-mono uppercase mb-4"
+              <p
+                className="font-display uppercase mb-4"
                 style={{ fontSize: 11, letterSpacing: "0.16em", color: RED, fontWeight: 700 }}
               >
                 Navigate
-              </h4>
+              </p>
               <div className="flex flex-col gap-2">
                 {navLinks.map((link) => (
                   <Link
@@ -157,12 +157,12 @@ export default function Footer() {
             </div>
 
             <div>
-              <h4
-                className="font-mono uppercase mb-4"
+              <p
+                className="font-display uppercase mb-4"
                 style={{ fontSize: 11, letterSpacing: "0.16em", color: RED, fontWeight: 700 }}
               >
                 Resources
-              </h4>
+              </p>
               <div className="flex flex-col gap-2">
                 {resourceLinks.map((link) =>
                   link.external ? (
@@ -191,12 +191,12 @@ export default function Footer() {
             </div>
 
             <div>
-              <h4
-                className="font-mono uppercase mb-4"
+              <p
+                className="font-display uppercase mb-4"
                 style={{ fontSize: 11, letterSpacing: "0.16em", color: RED, fontWeight: 700 }}
               >
                 Let&apos;s Talk
-              </h4>
+              </p>
               <a
                 href="mailto:hello@apolloclaw.ai"
                 className="font-body text-sm transition-colors hover:text-white"

@@ -8,6 +8,18 @@ const TILES = [
   { title: "It's Yours", body: "Privately deployed and built just for you. Your data stays in your hands." },
 ];
 
+// The demo video as structured data, so it can be read without being played.
+const BRIEFING_VIDEO_LD = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "Donna's morning briefing for Harvey",
+  description: "A 46-second phone recording: Donna, an Apollo[Claw] agent, gives Harvey his morning briefing on Telegram.",
+  thumbnailUrl: "https://apolloclaw.ai/video/donna-briefing-poster.jpg",
+  contentUrl: "https://apolloclaw.ai/video/donna-briefing.mp4",
+  uploadDate: "2026-10-04T00:00:00-04:00",
+  duration: "PT46S",
+};
+
 // Section 3 of the home page (David's spec, Sept 27 2026): copy and the four tiles on the left,
 // the Donna briefing video on the right. The demo used to live in its own "Your AI Assistant"
 // section, which is gone; on phones it drops below the tiles.
@@ -100,6 +112,11 @@ export function BuiltForYou() {
               >
                 <DonnaBriefingVideo />
               </div>
+              <p className="font-body mt-3 text-center text-[13px] leading-[1.6]" style={{ color: TAN_INK_MUTED }}>
+                A 46-second phone recording: Donna, an Apollo[Claw] agent, gives Harvey his morning briefing on
+                Telegram. No sound.
+              </p>
+              <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BRIEFING_VIDEO_LD) }} />
             </div>
           </div>
         </Section>
