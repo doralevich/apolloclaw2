@@ -1269,8 +1269,13 @@ home page was about 1,100 words and 19 cards with one large image. It is now und
   Donna demo on the home page. Its cost section still runs on /ai-agent-for-business.
 - **AI for Nonprofits:** the page is gone; /industries/nonprofit redirects to /ai-agents. The forms still
   offer Nonprofit as an answer, so an inquiry from one is recorded correctly.
-- **Menus:** Security moved out of the top menu; it is in the footer twice (Resources and the
-  bottom row). The footer columns lost the gap between links.
+- **Four more industry pages gone:** e-commerce, financial services, private equity and professional
+  services had no agent behind them. Redirects are in next.config.ts. The three professional
+  services client stories stay on /use-cases, and /enterprise still names PE-backed companies and
+  professional services firms. Law, personal injury, medical, insurance, real estate and accounting
+  keep their pages, because people search by industry.
+- **Menus:** Security and Integrations moved out of the top menu; both are in the footer under
+  Resources. The footer columns lost the gap between links.
 
 ## Large robots on the agent pages (Dec 25, 2026)
 

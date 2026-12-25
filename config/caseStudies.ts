@@ -31,7 +31,7 @@ export const CASE_STUDY_INDUSTRY_LABELS: Record<string, string> = {
   "/industries/real-estate": "Real Estate",
   "/industries/law-firms": "Law Firms",
   "/industries/personal-injury-law": "Personal Injury Law",
-  "/industries/professional-services": "Professional Services",
+  "professional-services": "Professional Services",
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -131,7 +131,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     detail: "Mid-market M&A practice, New York",
   },
   {
-    industry: "/industries/professional-services",
+    industry: "professional-services",
     sector: "B2B Services",
     result: "Cleared the bottleneck. Things move now.",
     quote: "I have a great team but I was still the bottleneck on everything. Decisions sat with me, follow-ups sat with me, research sat with me. The CEO Agent cleared the queue. Things move now without me touching them, and I only get involved when I actually need to.",
@@ -139,7 +139,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     detail: "B2B services company, 45 employees",
   },
   {
-    industry: "/industries/professional-services",
+    industry: "professional-services",
     sector: "Consulting",
     result: "NDA turnaround from a week to the same afternoon.",
     quote: "Every NDA used to start from scratch and sit in my inbox for days. Now the agent drafts it from our template the moment we need one, and I review instead of retype. Turnaround went from a week to the same afternoon.",
@@ -147,7 +147,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     detail: "40-person firm, Northeast",
   },
   {
-    industry: "/industries/professional-services",
+    industry: "professional-services",
     sector: "Wealth Management",
     result: "Every client update drafted, every review prepped.",
     quote: "Client communication is everything in this business. The bot drafts quarterly updates, flags clients who haven't heard from us in 60 days, and preps me before every review meeting. My clients think I have a larger team. In a way, I do.",

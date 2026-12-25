@@ -202,8 +202,6 @@ export default async function BlogPostPage({
     { label: "Legal", href: "/industries/law-firms" },
     { label: "Real Estate", href: "/industries/real-estate" },
     { label: "Accounting", href: "/industries/accounting-firms" },
-    { label: "E-Commerce", href: "/industries/ecommerce" },
-    { label: "Finance", href: "/industries/financial-services" },
   ];
 
   const serviceLinks = [

@@ -11,9 +11,9 @@ const USE_CASE_MAP: Record<string, string> = {
   "real-estate": "/industries/real-estate",
   insurance: "/industries/insurance",
   accounting: "/industries/accounting-firms",
-  ecommerce: "/industries/ecommerce",
+  ecommerce: "/ai-agents",
   nonprofit: "/ai-agents",
-  finance: "/industries/financial-services",
+  finance: "/ai-agents/cfo",
   ceo: "/ai-agents/ceo",
   cfo: "/ai-agents/cfo",
   sales: "/ai-agents/sales",
@@ -168,12 +168,13 @@ const nextConfig: NextConfig = {
         destination: "/use-cases#results",
         permanent: true,
       },
-      {
-        // Page removed (David, Dec 25 2026).
-        source: "/industries/nonprofit",
-        destination: "/ai-agents",
-        permanent: true,
-      },
+      // Industry pages with no agent of their own, removed (David, Dec 25 2026). Each goes to the
+      // closest page that is still here.
+      { source: "/industries/nonprofit", destination: "/ai-agents", permanent: true },
+      { source: "/industries/ecommerce", destination: "/ai-agents", permanent: true },
+      { source: "/industries/financial-services", destination: "/ai-agents/cfo", permanent: true },
+      { source: "/industries/private-equity", destination: "/enterprise", permanent: true },
+      { source: "/industries/professional-services", destination: "/enterprise", permanent: true },
       {
         // Page removed (David, Dec 25 2026); its four steps are on the home page beside the demo.
         source: "/how-it-works",
