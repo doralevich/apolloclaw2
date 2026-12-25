@@ -3,9 +3,9 @@ import { usePathname } from 'next/navigation';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { PreFooter } from '@/components/layout/PreFooter';
+import { NewsletterPopup } from '@/components/layout/NewsletterPopup';
 import ChatWidget from '@/components/ChatWidget';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
-import LastUpdated from "@/components/seo/LastUpdated";
 import PageModified from '@/components/seo/PageModified';
 
 // Marketing pages that render without the marketing nav/footer (but keep chat).
@@ -75,8 +75,6 @@ export default function RootShell({
       <PageModified />
       <main className="pt-[89px] md:pt-[127px]">
         {children}
-        {/* Visible date at the end of the page's content, from lib/page-dates.ts. */}
-        <LastUpdated />
       </main>
       {/* Standing discovery-call band, identical on every marketing page except the home page,
           which closes on its own call to action (components/home/FinalCta.tsx), and /pricing,
@@ -84,6 +82,7 @@ export default function RootShell({
           applicants, so it closes on the careers address. */}
       {pathname !== '/' && pathname !== '/pricing' && pathname !== '/careers' && <PreFooter />}
       <Footer />
+      <NewsletterPopup />
       {showChat && <ChatWidget token={chatToken} />}
     </>
   );

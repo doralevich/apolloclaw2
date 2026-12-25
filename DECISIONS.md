@@ -1066,6 +1066,15 @@ formats (.doc, .xls, .ppt) get a note asking for .docx/.xlsx/.pptx or PDF; a dam
 the existing "couldn't read it" note and the rest of the upload carries on. The documents step's
 help line now names the formats.
 
+## Share icons on blog posts (Dec 25, 2026)
+
+David: "I don't see share icons on the Apollo Claw website by the blog". Every post has them under the title
+and again after the last paragraph: LinkedIn, X, Facebook, email and copy link
+(components/blog/ShareLinks.tsx). They are plain links, with no third-party script or tracking. Posts
+without a featured image used to share under the home page's title; they now carry their own. Posts show the
+day they were published, and no longer a "Last updated" line (David, the same day); dateModified stays in
+the structured data.
+
 ## Blog triage, Organization schema and the map pin (Nov 14, 2026)
 
 David approved the blog triage CSV as written ("just post it and do it"). The posts live in
@@ -1299,12 +1308,37 @@ home page was about 1,100 words and 19 cards with one large image. It is now und
 
 ## The Enterprise page, rebuilt (Dec 25, 2026)
 
+**Now shorter, the same evening** (David: "I also don't like the enterprise page", and asked whether it is needed).
+Kept, because "Enterprise" in the menu tells larger companies they are served. Two sections now: five
+departments, one robot each, and four security facts. The rollout story, the seven-line checklist and the
+"thirty days of training" line are gone. If it still does not earn its place, take it out of the menu and
+redirect /enterprise to /what-we-do.
+
 David: "Does the enterprise page make sense?", then "Rebuild Enterprise". Four card grids for four kinds
 of organization became three parts: the rollout (one robot, then three, then five), what a security
 review gets, and five departments with their agents. "Live in about two weeks" came out with the rest of
 the site's build times, and "Trusted Across Leadership, Portfolios, and Campuses" because nothing backs it.
 Hosting is described only as a private environment or hardware in the client's building; the detail is on
 /security.
+
+## Black text, and no "Last updated" lines (Dec 25, 2026)
+
+David: "make the font on the site black. It's a little grayish now." Every word on a light background on the
+public site is #000000, headings that were navy included. Text on navy stays light, form placeholders stay
+grey, and the signed-in app keeps its own palette.
+
+David, on the "Last updated" lines: "I don't like" them. They came from the AEO brief. The dates stay where
+search and answer engines read them, dateModified and the sitemap, both from lib/page-dates.ts. Only the
+legal pages (LegalPage.tsx) still show one, because a policy has to say when it last changed. The founder
+byline stays where it was.
+
+The AI Agents page, the same day: the cards are white on the light tan ground, four across, for contrast with the navy
+banner, and "The Same Underneath" (Different jobs, one build) is gone with its four boxes.
+
+The Weekly Claw, the same day: off the footer ("bad there") and into a small corner pop-up,
+components/layout/NewsletterPopup.tsx. It shows once per visitor, after 20 seconds and 40% of a page, once
+the cookie banner is answered, and never on the contact, booking, checkout, legal or signed-in pages. A
+plain footer link under Resources opens it again. The cookie policy lists the one thing it stores.
 
 ## The Company page, shorter (Dec 25, 2026)
 
@@ -1323,6 +1357,11 @@ human resources). The fourth, the AI Receptionist, is now in the agents list, so
 on /ai-agents and in the footer (David: "keep AI receptionist options out there"). The footer shows
 the agents in two short columns, because one list of twelve was too long, and
 The Weekly Claw sign-up moved from a full-width row to a small field under Let's Talk.
+
+**Fuller again, the same evening** (David: "we need to do more on our company page", and "How We Work" and
+the FAQ link should not be on it). After the founder: What We Stand For, the home page's three client
+results (components/home/Proof.tsx), and two panels, headquarters and open roles. Team members still
+wait for real names, roles and photos.
 
 ## Large robots on the agent pages (Dec 25, 2026)
 
@@ -1345,6 +1384,9 @@ about a "bot" and four strips of tool logos. It is now a lineup of the robots an
 inbox, leads, paperwork, money), each with one robot, one sentence, links to the job pages and one
 message labeled as an example. About 300 words. The logo host it used, cdn.simpleicons.org, came out
 of the content security policy with it.
+
+The tools section showed the twelve names as text for a day; David wanted logos, so it is twelve logo tiles
+from logos.composio.dev, the source /integrations already uses.
 
 ## No setup time, and no "month to month, setup included" (Dec 25, 2026)
 

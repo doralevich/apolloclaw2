@@ -166,7 +166,7 @@ const URL_RE = /(https?:\/\/[^\s)]+)/g;
 export function VideoDescription({ text }: { text: string }) {
   if (!text.trim()) return null;
   return (
-    <div className="font-body text-base text-foreground/80 leading-relaxed whitespace-pre-line">
+    <div className="font-body text-base text-foreground leading-relaxed whitespace-pre-line">
       {text.split(URL_RE).map((part, i) => {
         if (i % 2 === 0) return <Fragment key={i}>{part}</Fragment>;
         const own = /^https?:\/\/(www\.)?apolloclaw\.ai(\/|$)/i.test(part);

@@ -4,9 +4,10 @@ import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import { sanityClient } from "@/lib/sanity";
 import { POST_BY_SLUG_QUERY, ALL_POST_SLUGS_QUERY, POSTS_QUERY } from "@/lib/sanity-queries";
+import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Button } from "@/components/ui/button";
 import { isBlogMerged, isBlogNoindex } from "@/lib/blog-triage";
-import { ORG_REF, PERSON_REF, breadcrumbJsonLd, humanDate } from "@/lib/seo";
+import { OG_IMAGES, ORG_REF, PERSON_REF, breadcrumbJsonLd } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -89,29 +90,28 @@ export async function generateMetadata({
     const post = await sanityClient.fetch(POST_BY_SLUG_QUERY, { slug });
     if (!post) return { title: "Post Not Found" };
     // Use the post's own featured image for link previews (LinkedIn, Telegram, iMessage).
-    // Falls back to the site-wide image from the root layout when a post has none.
+    // A post without one shows the site-wide image, but always under its own title: left out, a
+    // shared link would carry the home page's title and address from the root layout.
     const ogImageUrl: string | undefined = post.featuredImage?.asset?.url;
     const ogImages = ogImageUrl
       ? [{ url: ogImageUrl, width: 1200, height: 627, alt: post.featuredImage?.alt || post.title }]
-      : undefined;
+      : OG_IMAGES;
     return {
       title: { absolute: postTitle(post.seoTitle || post.title || "") },
       description: snippet(post.seoDescription || post.excerpt || ""),
-      ...(ogImages && {
-        openGraph: {
-          type: "article",
-          title: post.seoTitle || post.title,
-          description: post.seoDescription || post.excerpt || "",
-          url: `https://apolloclaw.ai/blog/${slug}`,
-          images: ogImages,
-        },
-        twitter: {
-          card: "summary_large_image",
-          title: post.seoTitle || post.title,
-          description: post.seoDescription || post.excerpt || "",
-          images: [ogImageUrl as string],
-        },
-      }),
+      openGraph: {
+        type: "article",
+        title: post.seoTitle || post.title,
+        description: post.seoDescription || post.excerpt || "",
+        url: `https://apolloclaw.ai/blog/${slug}`,
+        images: ogImages,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: post.seoTitle || post.title,
+        description: post.seoDescription || post.excerpt || "",
+        images: ogImages,
+      },
       // Without this every post inherits the root layout's canonical, which points at the
       // homepage - so each post told Google it was a duplicate of apolloclaw.ai and none of
       // them could rank on their own.
@@ -138,7 +138,7 @@ const ptComponents = {
       <h3 className="font-display text-xl md:text-2xl text-foreground mt-8 mb-3">{children}</h3>
     ),
     normal: ({ children }: any) => (
-      <p className="font-body text-base text-foreground/80 leading-relaxed mb-4">{children}</p>
+      <p className="font-body text-base text-foreground leading-relaxed mb-4">{children}</p>
     ),
     blockquote: ({ children }: any) => (
       <blockquote className="border-l-4 border-primary pl-6 italic my-6 text-muted-foreground">
@@ -148,12 +148,12 @@ const ptComponents = {
   },
   list: {
     bullet: ({ children }: any) => (
-      <ul className="list-disc list-outside ml-6 space-y-2 mb-4 font-body text-foreground/80">
+      <ul className="list-disc list-outside ml-6 space-y-2 mb-4 font-body text-foreground">
         {children}
       </ul>
     ),
     number: ({ children }: any) => (
-      <ol className="list-decimal list-outside ml-6 space-y-2 mb-4 font-body text-foreground/80">
+      <ol className="list-decimal list-outside ml-6 space-y-2 mb-4 font-body text-foreground">
         {children}
       </ol>
     ),
@@ -215,9 +215,6 @@ export default async function BlogPostPage({
   // under the article and become FAQPage markup from the same text.
   const summary: string = typeof post.summary === "string" ? post.summary.trim() : "";
   const faqs = postFaqs(post.faqs);
-  // The visible "Last updated" is the same instant as dateModified and the sitemap lastmod:
-  // Sanity's _updatedAt.
-  const updatedDay: string = typeof post._updatedAt === "string" ? post._updatedAt.slice(0, 10) : "";
 
   // BlogPosting structured data. Posts carried no schema at all, so Google had no author, no
   // dates and no image to show. dateModified falls back to publishedAt when Sanity gives us
@@ -290,9 +287,9 @@ export default async function BlogPostPage({
               {post.title}
             </h1>
             {summary && (
-              <p className="font-body text-lg md:text-xl text-foreground/85 leading-relaxed mb-6">{summary}</p>
+              <p className="font-body text-lg md:text-xl text-foreground leading-relaxed mb-6">{summary}</p>
             )}
-            <div className="flex items-center gap-4 text-xs font-mono text-muted-foreground mb-8 pb-6 border-b border-border/40">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-muted-foreground">
               {post.author && <span>By {post.author}</span>}
               {post.publishedAt && (
                 <span>
@@ -303,17 +300,15 @@ export default async function BlogPostPage({
                   })}
                 </span>
               )}
-              {updatedDay && (
-                <time dateTime={post._updatedAt}>Last updated: {humanDate(updatedDay)}</time>
-              )}
             </div>
+            <ShareLinks url={postUrl} title={post.title} className="mt-5 mb-8 pb-6 border-b border-border/40" />
 
             <article className="prose-content">
               {post.body ? (
                 <PortableText value={post.body} components={ptComponents} />
               ) : (
                 post.excerpt && (
-                  <p className="font-body text-base text-foreground/80 leading-relaxed">
+                  <p className="font-body text-base text-foreground leading-relaxed">
                     {post.excerpt}
                   </p>
                 )
@@ -329,12 +324,14 @@ export default async function BlogPostPage({
                   {faqs.map((f) => (
                     <div key={f.question}>
                       <h3 className="font-body text-lg font-semibold text-foreground mb-2">{f.question}</h3>
-                      <p className="font-body text-base text-foreground/80 leading-relaxed whitespace-pre-line">{f.answer}</p>
+                      <p className="font-body text-base text-foreground leading-relaxed whitespace-pre-line">{f.answer}</p>
                     </div>
                   ))}
                 </div>
               </section>
             )}
+
+            <ShareLinks url={postUrl} title={post.title} className="mt-12" />
 
             <div className="mt-16 bauhaus-card p-8 text-center">
               <h2 className="font-display text-2xl text-foreground mb-3">

@@ -134,13 +134,13 @@ export default function CfoPage() {
       <section style={{ background: CREAM2 }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8 text-center">
           <p className="font-mono text-xs uppercase tracking-widest mb-6" style={{ color: RED }}>Finance Intelligence</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>
             The Best CFOs Drive Strategy. Not Spreadsheets.
           </h2>
-          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "#000000" }}>
             The CFO Agent handles the production work, reports, forecasts, reconciliations, deck assembly, automatically and on schedule. Your team shows up to review, not to build.
           </p>
-          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "#000000" }}>
             Your finance team is spending too much time producing information and not enough time acting on it. Monthly close drags. Board prep is a scramble. Cash visibility lags by days.
           </p>
         </div>
@@ -150,10 +150,10 @@ export default function CfoPage() {
       <section style={{ background: CREAM }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>About</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>
             What is an AI CFO Agent?
           </h2>
-          <div className="flex flex-col gap-4 font-body text-base leading-relaxed" style={{ color: "rgba(11,23,41,0.7)" }}>
+          <div className="flex flex-col gap-4 font-body text-base leading-relaxed" style={{ color: "#000000" }}>
             <p>
               An <strong>AI CFO agent</strong> is a purpose-built AI system that takes over the recurring financial operations a CFO and finance team spend the most time on, monthly close support, variance reporting, cash flow forecasting, board pack assembly, and audit preparation. Unlike a generic AI chatbot, an AI CFO agent is connected to your actual systems: your ERP, your accounting platform, your reporting workflows. It runs on schedule, without being asked.
             </p>
@@ -193,7 +193,7 @@ export default function CfoPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-14">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>The Process</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>From First Call to Working Agent</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>From First Call to Working Agent</h2>
           </div>
           <div className="flex flex-col gap-0">
             {process.map((p, i) => (
@@ -204,8 +204,8 @@ export default function CfoPage() {
                 </div>
                 <div className="pb-10">
                   <p className="font-mono text-xs uppercase tracking-widest mb-1" style={{ color: RED }}>{p.phase}</p>
-                  <h3 className="font-display text-xl font-bold mb-2" style={{ color: NAVY }}>{p.title}</h3>
-                  <p className="font-body text-base leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{p.desc}</p>
+                  <h3 className="font-display text-xl font-bold mb-2" style={{ color: "#000000" }}>{p.title}</h3>
+                  <p className="font-body text-base leading-relaxed" style={{ color: "#000000" }}>{p.desc}</p>
                 </div>
               </div>
             ))}
@@ -241,8 +241,8 @@ export default function CfoPage() {
       <section style={{ background: CREAM2 }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8 text-center">
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>Investment</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>Built for Finance Leaders Who Are Done With Manual Reporting</h2>
-          <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>Built for Finance Leaders Who Are Done With Manual Reporting</h2>
+          <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "#000000" }}>
             Every CFO Agent deployment is set up around your organization. Book a discovery call and we will scope yours with you.
           </p>
           <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-bold uppercase transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 13, letterSpacing: "0.1em", padding: "14px 32px", borderRadius: 4, textDecoration: "none", boxShadow: "0 8px 24px rgba(215,43,43,0.35)" }}>
@@ -256,13 +256,13 @@ export default function CfoPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-12">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>FAQ</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>Frequently Asked Questions</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>Frequently Asked Questions</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {faqs.map((f, i) => (
               <div key={i} className="rounded-xl p-7" style={{ background: CREAM2, border: "1px solid rgba(11,23,41,0.07)" }}>
-                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{f.q}</h3>
-                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{f.a}</p>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{f.q}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{f.a}</p>
               </div>
             ))}
           </div>

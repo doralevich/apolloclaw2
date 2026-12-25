@@ -18,7 +18,7 @@ export function FinalCta() {
             target="_blank"
             rel="noopener noreferrer"
             className="mt-8 inline-flex items-center justify-center whitespace-nowrap rounded-[8px] bg-white px-7 py-4 text-[14px] font-bold tracking-[0.02em] transition-opacity hover:opacity-90"
-            style={{ color: "#0B1729" }}
+            style={{ color: "#000000" }}
           >
             Book a Discovery Call
           </a>

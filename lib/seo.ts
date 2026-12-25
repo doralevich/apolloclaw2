@@ -90,7 +90,7 @@ export function webPageJsonLd(page: {
   };
 }
 
-/** The visible byline that goes with a page's "Last updated" line. One string, one author. */
+/** The visible byline. One string, one author. */
 export const FOUNDER_BYLINE = "By David Oralevich, Founder";
 
 /** "October 4, 2026" from "2026-10-04", read as a calendar day rather than a UTC instant. */

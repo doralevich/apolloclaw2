@@ -145,13 +145,13 @@ export default function CeoPage() {
       <section style={{ background: CREAM2 }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8 text-center">
           <p className="font-mono text-xs uppercase tracking-widest mb-6" style={{ color: RED }}>Executive Intelligence</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>
             The Best CEOs Focus on What Only They Can Do
           </h2>
-          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "#000000" }}>
             The CEO Agent briefs you every morning, preps every meeting and handles every follow-up, across every system you use. Your team moves. Decisions get made. Nothing falls through.
           </p>
-          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "#000000" }}>
             That is what a great executive assistant makes possible, and the CEO Agent does it 24 hours a day, without needing to be asked twice.
           </p>
         </div>
@@ -198,7 +198,7 @@ export default function CeoPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-14">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>The Process</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>
               From First Call to Working Agent
             </h2>
           </div>
@@ -218,8 +218,8 @@ export default function CeoPage() {
                 </div>
                 <div className="pb-10">
                   <p className="font-mono text-xs uppercase tracking-widest mb-1" style={{ color: RED }}>{p.phase}</p>
-                  <h3 className="font-display text-xl font-bold mb-2" style={{ color: NAVY }}>{p.title}</h3>
-                  <p className="font-body text-base leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{p.desc}</p>
+                  <h3 className="font-display text-xl font-bold mb-2" style={{ color: "#000000" }}>{p.title}</h3>
+                  <p className="font-body text-base leading-relaxed" style={{ color: "#000000" }}>{p.desc}</p>
                 </div>
               </div>
             ))}
@@ -265,10 +265,10 @@ export default function CeoPage() {
       <section style={{ background: CREAM2 }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8 text-center">
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>Investment</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>
             Built for Executives Who Value Their Time
           </h2>
-          <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "#000000" }}>
             Every CEO Bot deployment is set up around your organization. Book a discovery call and we will scope yours with you.
           </p>
           <a
@@ -292,7 +292,7 @@ export default function CeoPage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-12">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>FAQ</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>
               Frequently Asked Questions
             </h2>
           </div>
@@ -303,8 +303,8 @@ export default function CeoPage() {
                 className="rounded-xl p-7"
                 style={{ background: CREAM2, border: "1px solid rgba(11,23,41,0.07)" }}
               >
-                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{f.q}</h3>
-                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{f.a}</p>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{f.q}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{f.a}</p>
               </div>
             ))}
           </div>
