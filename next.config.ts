@@ -149,6 +149,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Three episodes whose YouTube videos went unavailable (checked Dec 25, 2026). Temporary,
+      // so the pages can come back if the videos do.
+      { source: "/podcast/the-college-agent", destination: "/podcast", permanent: false },
+      { source: "/podcast/the-ai-college-hack", destination: "/podcast", permanent: false },
+      { source: "/podcast/every-college-student-needs-an-agent", destination: "/podcast", permanent: false },
       {
         // The hosting comparison page left the site Dec 22, 2026 (AEO brief): marketing copy says
         // private and secure, and where an agent runs is a detail for /security, the one page

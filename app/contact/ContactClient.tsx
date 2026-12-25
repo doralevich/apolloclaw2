@@ -216,7 +216,7 @@ export default function ContactClient() {
           <ScrollReveal delay={200} className="lg:col-span-2">
             <div className="flex flex-col gap-8">
               <div>
-                <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-4">Reach Us Directly</h3>
+                <h2 className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-4">Reach Us Directly</h2>
                 <div className="flex flex-col gap-5">
                   <a href="tel:+19173635487" className="flex items-start gap-4 group">
                     <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
@@ -249,7 +249,7 @@ export default function ContactClient() {
               </div>
 
               <div className="bg-card border border-border/60 rounded-2xl p-6">
-                <h3 className="font-display text-lg font-bold text-foreground mb-2">Prefer to talk live?</h3>
+                <h2 className="font-display text-lg font-bold text-foreground mb-2">Prefer to talk live?</h2>
                 <p className="font-body text-sm text-muted-foreground mb-4">
                   Schedule a free 30-minute consultation and we&apos;ll walk through your needs together.
                 </p>

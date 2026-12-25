@@ -24,7 +24,7 @@ export type PageDate = {
 
 export const PAGE_DATES: Record<string, PageDate> = {
   // Pages that build their own WebPage node and read their date from here (Dec 21, 2026).
-  "/": { name: "Custom AI Agents Built for Your Business", modified: "2026-12-22", ownNode: true },
+  "/": { name: "Custom AI Agents Built for Your Business", modified: "2026-12-25", ownNode: true },
   "/accessibility": { name: "Accessibility Statement", modified: "2026-10-09", ownNode: true, shown: true },
   "/ai-agent-for-business": { name: "AI Agents for Business", modified: "2026-12-22", ownNode: true },
   "/ai-agents": { name: "AI Agents", modified: "2026-12-22", ownNode: true, shown: true },
@@ -60,7 +60,7 @@ export const PAGE_DATES: Record<string, PageDate> = {
   "/contact": { name: "Contact Apollo Claw | Book a Discovery Call", modified: "2026-09-21" },
   "/demo": { name: "Try our AI assistant", modified: "2026-09-26" },
   "/enterprise": { name: "Enterprise AI Agents", modified: "2026-12-22" },
-  "/faq": { name: "FAQ | AI Consulting Questions Answered", modified: "2026-12-22" },
+  "/faq": { name: "FAQ | AI Consulting Questions Answered", modified: "2026-12-25" },
   "/get-started": { name: "Get Started with Custom AI Implementation", modified: "2026-09-04" },
   "/how-it-works": { name: "How It Works | Apollo Claw AI Consulting Process", modified: "2026-12-21" },
   "/industries/accounting-firms": { name: "AI Agent for Accounting Firms and CPAs", modified: "2026-09-04" },

@@ -76,7 +76,7 @@ export default function WhatWeDoPage() {
                 {group.items.map((item: {name:string;desc:string}, ii: number) => (
                   <ScrollReveal key={ii} delay={ii * 100}>
                     <div className="bauhaus-card p-8 h-full flex flex-col">
-                      <h3 className="font-display text-xl text-foreground mb-3">{item.name}</h3>
+                      <h2 className="font-display text-xl text-foreground mb-3">{item.name}</h2>
                       <p className="font-body text-sm text-muted-foreground leading-relaxed flex-1">{item.desc}</p>
                     </div>
                   </ScrollReveal>
