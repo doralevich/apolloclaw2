@@ -236,17 +236,6 @@ export function plansBeside(tier: AgentTier): readonly AgentTier[] {
   return family.filter((p) => p.id !== tier.id);
 }
 
-/** The one answer to "how much does it cost" on the public site: every FAQ that asks (the
- *  industry and agent pages, /faq) and the cost section on
- *  /ai-agent-for-business (components/PricingAnswer.tsx). Plain server-rendered text, so a crawler
- *  without JavaScript reads it.
- *
- *  Dec 21, 2026, the AEO brief David approved: "starts at $5K" where an answer needs a figure,
- *  then the shape of the price, and the call as the next step rather than the only answer. This
- *  reverses Nov 12's "no pricing anywhere" for this one sentence; to go back to no figure, delete
- *  the first sentence. /llms.txt carries no price. */
-export const PRICING_FAQ_ANSWER = `Custom agents start at $5K. Pricing is custom per engagement: a one-time setup plus a flat monthly rate, with monitoring and support included. We quote the exact figure on the discovery call.`;
-
 /** Every tier Super Admin can put a workspace on: the plans, the student plans, and back to
  *  legacy. */
 export const AGENT_TIERS: readonly AgentTier[] = [LEGACY_TIER, ...PLANS, ...COLLEGE_PLANS];

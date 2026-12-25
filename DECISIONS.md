@@ -1008,6 +1008,18 @@ David: "trim the industry ones too, make them the same format" as the CEO Agent.
   endpoint still accepts a key from a tab opened earlier, and the team email, CRM note and Attio
   note list it only when one was sent.
 
+## Cost is off the public site entirely (Dec 25, 2026)
+
+David: "I want to remove cost from the site. take out any post or reference to costs." This ends the
+Dec 21/22 exception: the "$5K" sentence, PRICING_FAQ_ANSWER, components/PricingAnswer.tsx and all eight
+"What does it cost?" FAQs are deleted, as is the custom software one. Also gone: the cost starter in
+Donna's chat, "How it is sold" on the Harvey and Lexis comparisons, and cost phrases in copy and
+descriptions. Posts about cost redirect through BLOG_MERGES (lib/blog-triage.ts); their Sanity source
+stays. Do not add a cost question, figure or comparison back to a public page or a post.
+
+Kept on purpose: prices at checkout and in the signed-in app, where people pay; /terms, which has to
+describe billing; and words about a client's own work (budget tracking, insurance quotes, testimonials).
+
 ## No pricing on any public page (Nov 12, 2026)
 
 David: "I don't want to show any pricing anywhere." This reverses the Oct 4 decision (plans priced

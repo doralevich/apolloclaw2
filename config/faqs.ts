@@ -5,7 +5,6 @@
 // The answers follow the site's copy rules (positive framing, no em dashes, no "actually" or
 // "new"); rewritten to them Oct 4 2026. Setup time is one answer everywhere: SETUP_TIME_ANSWER.
 
-import { PRICING_FAQ_ANSWER } from "@/config/agent-plans";
 
 export type Faq = { q: string; a: string };
 
@@ -62,10 +61,6 @@ export const GENERAL_FAQS: Faq[] = [
   {
     q: "Is my data secure?",
     a: "Yes. Every agent is built for one person or one department, private and secure, and your data stays in your environment and your accounts. Our Security page has the details.",
-  },
-  {
-    q: "How much does it cost?",
-    a: PRICING_FAQ_ANSWER,
   },
   {
     q: "What if I want to cancel?",
@@ -198,10 +193,6 @@ export const CEO_AGENT_FAQS: Faq[] = [
     a: "Yes. We build on your infrastructure wherever possible, every connection uses least-privilege access, and your data stays on servers you or we control.",
   },
   {
-    q: "What does it cost?",
-    a: PRICING_FAQ_ANSWER,
-  },
-  {
     q: "Do I need a technical team to run this?",
     a: "Our team handles all the technical setup. You work with your bot through Telegram, Slack, or email, the same way you would with a team member.",
   },
@@ -223,10 +214,6 @@ export const CFO_AGENT_FAQS: Faq[] = [
   {
     q: "Is our financial data secure?",
     a: "Yes. We connect with read-only credentials wherever possible and least-privilege access throughout, and your data stays on servers you or we control.",
-  },
-  {
-    q: "What does it cost?",
-    a: PRICING_FAQ_ANSWER,
   },
   {
     q: "Can it handle multi-entity reporting?",
@@ -255,10 +242,6 @@ export const LAW_AGENT_FAQS: Faq[] = [
     q: "Is our data confidential?",
     a: "Yes. We use least-privilege access throughout and honor the confidentiality rules you set, including keeping privileged material on systems you approve. Your data stays on servers you or we control.",
   },
-  {
-    q: "What does it cost?",
-    a: PRICING_FAQ_ANSWER,
-  },
 ];
 
 export const INSURANCE_FAQS: Faq[] = [
@@ -281,10 +264,6 @@ export const INSURANCE_FAQS: Faq[] = [
   {
     q: "How long does it take to get up and running?",
     a: SETUP_TIME_ANSWER,
-  },
-  {
-    q: "What does it cost?",
-    a: PRICING_FAQ_ANSWER,
   },
 ];
 
@@ -313,10 +292,6 @@ export const LAW_FIRMS_FAQS: Faq[] = [
     q: "How long does it take to get up and running?",
     a: SETUP_TIME_ANSWER,
   },
-  {
-    q: "What does it cost?",
-    a: PRICING_FAQ_ANSWER,
-  },
 ];
 
 export const MEDICAL_FAQS: Faq[] = [
@@ -340,10 +315,6 @@ export const MEDICAL_FAQS: Faq[] = [
     q: "How long does it take to get up and running?",
     a: SETUP_TIME_ANSWER,
   },
-  {
-    q: "What does it cost?",
-    a: PRICING_FAQ_ANSWER,
-  },
 ];
 
 export const REAL_ESTATE_FAQS: Faq[] = [
@@ -362,10 +333,6 @@ export const REAL_ESTATE_FAQS: Faq[] = [
   {
     q: "How long does it take to get up and running?",
     a: SETUP_TIME_ANSWER,
-  },
-  {
-    q: "What does it cost?",
-    a: PRICING_FAQ_ANSWER,
   },
   {
     q: "Do I need a technical team to run this?",

@@ -16,8 +16,7 @@ const data: LegalCompareData = {
     research: "Answers grounded in legal databases, including LexisNexis.",
     drafting: "Memos, briefs and contracts, including inside Word.",
     worksWith: "Microsoft 365 and iManage, among others.",
-    start: "A demo with the sales team, then a quote.",
-    sold: "Per seat. The total depends on seats, products and contract terms.",
+    start: "A demo with the sales team.",
   },
   chooseThem: [
     { title: "Research Fills the Day", desc: "Your attorneys spend their hours on case law, statutes and long memos." },
@@ -31,7 +30,7 @@ const data: LegalCompareData = {
     },
     {
       q: "Is Harvey available to small law firms?",
-      a: "Yes. Harvey says it is designed for firms of every size, and it has a page for small, boutique and mid-sized firms. You start with a demo, then get a quote for your team.",
+      a: "Yes. Harvey says it is designed for firms of every size, and it has a page for small, boutique and mid-sized firms. You start with a demo.",
     },
     {
       q: "Can a firm use both?",

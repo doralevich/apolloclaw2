@@ -20,7 +20,6 @@ const data: LegalCompareData = {
     drafting: "Transactional documents, motions, briefs and client correspondence.",
     worksWith: "Word, Outlook and Teams, plus iManage, NetDocuments and SharePoint with the right subscription.",
     start: "A free trial or a conversation with LexisNexis.",
-    sold: "Pricing varies with your organization's needs.",
   },
   chooseThem: [
     { title: "You Need Authority", desc: "Your attorneys want case law and statutes with citations they can check." },

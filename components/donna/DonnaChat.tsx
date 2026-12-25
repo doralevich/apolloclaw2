@@ -26,7 +26,7 @@ const RED = "#E8342A";
  */
 const STARTERS = [
   "What could an AI agent actually do for my business?",
-  "How much does one of these cost to run?",
+  "Which tools does an agent connect to?",
   "I run a small team. Where would you start?",
 ];
 

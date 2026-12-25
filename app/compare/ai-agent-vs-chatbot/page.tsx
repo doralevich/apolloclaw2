@@ -83,7 +83,7 @@ const data: SeoLandingData = {
       heading: "One Answers. The Other",
       headingAccent: "Acts.",
       paragraphs: [
-        "A chatbot is a front door. A visitor asks about your hours, your services or your prices, and it answers from a script or a page of facts. It is useful, cheap and narrow. It knows what you told it and it talks to strangers.",
+        "A chatbot is a front door. A visitor asks about your hours, your services or your location, and it answers from a script or a page of facts. It is useful and narrow. It knows what you told it and it talks to strangers.",
         "An AI agent is a member of staff. It is built for one person or one department, it has a memory of your business, and it has hands: it reads your email, drafts the replies, puts meetings on the calendar, chases the invoice, files the document, and sends you a brief each morning. It works across the tools you already use, and it drafts for your approval until you tell it otherwise.",
         "Apollo Claw builds the second kind. The agent on our own home page shows the difference: ask it what an agent could do for your business and it can put a call in the diary while you are there.",
       ],
@@ -113,7 +113,7 @@ const data: SeoLandingData = {
       headingAccent: "If",
       intro: "We would rather you buy the right thing than buy from us. These are the cases where a chatbot wins.",
       items: [
-        { title: "The Questions Are the Problem", desc: "Visitors ask about hours, parking, pricing tiers and whether you take their insurance, all day. A chatbot with a good knowledge page clears that queue." },
+        { title: "The Questions Are the Problem", desc: "Visitors ask about hours, parking, services and whether you take their insurance, all day. A chatbot with a good knowledge page clears that queue." },
         { title: "Nobody Needs to Act", desc: "If every conversation ends with a link or a phone number, there is no follow-up to automate and an agent would be idle." },
         { title: "The Data Is Public Anyway", desc: "A chatbot on a vendor's shared servers is fine when everything it knows is already on your website." },
       ],

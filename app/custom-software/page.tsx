@@ -134,10 +134,6 @@ const FAQS: Faq[] = [
     a: "Case management systems, billing software and CRMs for law firms and growing businesses, plus the internal tools that connect them. Each one is built around how your team already works and connected to your AI agent.",
   },
   {
-    q: "How much does custom software cost?",
-    a: "Pricing is scoped per project. We quote the exact figure after the discovery call, once we know what the software has to do.",
-  },
-  {
     q: "Can you move our records from the system we use now?",
     a: "Yes. Moving your existing matters, contacts and billing history is planned into every build, so your team starts with its records in place.",
   },

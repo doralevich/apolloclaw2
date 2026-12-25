@@ -23,6 +23,9 @@ export const BLOG_NOINDEX: readonly string[] = [
 
 /** Merged posts: slug -> destination path on apolloclaw.ai. The source file stays in Sanity. */
 export const BLOG_MERGES: Readonly<Record<string, string>> = {
+  // Posts about cost, taken down Dec 25 2026 (David: "remove cost from the site").
+  "ai-automation-roi-real-numbers": "/use-cases",
+  "ai-vs-hiring": "/ai-agent-for-business",
   "5-things-ai-assistant-can-do": "/blog/5-things-ai-can-do-for-your-business-that-youd-never-think-of",
   "a-real-morning-with-an-ai-agent": "/blog/what-personal-ai-agent-does-daily",
   "accounting-firm-stopped-doing-busywork": "/blog/accounting-firm-month-end-client-updates-ai",
