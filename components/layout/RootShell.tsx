@@ -80,8 +80,9 @@ export default function RootShell({
       </main>
       {/* Standing discovery-call band, identical on every marketing page except the home page,
           which closes on its own call to action (components/home/FinalCta.tsx), and /pricing,
-          which closes on its own consultation button. */}
-      {pathname !== '/' && pathname !== '/pricing' && <PreFooter />}
+          which closes on its own consultation button. /careers speaks to
+          applicants, so it closes on the careers address. */}
+      {pathname !== '/' && pathname !== '/pricing' && pathname !== '/careers' && <PreFooter />}
       <Footer />
       {showChat && <ChatWidget token={chatToken} />}
     </>

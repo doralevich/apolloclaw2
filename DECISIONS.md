@@ -1333,3 +1333,12 @@ David: "Questions before Users Buy, shouldn't that go in FAQ?" The question list
 page has one line and a link (components/FaqLink.tsx) to its group on /faq, which already carried
 every one of those questions. This replaces the Oct 27 rule that those pages show their own list.
 Pages for one agent, one industry or one comparison keep theirs.
+
+## A Careers page (Dec 25, 2026)
+
+David: "Let's add a careers page", with three positions: AI Agent Engineer, Client Onboarding Lead and
+Business Development. They are listed as open because David confirmed being ready to interview and hire
+for them. Take a role down when it is filled. Location, hours and pay are not on the page because David
+has not given them; pay ranges are due before it goes live, since New York's pay disclosure law may
+apply. JobPosting markup waits for a location. Applications go to hello@apolloclaw.ai. Linked in the
+footer under Company.

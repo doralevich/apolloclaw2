@@ -12,6 +12,7 @@ const WHITE_SUBTLE = "rgba(255,255,255,0.45)";
 
 const navLinks = [
   { label: "Company", to: "/company" },
+  { label: "Careers", to: "/careers" },
   { label: "What We Do", to: "/what-we-do" },
   { label: "Case Studies", to: "/use-cases" },
   { label: "Enterprise", to: "/enterprise" },
