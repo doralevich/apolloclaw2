@@ -87,7 +87,7 @@ export default function LegalCompare({ data: d }: { data: LegalCompareData }) {
               sub={d.sub}
             />
           ),
-          afterHero: <PageDates url={url} name={d.metaTitle} dateModified={updated} show byline />,
+          afterHero: <PageDates url={url} name={d.metaTitle} dateModified={updated} byline />,
           sections: [
             {
               type: "compare",

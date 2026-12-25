@@ -190,7 +190,7 @@ export default function GlobeSection() {
   }, []);
 
   return (
-    <section style={{ background: "#FAFAF7", color: "#1A1A1A" }}>
+    <section style={{ background: "#FAFAF7", color: "#000000" }}>
       <style>{`
         .globe-icon-card {
           position: absolute;
@@ -222,7 +222,7 @@ export default function GlobeSection() {
           <h2 style={{ fontSize: "clamp(22px, 3vw, 32px)", fontWeight: 700, color: "#0f0f11", lineHeight: 1.15, marginBottom: 12, whiteSpace: "nowrap" }}>
             Works with the tools you already use
           </h2>
-          <p style={{ fontSize: 17, color: "#6b7280", maxWidth: 600, margin: "0 auto", lineHeight: 1.6 }}>
+          <p style={{ fontSize: 17, color: "#000000", maxWidth: 600, margin: "0 auto", lineHeight: 1.6 }}>
             From Gmail and Slack to Salesforce and Stripe, ready to go!
           </p>
         </div>

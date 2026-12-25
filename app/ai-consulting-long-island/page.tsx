@@ -6,8 +6,7 @@ import { OG_IMAGES, ORG_REF, breadcrumbJsonLd } from "@/lib/seo";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 import FaqLink from "@/components/FaqLink";
 
-// The day this page's words last changed. Drives the WebPage dateModified and the visible
-// "Last updated" line at once (components/PageDates.tsx); app/sitemap.ts carries the same day.
+// The day this page's words last changed, for the WebPage node (components/PageDates.tsx) and the sitemap.
 const UPDATED = pageDate("/ai-consulting-long-island");
 
 export const metadata: Metadata = {
@@ -72,7 +71,6 @@ const data: SeoLandingData = {
       name="AI Consulting for Long Island Businesses"
       description="Long Island AI consulting for owner-led businesses: a private AI agent set up, your team trained and supported after launch."
       dateModified={UPDATED}
-      show
       byline
     />
   ),

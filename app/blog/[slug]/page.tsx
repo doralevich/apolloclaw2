@@ -138,7 +138,7 @@ const ptComponents = {
       <h3 className="font-display text-xl md:text-2xl text-foreground mt-8 mb-3">{children}</h3>
     ),
     normal: ({ children }: any) => (
-      <p className="font-body text-base text-foreground/80 leading-relaxed mb-4">{children}</p>
+      <p className="font-body text-base text-foreground leading-relaxed mb-4">{children}</p>
     ),
     blockquote: ({ children }: any) => (
       <blockquote className="border-l-4 border-primary pl-6 italic my-6 text-muted-foreground">
@@ -148,12 +148,12 @@ const ptComponents = {
   },
   list: {
     bullet: ({ children }: any) => (
-      <ul className="list-disc list-outside ml-6 space-y-2 mb-4 font-body text-foreground/80">
+      <ul className="list-disc list-outside ml-6 space-y-2 mb-4 font-body text-foreground">
         {children}
       </ul>
     ),
     number: ({ children }: any) => (
-      <ol className="list-decimal list-outside ml-6 space-y-2 mb-4 font-body text-foreground/80">
+      <ol className="list-decimal list-outside ml-6 space-y-2 mb-4 font-body text-foreground">
         {children}
       </ol>
     ),
@@ -290,7 +290,7 @@ export default async function BlogPostPage({
               {post.title}
             </h1>
             {summary && (
-              <p className="font-body text-lg md:text-xl text-foreground/85 leading-relaxed mb-6">{summary}</p>
+              <p className="font-body text-lg md:text-xl text-foreground leading-relaxed mb-6">{summary}</p>
             )}
             <div className="flex items-center gap-4 text-xs font-mono text-muted-foreground mb-8 pb-6 border-b border-border/40">
               {post.author && <span>By {post.author}</span>}
@@ -313,7 +313,7 @@ export default async function BlogPostPage({
                 <PortableText value={post.body} components={ptComponents} />
               ) : (
                 post.excerpt && (
-                  <p className="font-body text-base text-foreground/80 leading-relaxed">
+                  <p className="font-body text-base text-foreground leading-relaxed">
                     {post.excerpt}
                   </p>
                 )
@@ -329,7 +329,7 @@ export default async function BlogPostPage({
                   {faqs.map((f) => (
                     <div key={f.question}>
                       <h3 className="font-body text-lg font-semibold text-foreground mb-2">{f.question}</h3>
-                      <p className="font-body text-base text-foreground/80 leading-relaxed whitespace-pre-line">{f.answer}</p>
+                      <p className="font-body text-base text-foreground leading-relaxed whitespace-pre-line">{f.answer}</p>
                     </div>
                   ))}
                 </div>

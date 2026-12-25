@@ -1306,6 +1306,20 @@ the site's build times, and "Trusted Across Leadership, Portfolios, and Campuses
 Hosting is described only as a private environment or hardware in the client's building; the detail is on
 /security.
 
+## Black text, and no "Last updated" lines (Dec 25, 2026)
+
+David: "make the font on the site black. It's a little grayish now." Every word on a light background on the
+public site is #000000, headings that were navy included. Text on navy stays light, form placeholders stay
+grey, and the signed-in app keeps its own palette.
+
+David, on the "Last updated" lines: "I don't like" them. They came from the AEO brief. The dates stay where
+search and answer engines read them, dateModified and the sitemap, both from lib/page-dates.ts. Only the
+legal pages (LegalPage.tsx) still show one, because a policy has to say when it last changed. The founder
+byline stays where it was.
+
+The AI Agents page, the same day: the cards are white on the light tan ground, four across, for contrast with the navy
+banner, and "The Same Underneath" (Different jobs, one build) is gone with its four boxes.
+
 ## The Company page, shorter (Dec 25, 2026)
 
 David asked for a review: no mention of Apollo.io, the redundant sections merged, "Let's Find Out What

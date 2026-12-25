@@ -78,7 +78,7 @@ export function DonnaChat({ token }: { token: string }) {
               className={
                 msg.role === "user"
                   ? "max-w-[78%] rounded-[18px] rounded-br-[5px] px-4 py-2.5 text-sm leading-relaxed text-white"
-                  : "max-w-[78%] rounded-[18px] rounded-bl-[5px] bg-[#f4f4f5] px-4 py-2.5 text-sm leading-relaxed text-[#111]"
+                  : "max-w-[78%] rounded-[18px] rounded-bl-[5px] bg-[#f4f4f5] px-4 py-2.5 text-sm leading-relaxed text-black"
               }
               style={msg.role === "user" ? { backgroundColor: RED } : undefined}
             >
@@ -111,7 +111,7 @@ export function DonnaChat({ token }: { token: string }) {
                 key={s}
                 type="button"
                 onClick={() => fill(s)}
-                className="rounded-full border border-black/10 bg-white px-3.5 py-2 text-left text-[13px] text-[#4A4A4A] transition-colors hover:border-black/25 hover:text-[#111]"
+                className="rounded-full border border-black/10 bg-white px-3.5 py-2 text-left text-[13px] text-black transition-colors hover:border-black/25 hover:text-black"
               >
                 {s}
               </button>
@@ -125,7 +125,7 @@ export function DonnaChat({ token }: { token: string }) {
       {/* Lead capture, asked for by Donna herself when the conversation has earned it. */}
       {lead.show && (
         <div className="mx-4 mb-1 flex-shrink-0 rounded-xl border-[1.5px] bg-[#fff7f6] p-4" style={{ borderColor: RED }}>
-          <p className="m-0 mb-2.5 text-sm font-bold text-[#1a1a1a]">Before we continue - can I get your info?</p>
+          <p className="m-0 mb-2.5 text-sm font-bold text-black">Before we continue - can I get your info?</p>
           <input
             type="text"
             placeholder="Your name"
@@ -154,7 +154,7 @@ export function DonnaChat({ token }: { token: string }) {
             <button
               type="button"
               onClick={lead.dismiss}
-              className="rounded-md border border-[#e5e7eb] px-4 py-2.5 text-xs text-[#999] hover:text-[#4A4A4A]"
+              className="rounded-md border border-[#e5e7eb] px-4 py-2.5 text-xs text-black hover:text-black"
             >
               Skip
             </button>
@@ -179,7 +179,7 @@ export function DonnaChat({ token }: { token: string }) {
           aria-label="Message Donna"
           disabled={isLoading}
           maxLength={500}
-          className="flex-1 rounded-full border border-[#e5e7eb] bg-[#fafafa] px-4 py-2.5 text-sm text-[#111] outline-none focus:border-black/30"
+          className="flex-1 rounded-full border border-[#e5e7eb] bg-[#fafafa] px-4 py-2.5 text-sm text-black outline-none focus:border-black/30"
         />
         <button
           type="button"

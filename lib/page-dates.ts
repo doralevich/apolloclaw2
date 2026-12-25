@@ -1,13 +1,12 @@
 // The day each page's WORDS last changed: the one place a static page's date is kept.
 //
-// Since Dec 21, 2026 (AEO brief: a visible "Last updated" that matches dateModified and the
-// sitemap lastmod) everything reads from here, so the three can no longer disagree:
+// Since Dec 21, 2026 (AEO brief: dateModified and the sitemap lastmod have to match) everything reads from here, so the two can no longer disagree:
 //   - app/sitemap.ts takes lastmod from here for every page listed.
 //   - components/seo/PageModified.tsx writes a WebPage node with dateModified, except for a page
 //     marked `ownNode`, which builds its own through components/PageDates.tsx (its date constant
 //     reads from here too, so it matches).
-//   - components/seo/LastUpdated.tsx shows "Last updated: <date>" at the end of the page, except
-//     where the page already shows its date itself (`shown`).
+// No page shows its date to readers (David, Dec 25 2026), except the legal pages, whose policies have to
+// say when they last changed.
 // Before this, the home page said Oct 25 in its structured data and Oct 19 in the sitemap.
 //
 // Kept by hand: a change to a page's words updates its date here in the same commit. Metadata,
@@ -18,33 +17,31 @@ export type PageDate = {
   modified: string;
   /** The page builds its own WebPage node (components/PageDates.tsx, or LegalPage/PracticeAreaPage). */
   ownNode?: true;
-  /** The page already shows its date in its own layout. */
-  shown?: true;
 };
 
 export const PAGE_DATES: Record<string, PageDate> = {
   // Pages that build their own WebPage node and read their date from here (Dec 21, 2026).
   "/": { name: "Custom AI Agents Built for Your Business", modified: "2026-12-25", ownNode: true },
-  "/accessibility": { name: "Accessibility Statement", modified: "2026-10-09", ownNode: true, shown: true },
+  "/accessibility": { name: "Accessibility Statement", modified: "2026-10-09", ownNode: true },
   "/ai-agent-for-business": { name: "AI Agents for Business", modified: "2026-12-25", ownNode: true },
-  "/ai-agents": { name: "AI Agents", modified: "2026-12-25", ownNode: true, shown: true },
-  "/ai-consulting-long-island": { name: "AI Consulting for Long Island Businesses", modified: "2026-12-25", ownNode: true, shown: true },
-  "/blog/what-three-law-firms-got-back": { name: "What Three Law Firms Got Back", modified: "2026-12-22", ownNode: true, shown: true },
+  "/ai-agents": { name: "AI Agents", modified: "2026-12-25", ownNode: true },
+  "/ai-consulting-long-island": { name: "AI Consulting for Long Island Businesses", modified: "2026-12-25", ownNode: true },
+  "/blog/what-three-law-firms-got-back": { name: "What Three Law Firms Got Back", modified: "2026-12-22", ownNode: true },
   "/company": { name: "About Apollo Claw", modified: "2026-12-25", ownNode: true },
   "/compare/ai-agent-vs-chatbot": { name: "AI Agent vs Chatbot", modified: "2026-12-25", ownNode: true },
   "/compare/ai-consultant-vs-in-house": { name: "AI Consultant vs Building In House", modified: "2026-12-25", ownNode: true },
-  "/compare/harvey-alternative-for-law-firms": { name: "Harvey Alternative for Small Law Firms", modified: "2026-12-25", ownNode: true, shown: true },
-  "/compare/lexis-ai-vs-ai-agent-for-law-firms": { name: "Lexis+ AI vs AI Agent for Law Firms", modified: "2026-12-25", ownNode: true, shown: true },
+  "/compare/harvey-alternative-for-law-firms": { name: "Harvey Alternative for Small Law Firms", modified: "2026-12-25", ownNode: true },
+  "/compare/lexis-ai-vs-ai-agent-for-law-firms": { name: "Lexis+ AI vs AI Agent for Law Firms", modified: "2026-12-25", ownNode: true },
   "/create-an-agent": { name: "Create an Agent", modified: "2026-12-25", ownNode: true },
-  "/industries/law-firms": { name: "Law Agent: AI for Law Firms and Attorneys", modified: "2026-12-25", ownNode: true, shown: true },
+  "/industries/law-firms": { name: "Law Agent: AI for Law Firms and Attorneys", modified: "2026-12-25", ownNode: true },
   "/industries/law-firms/commercial-litigation": { name: "AI Agent for Commercial Litigation Firms", modified: "2026-12-22", ownNode: true },
   "/industries/law-firms/estate-planning": { name: "AI Agent for Estate Planning Firms", modified: "2026-12-22", ownNode: true },
   "/industries/law-firms/family-law": { name: "AI Agent for Family Law Firms", modified: "2026-12-22", ownNode: true },
   "/industries/law-firms/immigration": { name: "AI Agent for Immigration Law Firms", modified: "2026-12-22", ownNode: true },
-  "/security": { name: "Security You Can Verify", modified: "2026-12-25", ownNode: true, shown: true },
-  "/terms": { name: "Terms of Service", modified: "2026-11-12", ownNode: true, shown: true },
-  "/privacy": { name: "Privacy Policy", modified: "2026-12-25", ownNode: true, shown: true },
-  "/cookies": { name: "Cookie Policy", modified: "2026-09-26", ownNode: true, shown: true },
+  "/security": { name: "Security You Can Verify", modified: "2026-12-25", ownNode: true },
+  "/terms": { name: "Terms of Service", modified: "2026-11-12", ownNode: true },
+  "/privacy": { name: "Privacy Policy", modified: "2026-12-25", ownNode: true },
+  "/cookies": { name: "Cookie Policy", modified: "2026-09-26", ownNode: true },
   // Listed only in the sitemap until now; it has no WebPage node of its own.
   "/blog/ai-assistant-for-ceo": { name: "AI Assistant for CEOs", modified: "2026-09-21" },
   "/ai-101": { name: "AI 101 for Business Owners", modified: "2026-09-27" },

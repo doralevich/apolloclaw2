@@ -18,23 +18,23 @@
   --color-surface-teal: hsl(45 12% 91%);
 
   --color-card: hsl(0 0% 100%);
-  --color-card-foreground: hsl(0 0% 10%);
+  --color-card-foreground: hsl(0 0% 0%);
   --color-card-elevated: hsl(45 10% 96%);
 
   --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(0 0% 10%);
+  --color-popover-foreground: hsl(0 0% 0%);
 
   --color-primary: hsl(0 68% 51%);
   --color-primary-foreground: hsl(0 0% 100%);
 
   --color-secondary: hsl(45 10% 90%);
-  --color-secondary-foreground: hsl(0 0% 15%);
+  --color-secondary-foreground: hsl(0 0% 0%);
 
   --color-muted: hsl(45 8% 88%);
-  /* Secondary text at 24% grey was still visibly grey beside 4% body copy. David has asked
-     for black twice; this is as far as it goes while a hierarchy still exists - anything
-     closer and "muted" stops meaning anything at all. */
-  --color-muted-foreground: hsl(0 0% 15%);
+  /* Black, like the body text. It stopped at 15% before, to keep a hierarchy; David still read that as
+     grey (Dec 25 2026), so size and weight carry the hierarchy instead. The signed-in app sets its own
+     value below (.app-accent), and form placeholders use muted-subtle. */
+  --color-muted-foreground: hsl(0 0% 0%);
   --color-muted-subtle: hsl(0 0% 55%);
 
   --color-accent: hsl(0 68% 51%);

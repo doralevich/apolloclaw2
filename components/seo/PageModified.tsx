@@ -7,7 +7,7 @@ import { webPageJsonLd } from "@/lib/seo";
 // A WebPage node with a real dateModified for the pages that build no WebPage node of their own
 // (the audit of Nov 12 2026 found 56 pages with no date in the HTML). The dates live in
 // lib/page-dates.ts, kept by hand beside `changed` in app/sitemap.ts. Structured data only, no
-// visible line: a visible "Last updated" is a design decision for David. Pages that carry their
+// visible line. Pages that carry their
 // own node through components/PageDates.tsx are not in the map, so a page never gets two.
 export default function PageModified() {
   const pathname = usePathname() || "/";

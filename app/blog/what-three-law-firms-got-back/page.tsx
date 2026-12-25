@@ -158,14 +158,14 @@ export default function WhatThreeLawFirmsGotBackPost() {
       <div className="container mx-auto max-w-5xl px-5 md:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
           <article className="max-w-none">
-            <p className="font-body text-base leading-relaxed mb-6" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-6" style={{ color: "#000000" }}>
               Every law firm that calls us describes the same shape of problem. The people who bill
               the hours are carrying the administrative work around those hours, and the firm pays
               for it in unbilled time, slow follow-up and tired paralegals. The Law Agent is built for
               that layer: intake, documents, deadlines and client communication, with an attorney
               approving everything that leaves the firm.
             </p>
-            <p className="font-body text-base leading-relaxed mb-8" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-8" style={{ color: "#000000" }}>
               These are three firms in their first month. Each one started with a single job, the one
               costing the most hours, and measured what changed. The quotes on the{" "}
               <Link href="/industries/law-firms" style={{ color: RED, fontWeight: 700 }}>
@@ -181,22 +181,22 @@ export default function WhatThreeLawFirmsGotBackPost() {
                 </p>
                 <h2
                   className="font-display font-bold mb-4"
-                  style={{ fontSize: "clamp(20px, 2.2vw, 28px)", color: NAVY }}
+                  style={{ fontSize: "clamp(20px, 2.2vw, 28px)", color: "#000000" }}
                 >
                   {firm.title}
                 </h2>
                 {firm.paragraphs.map((p) => (
-                  <p key={p.slice(0, 40)} className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+                  <p key={p.slice(0, 40)} className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
                     {p}
                   </p>
                 ))}
               </section>
             ))}
 
-            <h2 className="font-display font-bold mt-10 mb-4" style={{ fontSize: "clamp(20px, 2.2vw, 28px)", color: NAVY }}>
+            <h2 className="font-display font-bold mt-10 mb-4" style={{ fontSize: "clamp(20px, 2.2vw, 28px)", color: "#000000" }}>
               What the Three Have in Common
             </h2>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               Each firm gave the agent one job, the one that was eating the most hours, and let it
               earn the second. Each agent works in a private, secure environment reserved for the firm,
               connected to the practice system the firm already
@@ -204,7 +204,7 @@ export default function WhatThreeLawFirmsGotBackPost() {
               paralegal approves what goes out. The agent drafts, sorts, flags and reminds; the firm
               decides.
             </p>
-            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "rgba(11,23,41,0.75)" }}>
+            <p className="font-body text-base leading-relaxed mb-4" style={{ color: "#000000" }}>
               The results are the firms&apos; own counts, taken about thirty days in: hours a week
               returned to billable work, deal timelines that shortened, a paralegal&apos;s phone hours
               that fell to a fraction. Your firm&apos;s first job will be different, and the discovery
@@ -215,10 +215,10 @@ export default function WhatThreeLawFirmsGotBackPost() {
               <p className="font-mono text-xs uppercase tracking-widest mb-3" style={{ color: RED }}>
                 The Law Agent
               </p>
-              <h3 className="font-display text-2xl font-bold mb-3" style={{ color: NAVY }}>
+              <h3 className="font-display text-2xl font-bold mb-3" style={{ color: "#000000" }}>
                 Which Job Would Your Firm Hand Over First?
               </h3>
-              <p className="font-body mb-6" style={{ color: "rgba(11,23,41,0.6)" }}>
+              <p className="font-body mb-6" style={{ color: "#000000" }}>
                 Bring your intake numbers, your deadline calendar or your paralegal&apos;s call log to a
                 discovery call. We will show you where the agent takes the first job.
               </p>
@@ -230,7 +230,7 @@ export default function WhatThreeLawFirmsGotBackPost() {
 
           <aside className="lg:sticky lg:top-28 self-start space-y-6">
             <div className="rounded-2xl p-6" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.07)" }}>
-              <h3 className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: "rgba(11,23,41,0.4)" }}>
+              <h3 className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: "#000000" }}>
                 For Law Firms
               </h3>
               <div className="space-y-2">
@@ -239,7 +239,7 @@ export default function WhatThreeLawFirmsGotBackPost() {
                     key={link.href}
                     href={link.href}
                     className="block font-body text-sm py-0.5 hover:opacity-80 transition-opacity"
-                    style={{ color: NAVY }}
+                    style={{ color: "#000000" }}
                   >
                     {link.label}
                   </Link>
@@ -250,10 +250,10 @@ export default function WhatThreeLawFirmsGotBackPost() {
               <div className="font-mono text-xs uppercase tracking-widest mb-2" style={{ color: RED }}>
                 Discovery Call
               </div>
-              <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>
+              <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>
                 See the Law Agent on your matters
               </h3>
-              <p className="font-body text-xs mb-4" style={{ color: "rgba(11,23,41,0.5)" }}>
+              <p className="font-body text-xs mb-4" style={{ color: "#000000" }}>
                 30 minutes to an hour. Your firm, your systems.
               </p>
               <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer" className="block">

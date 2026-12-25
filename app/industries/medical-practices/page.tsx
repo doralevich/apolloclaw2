@@ -131,13 +131,13 @@ export default function HealthcarePage() {
       <section style={{ background: CREAM2 }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8 text-center">
           <p className="font-mono text-xs uppercase tracking-widest mb-6" style={{ color: RED }}>Healthcare Intelligence</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>
             The Best Practices Focus on Patients. Not Paperwork.
           </h2>
-          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto" style={{ color: "#000000" }}>
             The Medical Agent handles the operational layer: scheduling, reminders, follow-up, intake and recall, private, secure and HIPAA-ready, so your team spends time on care, not coordination.
           </p>
-          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <p className="font-body text-lg leading-relaxed max-w-7xl mx-auto mt-4" style={{ color: "#000000" }}>
             Your staff is spending hours every day on reminders, intake collection, follow-up calls, and scheduling coordination. Every minute on admin is a minute away from the patient in front of them.
           </p>
         </div>
@@ -169,7 +169,7 @@ export default function HealthcarePage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-14">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>The Process</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>From First Call to Working Agent</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>From First Call to Working Agent</h2>
           </div>
           <div className="flex flex-col gap-0">
             {process.map((p, i) => (
@@ -180,8 +180,8 @@ export default function HealthcarePage() {
                 </div>
                 <div className="pb-10">
                   <p className="font-mono text-xs uppercase tracking-widest mb-1" style={{ color: RED }}>{p.phase}</p>
-                  <h3 className="font-display text-xl font-bold mb-2" style={{ color: NAVY }}>{p.title}</h3>
-                  <p className="font-body text-base leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{p.desc}</p>
+                  <h3 className="font-display text-xl font-bold mb-2" style={{ color: "#000000" }}>{p.title}</h3>
+                  <p className="font-body text-base leading-relaxed" style={{ color: "#000000" }}>{p.desc}</p>
                 </div>
               </div>
             ))}
@@ -217,15 +217,15 @@ export default function HealthcarePage() {
       <section style={{ background: CREAM2 }} className="py-20">
         <div className="container mx-auto max-w-7xl px-5 md:px-8 text-center">
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>Investment</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: NAVY }}>Built for Practices Ready to Deliver Better Care at Scale</h2>
-          <p className="font-body text-lg leading-relaxed mb-6" style={{ color: "rgba(11,23,41,0.65)" }}>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6" style={{ color: "#000000" }}>Built for Practices Ready to Deliver Better Care at Scale</h2>
+          <p className="font-body text-lg leading-relaxed mb-6" style={{ color: "#000000" }}>
             Every Medical Agent deployment is set up around your practice. Book a discovery call and we will scope yours with you.
           </p>
           <div className="inline-flex items-center gap-2 mb-10 px-4 py-2 rounded-full" style={{ background: "rgba(11,23,41,0.06)", border: "1px solid rgba(11,23,41,0.1)" }}>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7 1L8.5 5H13L9.5 7.5L11 11.5L7 9L3 11.5L4.5 7.5L1 5H5.5L7 1Z" fill={NAVY} opacity="0.6"/>
             </svg>
-            <span className="font-mono text-xs font-bold uppercase tracking-widest" style={{ color: NAVY, opacity: 0.7 }}>Private by Design</span>
+            <span className="font-mono text-xs font-bold uppercase tracking-widest" style={{ color: "#000000", opacity: 0.7 }}>Private by Design</span>
           </div>
           <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-bold uppercase transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 13, letterSpacing: "0.1em", padding: "14px 32px", borderRadius: 4, textDecoration: "none", boxShadow: "0 8px 24px rgba(215,43,43,0.35)" }}>
             Schedule Your Consultation
@@ -238,13 +238,13 @@ export default function HealthcarePage() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center mb-12">
             <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>FAQ</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>Frequently Asked Questions</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>Frequently Asked Questions</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {faqs.map((f, i) => (
               <div key={i} className="rounded-xl p-7" style={{ background: CREAM2, border: "1px solid rgba(11,23,41,0.07)" }}>
-                <h3 className="font-display text-base font-bold mb-2" style={{ color: NAVY }}>{f.q}</h3>
-                <p className="font-body text-sm leading-relaxed" style={{ color: "rgba(11,23,41,0.6)" }}>{f.a}</p>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{f.q}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{f.a}</p>
               </div>
             ))}
           </div>

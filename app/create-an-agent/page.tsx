@@ -151,7 +151,7 @@ export default function CreateAnAgentPage() {
             <Link
               href="/onboard"
               className="inline-flex items-center justify-center font-bold uppercase transition-all hover:bg-foreground/5"
-              style={{ background: "transparent", color: "#1A1A1A", fontSize: 13, letterSpacing: "0.1em", padding: "14px 30px", borderRadius: 4, textDecoration: "none", border: "1px solid rgba(26,26,26,0.25)" }}
+              style={{ background: "transparent", color: "#000000", fontSize: 13, letterSpacing: "0.1em", padding: "14px 30px", borderRadius: 4, textDecoration: "none", border: "1px solid rgba(26,26,26,0.25)" }}
             >
               Start now
             </Link>
@@ -300,7 +300,7 @@ export default function CreateAnAgentPage() {
                   <p className="font-body text-sm font-semibold text-foreground mt-1">{plan.agentsText}</p>
                   <ul className="mt-7 flex flex-col gap-3 flex-1">
                     {[...plan.features, plan.channelsText, plan.supportText, plan.usageText].map((item) => (
-                      <li key={item} className="flex gap-3 font-body text-sm text-foreground/90">
+                      <li key={item} className="flex gap-3 font-body text-sm text-foreground">
                         <Check /> <span>{item}</span>
                       </li>
                     ))}

@@ -15,7 +15,7 @@ export function CaseStudiesSection({ industryPath }: { industryPath: string }) {
         </p>
         <h2
           className="font-display mb-10 leading-[1.1] tracking-tight"
-          style={{ fontSize: "clamp(26px, 3.2vw, 38px)", fontWeight: 800, color: "#0B1729" }}
+          style={{ fontSize: "clamp(26px, 3.2vw, 38px)", fontWeight: 800, color: "#000000" }}
         >
           Real results in this industry
         </h2>
@@ -24,9 +24,9 @@ export function CaseStudiesSection({ industryPath }: { industryPath: string }) {
             <CaseStudyCard key={c.role + c.detail} study={c} />
           ))}
         </div>
-        <p className="mt-8 font-mono text-xs" style={{ color: "rgba(11,23,41,0.35)" }}>
+        <p className="mt-8 font-mono text-xs" style={{ color: "#000000" }}>
           {CASE_STUDY_DISCLAIMER}{" "}
-          <Link href="/use-cases#results" className="underline underline-offset-2" style={{ color: "rgba(11,23,41,0.55)" }}>
+          <Link href="/use-cases#results" className="underline underline-offset-2" style={{ color: "#000000" }}>
             All case studies
           </Link>
         </p>

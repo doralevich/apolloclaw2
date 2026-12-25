@@ -32,7 +32,7 @@ import createGlobe from "cobe";
 // ---- Palette (Apollo Claw: red accent, cream section for contrast against the dark homepage) -----
 const BRAND = "#E12E30"; // accent (kicker + CTA) - true logo red
 const CREAM = "#F2F0EB"; // section background - same cream token as --color-cream in globals.css
-const INK = "#0B1729"; // headings / body - same navy as the dark sections' ink
+const INK = "#000000"; // headings / body
 
 const logoUrl = (slug: string) => `https://logos.composio.dev/api/${slug}`;
 
@@ -269,7 +269,7 @@ export default function IntegrationGlobe({
           margin: 14px auto 0;
           font-size: 16px;
           line-height: 1.75;
-          color: rgba(11, 23, 41, 0.62);
+          color: #000000;
         }
         .ig-wrap {
           position: relative;
@@ -346,7 +346,7 @@ export default function IntegrationGlobe({
           flex-shrink: 0;
         }
         .ig-marquee-item img { width: 22px; height: 22px; object-fit: contain; }
-        .ig-marquee-item span { font-size: 13px; font-weight: 500; color: #374151; }
+        .ig-marquee-item span { font-size: 13px; font-weight: 500; color: #000000; }
         .ig-cta { display: flex; justify-content: center; }
         .ig-btn {
           display: inline-flex;

@@ -24,8 +24,8 @@ import { OG_IMAGES } from "@/lib/seo";
 //
 // White ground, the logo red, Bricolage headings and Inter body: the brand as the brief gives it.
 
-const INK = "#1A1A1A";
-const INK_MUTED = "rgba(26,26,26,0.68)";
+const INK = "#000000";
+const INK_MUTED = "#000000";
 const RED = "#E12E30";
 // The logo red measures about 4.3:1 on white, short of AA for small text, so labels and links
 // under 24px use it darkened 10%. The red itself stays wherever it clears: button grounds, borders,
