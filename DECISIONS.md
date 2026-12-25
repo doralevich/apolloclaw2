@@ -1299,18 +1299,18 @@ home page was about 1,100 words and 19 cards with one large image. It is now und
 
 ## The Enterprise page, rebuilt (Dec 25, 2026)
 
+**Now shorter, the same evening** (David: "I also don't like the enterprise page", and asked whether it is needed).
+Kept, because "Enterprise" in the menu tells larger companies they are served. Two sections now: five
+departments, one robot each, and four security facts. The rollout story, the seven-line checklist and the
+"thirty days of training" line are gone. If it still does not earn its place, take it out of the menu and
+redirect /enterprise to /what-we-do.
+
 David: "Does the enterprise page make sense?", then "Rebuild Enterprise". Four card grids for four kinds
 of organization became three parts: the rollout (one robot, then three, then five), what a security
 review gets, and five departments with their agents. "Live in about two weeks" came out with the rest of
 the site's build times, and "Trusted Across Leadership, Portfolios, and Campuses" because nothing backs it.
 Hosting is described only as a private environment or hardware in the client's building; the detail is on
 /security.
-
-**Shorter, the same evening** (David: "I also don't like the enterprise page", and asked whether it is needed).
-Kept, because "Enterprise" in the menu tells larger companies they are served. Two sections now: five
-departments, one robot each, and four security facts. The rollout story, the seven-line checklist and the
-"thirty days of training" line are gone. If it still does not earn its place, take it out of the menu and
-redirect /enterprise to /what-we-do.
 
 ## The Company page, shorter (Dec 25, 2026)
 
