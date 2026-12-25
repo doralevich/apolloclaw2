@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { PHONE_DISPLAY, PHONE_E164 } from "@/config/contact";
 import ApolloClawLogo from "@/components/ApolloClawLogo";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
-import { PHONE_DISPLAY, PHONE_E164 } from "@/config/contact";
 import { AGENTS, INDUSTRIES, externalLinkProps } from "@/config/navigation";
 
 const NAVY = "#0B1729";
