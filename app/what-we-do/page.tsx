@@ -7,6 +7,7 @@ import {
 } from "@/components/home/ui";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 import { USE_CASES } from "@/config/useCases";
+import { composioLogoUrl } from "@/lib/integration-catalog";
 import { OG_IMAGES } from "@/lib/seo";
 
 const TITLE = "What We Do: AI Agents That Do the Work | Apollo Claw";
@@ -58,7 +59,20 @@ const JOBS: { title: string; body: string; robot: string; message: string; slugs
   },
 ];
 
-const TOOLS = ["Gmail", "Outlook", "Google Calendar", "Slack", "HubSpot", "Salesforce", "QuickBooks", "DocuSign", "Google Drive", "Dropbox", "Zoom", "Stripe"];
+const TOOLS: { slug: string; name: string }[] = [
+  { slug: "gmail", name: "Gmail" },
+  { slug: "outlook", name: "Outlook" },
+  { slug: "googlecalendar", name: "Google Calendar" },
+  { slug: "slack", name: "Slack" },
+  { slug: "hubspot", name: "HubSpot" },
+  { slug: "salesforce", name: "Salesforce" },
+  { slug: "quickbooks", name: "QuickBooks" },
+  { slug: "docusign", name: "DocuSign" },
+  { slug: "googledrive", name: "Google Drive" },
+  { slug: "dropbox", name: "Dropbox" },
+  { slug: "zoom", name: "Zoom" },
+  { slug: "stripe", name: "Stripe" },
+];
 
 function jobLink(slug: string) {
   const uc = USE_CASES.find((u) => u.slug === slug);
@@ -155,10 +169,13 @@ export default function WhatWeDoPage() {
           <H2>It Works in the Tools You Already Use.</H2>
           <SoftLink href="/integrations">See All Integrations →</SoftLink>
         </div>
-        <ul className="mt-9 flex flex-wrap gap-x-8 gap-y-3 md:gap-x-10">
+        {/* Logos, not a list of names (David, Dec 25 2026), from the same source as /integrations. */}
+        <ul className="mt-10 grid grid-cols-3 gap-3 md:grid-cols-4 md:gap-4 lg:grid-cols-6">
           {TOOLS.map((t) => (
-            <li key={t} className="font-heading text-[clamp(1.35rem,2.4vw,2rem)] font-bold leading-[1.25]" style={{ color: PAPER_MUTED }}>
-              {t}
+            <li key={t.slug} className="flex flex-col items-center justify-center gap-3 rounded-xl bg-white px-2 py-6 md:py-8">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={composioLogoUrl(t.slug)} alt="" loading="lazy" width={52} height={52} className="h-11 w-11 object-contain md:h-[52px] md:w-[52px]" />
+              <span className="font-body text-center text-[13px] font-semibold leading-tight md:text-[14px]" style={{ color: "#000000" }}>{t.name}</span>
             </li>
           ))}
         </ul>

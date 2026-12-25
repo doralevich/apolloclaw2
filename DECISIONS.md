@@ -1346,6 +1346,9 @@ inbox, leads, paperwork, money), each with one robot, one sentence, links to the
 message labeled as an example. About 300 words. The logo host it used, cdn.simpleicons.org, came out
 of the content security policy with it.
 
+The tools section showed the twelve names as text for a day; David wanted logos, so it is twelve logo tiles
+from logos.composio.dev, the source /integrations already uses.
+
 ## No setup time, and no "month to month, setup included" (Dec 25, 2026)
 
 David: "we need to remove the 15 minute sale throughout the site. That's just for VPS." The claim
