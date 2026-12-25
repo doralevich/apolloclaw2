@@ -1237,3 +1237,14 @@ home page was about 1,100 words and 19 cards with one large image. It is now und
   Make" on /company.
 - **Menu:** at 1280px the eight links pushed Book a Discovery Call past the page margin (the
   Dec 25 note above says it fit; it did not). The gap and type are tighter from 1280 to 1400px.
+
+## Large robots on the agent pages (Dec 25, 2026)
+
+After the home page went out, the same large robots went onto every page with the shared agent hero
+(components/AgentHero.tsx) and onto the /ai-agents cards:
+
+- **The robot stands in the logo's brackets**, in the agent's own colour, and shows on phones too.
+  It was hidden there before. `robot` in lib/agentBrand.ts is the large file, `mascot` the small one.
+- **Text in a brand colour on navy** goes through `vividOnDark()`. The CFO's navy badge and punch
+  line were all but unreadable on the navy hero.
+- Marketing and College have no large file yet, so they fall back to `mascot`.

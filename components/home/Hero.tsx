@@ -1,4 +1,5 @@
-import { NAVY, PAPER, PAPER_MUTED, PrimaryButton, RED, TextureBackground } from "@/components/home/ui";
+import { NAVY, PAPER, PAPER_MUTED, PrimaryButton, TextureBackground } from "@/components/home/ui";
+import { Bracket } from "@/components/Bracket";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 
 // The dark navy hero (David, Sept 27 2026), cut to one line, one button and one large robot in
@@ -51,17 +52,5 @@ export function Hero() {
         </div>
       </div>
     </section>
-  );
-}
-
-// The logo's red bracket, drawn large enough to stand in.
-function Bracket({ side }: { side: "left" | "right" }) {
-  const edge = side === "left" ? { left: 0, borderRight: "none" } : { right: 0, borderLeft: "none" };
-  return (
-    <span
-      aria-hidden
-      className="absolute bottom-10 top-6 w-[52px] border-[12px] md:bottom-14 md:top-20 md:w-[76px] md:border-[18px]"
-      style={{ borderColor: RED, ...edge }}
-    />
   );
 }

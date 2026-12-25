@@ -7,34 +7,26 @@ import { H2, Section, SoftLink, TAN } from "@/components/home/ui";
 // its own mascot), as large robots on their own brand colours with one short line each (visual
 // rebuild, Dec 2026). Destinations come from AGENTS in config/navigation.ts, so a tile always goes
 // where the menu row goes. The tenth tile is for the business that is none of the nine.
-//
-// `robot` names a file in public/agents/robots: large versions from David's originals, for this
-// page. The small PNGs in agents/mascots stay as they are, because customers' agents use those
-// files as their saved avatars.
-const HOME_AGENTS: { label: string; line: string; robot: string }[] = [
-  { label: "The CEO Agent", line: "Briefs you before every meeting.", robot: "ceo" },
-  { label: "The Law Agent", line: "Drafts, redlines and tracks dates.", robot: "law" },
-  { label: "The CFO Agent", line: "Has the reports ready for close.", robot: "cfo" },
-  { label: "The Medical Agent", line: "Keeps the schedule full.", robot: "medical" },
-  { label: "The Sales Agent", line: "Follows up until it's booked.", robot: "sales" },
-  { label: "The Insurance Agent", line: "Tracks every renewal.", robot: "insurance" },
-  { label: "The Real Estate Agent", line: "Answers leads in minutes.", robot: "real-estate" },
-  { label: "The Recruiting Agent", line: "Screens and schedules candidates.", robot: "recruiting" },
-  { label: "The Personal Agent", line: "Runs your inbox and calendar.", robot: "personal" },
+const HOME_AGENTS: { label: string; line: string }[] = [
+  { label: "The CEO Agent", line: "Briefs you before every meeting." },
+  { label: "The Law Agent", line: "Drafts, redlines and tracks dates." },
+  { label: "The CFO Agent", line: "Has the reports ready for close." },
+  { label: "The Medical Agent", line: "Keeps the schedule full." },
+  { label: "The Sales Agent", line: "Follows up until it's booked." },
+  { label: "The Insurance Agent", line: "Tracks every renewal." },
+  { label: "The Real Estate Agent", line: "Answers leads in minutes." },
+  { label: "The Recruiting Agent", line: "Screens and schedules candidates." },
+  { label: "The Personal Agent", line: "Runs your inbox and calendar." },
 ];
 
 const TILES = [
   ...HOME_AGENTS.map((h) => {
     const agent = AGENTS.find((a) => a.label === h.label);
     if (!agent) throw new Error(`AgentCards: no AGENTS entry named "${h.label}"`);
-    return {
-      label: h.label,
-      line: h.line,
-      to: agent.to,
-      image: `/agents/robots/${h.robot}.webp`,
-      // onLightCard: dark enough against white to carry white text.
-      ground: onLightCard(agentBrand(agent.agentTypeId).color),
-    };
+    const brand = agentBrand(agent.agentTypeId);
+    if (!brand.robot) throw new Error(`AgentCards: no robot for "${h.label}"`);
+    // onLightCard: dark enough against white to carry white text.
+    return { ...h, to: agent.to, image: brand.robot, ground: onLightCard(brand.color) };
   }),
   {
     label: "Your Agent",

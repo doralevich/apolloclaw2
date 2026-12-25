@@ -1,4 +1,5 @@
-import { agentBrand } from "@/lib/agentBrand";
+import { Bracket } from "@/components/Bracket";
+import { agentBrand, vividOnDark } from "@/lib/agentBrand";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 
 // The hero the standalone agent sites use, brought back to apolloclaw.ai.
@@ -40,7 +41,12 @@ export default function AgentHero({
   sub: string;
 }) {
   const brand = agentBrand(agentTypeId);
-  const hasMascot = Boolean(brand.mascot);
+  const robot = brand.robot ?? brand.mascot;
+  const hasMascot = Boolean(robot);
+  // The brand colour lifted until it reads on navy. As shipped, the CFO's navy punch line and badge
+  // were all but invisible here, and Law's maroon was close.
+  const ink = vividOnDark(brand.color, 4.5);
+  const frame = vividOnDark(brand.color, 3);
 
   return (
     <section style={{ background: NAVY, color: "#ffffff" }} className="relative overflow-hidden">
@@ -62,25 +68,25 @@ export default function AgentHero({
         style={{
           position: "absolute",
           top: "-25%",
-          left: hasMascot ? "35%" : "50%",
+          left: hasMascot ? "78%" : "50%",
           transform: "translateX(-50%)",
           width: "75%",
           height: "130%",
-          background: `radial-gradient(ellipse at center, rgba(${brand.colorRgb},0.13) 0%, transparent 62%)`,
+          background: `radial-gradient(ellipse at center, rgba(${brand.colorRgb},0.30) 0%, transparent 62%)`,
           pointerEvents: "none",
         }}
       />
 
       <div
-        className={`container relative z-10 mx-auto grid items-center gap-8 px-5 py-10 md:px-8 md:py-14 ${
-          hasMascot ? "max-w-7xl md:grid-cols-[1.3fr_0.7fr]" : "max-w-7xl text-center"
+        className={`container relative z-10 mx-auto grid items-center gap-10 px-5 md:gap-8 md:px-8 ${
+          hasMascot ? "max-w-7xl pt-10 md:grid-cols-[1.35fr_1fr] md:pt-0" : "max-w-7xl py-10 text-center md:py-14"
         }`}
       >
-        <div className={hasMascot ? "" : "mx-auto"}>
+        <div className={hasMascot ? "md:py-14" : "mx-auto"}>
           <div
             className="font-mono mb-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em]"
             style={{
-              color: brand.color,
+              color: ink,
               border: `1px solid rgba(${brand.colorRgb},0.42)`,
               background: `rgba(${brand.colorRgb},0.10)`,
             }}
@@ -108,7 +114,7 @@ export default function AgentHero({
               fontSize: "clamp(18px, 1.7vw, 23px)",
               lineHeight: 1.35,
               fontWeight: 700,
-              color: brand.color,
+              color: ink,
               margin: "14px 0 0",
             }}
           >
@@ -168,14 +174,17 @@ export default function AgentHero({
           </div>
         </div>
 
-        {brand.mascot && (
-          <div className="hidden justify-self-center md:block">
+        {robot && (
+          <div className="relative mx-auto flex w-full max-w-[440px] items-end justify-center self-end md:pt-10">
+            <Bracket side="left" color={frame} />
+            <Bracket side="right" color={frame} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={brand.mascot}
+              src={robot}
               alt=""
               aria-hidden="true"
-              style={{ width: "auto", maxWidth: "100%", maxHeight: 320, height: "auto", display: "block" }}
+              fetchPriority="high"
+              className="relative h-[360px] w-auto max-w-full object-contain object-bottom md:h-[clamp(380px,37vw,480px)]"
             />
           </div>
         )}
