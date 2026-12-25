@@ -32,7 +32,8 @@ export const RECENT_POSTS_QUERY = `*[_type == "post" && ${LIVE}] | order(coalesc
   slug,
   ${PUBLISHED_AT},
   category,
-  excerpt
+  excerpt,
+  "image": featuredImage.asset->url
 }`;
 
 // A future-dated post is null here, so the page returns 404 until its day.

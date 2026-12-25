@@ -1215,3 +1215,22 @@ short FAQ with matching FAQPage markup.
 - **From the Blog on the home page** (David): the three newest posts, between Proof and the FAQ.
   If Sanity is down or empty the section renders nothing rather than an empty shelf. The home
   page now revalidates hourly, like /blog.
+
+## The home page, shorter and more visual (Dec 25, 2026)
+
+David: "too much content, not enough imagery, not engaging enough, just too much going on." The
+home page was about 1,100 words and 19 cards with one large image. It is now under 300 words:
+
+- **Hero:** the same H1, one sentence, one button, and a large robot standing in the logo's
+  brackets. The chat card came out; the chat bubble stays.
+- **See it work:** the Donna demo plays on the page in a phone frame, muted, only while on screen,
+  with a pause button. Visitors who ask for reduced motion press play themselves.
+- **Agents:** large robots on their own brand colours, one short line each. A swipeable row on
+  phones. The tenth tile, "Your Agent", goes to /create-an-agent.
+- **Results:** three outcomes, using figures the four stories already carried.
+- **Blog:** picture, title and date. **Close:** a red band with the thumbs-up robot.
+- **What came off** has a page of its own: the steps on /how-it-works, the questions and their
+  FAQPage markup on /faq (the same HOME_FAQS list), the longer stories on /use-cases, "What We
+  Make" on /company.
+- **Menu:** at 1280px the eight links pushed Book a Discovery Call past the page margin (the
+  Dec 25 note above says it fit; it did not). The gap and type are tighter from 1280 to 1400px.
