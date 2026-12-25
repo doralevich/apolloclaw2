@@ -254,7 +254,7 @@ export default function WhatThreeLawFirmsGotBackPost() {
                 See the Law Agent on your matters
               </h3>
               <p className="font-body text-xs mb-4" style={{ color: "rgba(11,23,41,0.5)" }}>
-                30 minutes. Your firm, your systems.
+                30 minutes to an hour. Your firm, your systems.
               </p>
               <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer" className="block">
                 <Button variant="cta" size="sm" className="w-full">

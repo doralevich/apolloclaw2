@@ -18,7 +18,7 @@ export function PreFooter() {
           Ready to move from AI curiosity to<br />AI <span style={{ color: RED }}>Implemented?</span>
         </H2>
         <p className="font-body mx-auto mt-5 text-[1.0625rem] leading-[1.7]" style={{ color: TAN_INK_MUTED }}>
-          Schedule a free 30-minute consultation. You bring the bottlenecks, we bring the build.
+          The call is free and takes 30 minutes to an hour. You bring the bottlenecks, we bring the build.
         </p>
         <div className="mt-9">
           <a

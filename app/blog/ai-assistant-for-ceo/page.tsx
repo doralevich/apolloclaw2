@@ -292,7 +292,7 @@ export default function AiAssistantForCeoPost() {
                 Ready to See It Running?
               </h3>
               <p className="font-body mb-6" style={{ color: "rgba(11,23,41,0.6)" }}>
-                Book a 30-minute consultation. We&apos;ll show you exactly how the CEO Agent would be
+                Book a discovery call, 30 minutes to an hour. We&apos;ll show you exactly how the CEO Agent would be
                 configured for your organization: your systems, your workflows, your priorities.
               </p>
               <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer">
@@ -341,7 +341,7 @@ export default function AiAssistantForCeoPost() {
                 See AI working in your business
               </h3>
               <p className="font-body text-xs mb-4" style={{ color: "rgba(11,23,41,0.5)" }}>
-                30 minutes. No obligation.
+                30 minutes to an hour. No obligation.
               </p>
               <a
                 href="https://cal.com/therealdaveo/dbdo-consultation"

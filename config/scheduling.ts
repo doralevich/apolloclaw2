@@ -7,7 +7,7 @@
 export const SCHEDULE_CONSULT_URL = "https://cal.com/therealdaveo/dbdo-consultation";
 
 // What the meeting is, for copy that wants to name it.
-export const SCHEDULE_CONSULT_LABEL = "AI Strategy Consultation (45 min)";
+export const SCHEDULE_CONSULT_LABEL = "Discovery Call (30 minutes to an hour)";
 
 /**
  * What the button says. David's rule, Sept 21 2026: the CTA is always "Book a Discovery Call".
