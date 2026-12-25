@@ -38,6 +38,15 @@ const PRINCIPLES = [
   { title: "We Stay After Launch.", body: "We train your team, then keep refining the agent as your business changes." },
 ];
 
+// One real person and three AI agents, each labeled as AI. What the agents do comes from David's own
+// letter of Dec 14 2026 (Donna and her subagents). Anyone else added here has to be a real person.
+const TEAM: { name: string; role: string; body: string; image: string; ai?: true }[] = [
+  { name: "David Oralevich", role: "Founder", body: "Leads the company, starting with your discovery call.", image: "/david-oralevich.png" },
+  { name: "Donna", role: "AI Chief of Staff", body: "Preps every meeting, drafts the emails and keeps the pipeline current.", image: "/agents/robots/ceo.webp", ai: true },
+  { name: "Marketing Agent", role: "AI, Works With Donna", body: "Handles social media, marketing and search.", image: "/agents/robots/sales.webp", ai: true },
+  { name: "Technical Agent", role: "AI, Works With Donna", body: "Watches client sites and search rankings overnight.", image: "/agents/robots/cfo.webp", ai: true },
+];
+
 const PANELS = [
   {
     title: "Headquartered in Roslyn Heights, New York.",
@@ -51,10 +60,8 @@ const PANELS = [
   },
 ];
 
-// The company, never the product: the founder, what it stands for, what clients got back, where it is and
-// who it is hiring. "How We Work" and the FAQ link came off, and an earlier row of agents read as staff
-// (David, Dec 25 2026). Team members go beside the founder when David supplies real names, roles and
-// photos.
+// The company: who does the work, what it stands for, what clients got back, where it is and who it is
+// hiring. "How We Work" and the FAQ link came off (David, Dec 25 2026).
 export default function CompanyPage() {
   return (
     <>
@@ -78,30 +85,48 @@ export default function CompanyPage() {
       />
 
       <Section bg="#FFFFFF">
-        <div className="grid items-center gap-10 md:grid-cols-[2fr_3fr] lg:grid-cols-[380px_1fr] md:gap-16">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/david-oralevich.png"
-            alt="David Oralevich, Founder of Apollo Claw"
-            className="aspect-square w-full rounded-2xl object-cover object-top"
-          />
-          <div>
-            <H2 light>Thirty Years at the Edge of What&apos;s Next.</H2>
-            <div className="mt-5 max-w-[38rem] space-y-4">
-              <BodyLarge light>
-                David Oralevich launched his first digital agency in the late 1990s, at the dawn of
-                e-commerce, and has worked where business meets technology ever since.
-              </BodyLarge>
-              <BodyLarge light>
-                Before ChatGPT became a household name, he was working alongside senior engineers at
-                leading AI startups. Apollo Claw puts that experience to work for your business.
-              </BodyLarge>
-            </div>
-            <p className="font-heading mt-7 text-[18px] font-bold" style={{ color: TAN_INK }}>David Oralevich</p>
-            <p className="font-body text-[15px]" style={{ color: TAN_INK_MUTED }}>Founder</p>
-            <div className="mt-5">
-              <SoftLink light href="/podcast">Watch David on the Podcast →</SoftLink>
-            </div>
+        <H2 light>We Run on What We Build.</H2>
+        <div className="mt-4 max-w-[44rem]">
+          <BodyLarge light>
+            David leads the company. Donna and her agents keep the work moving every day. They are AI, the same
+            kind we build for our clients.
+          </BodyLarge>
+        </div>
+        <ul className="mt-10 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+          {TEAM.map((t) => (
+            <li key={t.name}>
+              <div className="relative flex h-[300px] items-end justify-center overflow-hidden rounded-2xl" style={{ background: TAN }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={t.image}
+                  alt={t.ai ? "" : "David Oralevich, Founder of Apollo Claw"}
+                  className={t.ai ? "h-[90%] w-auto max-w-none" : "size-full object-cover object-top"}
+                />
+                {t.ai && (
+                  <span className="font-heading absolute left-4 top-4 rounded-full px-3 py-1 text-[13px] font-bold text-white" style={{ background: TAN_INK }}>
+                    AI Agent
+                  </span>
+                )}
+              </div>
+              <h3 className="font-heading mt-5 text-[22px] font-bold leading-[1.2] tracking-tight" style={{ color: TAN_INK }}>{t.name}</h3>
+              <p className="font-heading mt-1 text-[15px] font-bold" style={{ color: RED }}>{t.role}</p>
+              <p className="font-body mt-2 text-[16px] leading-[1.5]" style={{ color: TAN_INK_MUTED }}>{t.body}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-16 grid gap-x-16 gap-y-5 pt-12 md:grid-cols-2" style={{ borderTop: "1px solid #DDDDDD" }}>
+          <H2 light>Thirty Years at the Edge of What&apos;s Next.</H2>
+          <div className="space-y-4">
+            <BodyLarge light>
+              David Oralevich launched his first digital agency in the late 1990s, at the dawn of
+              e-commerce, and has worked where business meets technology ever since.
+            </BodyLarge>
+            <BodyLarge light>
+              Before ChatGPT became a household name, he was working alongside senior engineers at
+              leading AI startups. Apollo Claw puts that experience to work for your business.
+            </BodyLarge>
+            <SoftLink light href="/podcast">Watch David on the Podcast →</SoftLink>
           </div>
         </div>
       </Section>
