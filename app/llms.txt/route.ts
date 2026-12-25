@@ -7,6 +7,7 @@ import { CANONICAL_DESCRIPTION, DISAMBIGUATION } from "@/lib/seo";
 // A route rather than a file in public/ so it reads from one place and cannot drift from the
 // app's robots and sitemap routes beside it.
 import { USE_CASES } from "@/config/useCases";
+import { PHONE_DASHED } from "@/config/contact";
 
 const SITE = "https://apolloclaw.ai";
 
@@ -75,7 +76,7 @@ export function GET() {
     "## Contact",
     "",
     "- Email: hello@apolloclaw.ai",
-    "- Phone: +1 917 363 5487",
+    `- Phone: ${PHONE_DASHED}`,
     "- Address: 69 Roslyn Road, Roslyn Heights, NY 11577",
     `- Sitemap: ${SITE}/sitemap.xml`,
     "",

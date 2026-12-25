@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PHONE_DISPLAY, PHONE_E164 } from "@/config/contact";
 import ApolloClawLogo from "@/components/ApolloClawLogo";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { AGENTS, externalLinkProps } from "@/config/navigation";
@@ -165,11 +166,11 @@ export default function Footer() {
               </a>
               <br />
               <a
-                href="tel:+19173635487"
+                href={`tel:${PHONE_E164}`}
                 className="font-body text-sm transition-colors hover:text-white"
                 style={{ color: WHITE_MUTED }}
               >
-                (917) 363-5487
+                {PHONE_DISPLAY}
               </a>
               <div className="mt-4" />
               <a

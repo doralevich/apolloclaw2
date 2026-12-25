@@ -8,6 +8,7 @@ import PageViewTracker from "@/components/GoogleAnalytics";
 import CookieConsent from "@/components/CookieConsent";
 import BookCallTracking from "@/components/BookCallTracking";
 import { OG_IMAGES, ORG_ID, ORG_REF, PERSON_ID, PERSON_REF, CANONICAL_DESCRIPTION, DISAMBIGUATION } from "@/lib/seo";
+import { PHONE_DASHED } from "@/config/contact";
 
 // The GA4 property the site actually reports into.
 //
@@ -128,7 +129,7 @@ const jsonLd = {
       serviceType: "AI Strategy and Implementation",
       // No priceRange: it read as "$$$$" in search results, which says "expensive" and
       // nothing else (the SEO brief's follow-up, Oct 19 2026). Checked again Oct 27 2026.
-      telephone: "+1-917-363-5487",
+      telephone: PHONE_DASHED,
       email: "hello@apolloclaw.ai",
       address: {
         "@type": "PostalAddress",
@@ -159,7 +160,7 @@ const jsonLd = {
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
-        telephone: "+1-917-363-5487",
+        telephone: PHONE_DASHED,
         email: "hello@apolloclaw.ai",
         url: "https://apolloclaw.ai/contact",
       },

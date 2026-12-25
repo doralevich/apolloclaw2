@@ -1,5 +1,6 @@
 "use client";
 import { Phone, Mail, CalendarClock } from "lucide-react";
+import { PHONE_DISPLAY, PHONE_E164 } from "@/config/contact";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 
 export default function GetStartedClient() {
@@ -27,11 +28,11 @@ export default function GetStartedClient() {
 
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="tel:+19173635487"
+              href={`tel:${PHONE_E164}`}
               className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors justify-center"
             >
               <Phone className="w-4 h-4" />
-              (917) 363-5487
+              {PHONE_DISPLAY}
             </a>
             <a
               href="mailto:hello@apolloclaw.ai"
