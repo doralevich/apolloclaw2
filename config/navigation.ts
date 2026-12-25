@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  Briefcase, Building2, Calculator, GraduationCap, Home, Landmark,
-  Phone, Scale, ShieldCheck, ShoppingCart, Stethoscope, TrendingUp, User, UserSearch, Users,
+  Building2, Calculator, GraduationCap, Home,
+  Phone, Scale, ShieldCheck, Stethoscope, TrendingUp, User, UserSearch, Users,
   Wallet,
 } from "lucide-react";
 
@@ -52,11 +52,7 @@ export const INDUSTRIES: NavItem[] = [
   // Real Estate went too. It used to sit in both lists deliberately, which the note on AGENTS
   // still explains; David's call that all the agents belong under Agents settles it the other
   // way. /industries/real-estate is unchanged and is still where the Agents row points.
-  { label: "PE-Backed Portfolio Companies", Icon: Briefcase, to: "/industries/private-equity", description: "Standardized reporting and back-office automation across every portfolio company." },
   { label: "Accounting Firms", Icon: Calculator, to: "/industries/accounting-firms", description: "Client requests, document collection, and close support through every busy season." },
-  { label: "E-commerce", Icon: ShoppingCart, to: "/industries/ecommerce", description: "Order questions, returns, and post-purchase follow-up handled at volume." },
-  { label: "Financial Services", Icon: Landmark, to: "/industries/financial-services", description: "Client onboarding, review prep, and compliance-aware follow-up." },
-  { label: "Professional Services", Icon: Users, to: "/industries/professional-services", description: "Intake, project admin, and client follow-up, so billable people stay billable." },
   { label: "Academics", Icon: GraduationCap, to: "/ai-consulting-education", description: "Admissions, student services, and campus operations without adding headcount." },
   // Moved out of the agent list at David's call. Neither is a product with a site of its own,
   // and neither is a job title anybody hires for the way they hire a CFO - they are functions a

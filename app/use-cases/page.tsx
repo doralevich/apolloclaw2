@@ -39,7 +39,7 @@ const GROUPS: { label: string; keys: string[]; links: { href: string; label: str
       { href: "/industries/personal-injury-law", label: "Personal Injury Law" },
     ],
   },
-  { label: "Professional Services", keys: ["/industries/professional-services"], links: [{ href: "/industries/professional-services", label: "Professional Services" }] },
+  { label: "Professional Services", keys: ["professional-services"], links: [{ href: "/ai-agents/ceo", label: "The CEO Agent" }] },
   { label: "Personal Agent", keys: ["/ai-agents/personal-assistant"], links: [{ href: "/ai-agents/personal-assistant", label: "Personal Agent" }] },
 ];
 

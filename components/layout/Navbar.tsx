@@ -105,7 +105,7 @@ function DesktopDropdown({ group, pathname }: { group: NavGroup; pathname: strin
   // opens the menu. Hover still drives the flyout in both cases - it is the parent .group that
   // owns that, not this element.
   const triggerClass =
-    "relative flex items-center gap-1 whitespace-nowrap pb-1 text-[13.5px] font-bold min-[1400px]:text-[14px] tracking-[0.01em] transition-colors";
+    "relative flex items-center gap-1 whitespace-nowrap pb-1 text-[14px] font-bold tracking-[0.01em] transition-colors";
   const triggerInner = (
     <>
       {group.label}
@@ -144,7 +144,7 @@ function DesktopNavLink({ item, pathname }: { item: NavLink; pathname: string })
   return (
     <Link
       href={item.to}
-      className="relative whitespace-nowrap pb-1 text-[13.5px] font-bold min-[1400px]:text-[14px] tracking-[0.01em] transition-colors"
+      className="relative whitespace-nowrap pb-1 text-[14px] font-bold tracking-[0.01em] transition-colors"
       style={{ color: NAV_INK }}
     >
       {item.label}
@@ -243,12 +243,6 @@ export default function Navbar() {
     },
     {
       kind: "link",
-      label: "Integrations",
-      to: "/integrations",
-      active: (p) => p.startsWith("/integrations"),
-    },
-    {
-      kind: "link",
       label: "Enterprise",
       to: "/enterprise",
       active: (p) => p.startsWith("/enterprise"),
@@ -316,10 +310,8 @@ export default function Navbar() {
               <ApolloClawLogo ink={NAV_INK} height={36} />
             </Link>
 
-            {/* Full row from xl (1280px) up; tablets and small laptops get the menu button. Seven links
-                plus the button only stay inside the margins at 1280 with the tighter gap and type,
-                which relax from 1400px. */}
-            <div className="hidden flex-1 items-center justify-center gap-4 xl:flex min-[1400px]:gap-6">
+            {/* Full row from xl (1280px) up; tablets and small laptops get the menu button. */}
+            <div className="hidden flex-1 items-center justify-center gap-6 xl:flex">
               {navEntries.map((entry) =>
                 entry.kind === "group" ? (
                   <DesktopDropdown key={entry.label} group={entry} pathname={pathname} />

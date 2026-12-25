@@ -30,14 +30,10 @@ const AGENTS: Record<string, string> = {
 
 const INDUSTRIES: Record<string, string> = {
   "accounting-firms": "Accounting Firms",
-  ecommerce: "E-Commerce",
-  "financial-services": "Financial Services",
   insurance: "Insurance",
   "law-firms": "Law Firms",
   "medical-practices": "Medical Practices",
   "personal-injury-law": "Personal Injury Law",
-  "private-equity": "Private Equity",
-  "professional-services": "Professional Services",
   "real-estate": "Real Estate",
 };
 

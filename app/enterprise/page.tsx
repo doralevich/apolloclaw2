@@ -104,7 +104,7 @@ const AUDIENCES: { Icon: LucideIcon; title: string; body: string; to: string }[]
     Icon: Building2,
     title: "PE-Backed Portfolio Companies",
     body: "Consistent reporting and back-office support across every company in the portfolio.",
-    to: "/industries/private-equity",
+    to: "/ai-agents/cfo",
   },
   {
     Icon: GraduationCap,
@@ -116,7 +116,7 @@ const AUDIENCES: { Icon: LucideIcon; title: string; body: string; to: string }[]
     Icon: Users,
     title: "Professional Services Firms",
     body: "Intake, project administration, and client follow-up, so your experts stay focused on clients.",
-    to: "/industries/professional-services",
+    to: "/use-cases#results",
   },
 ];
 

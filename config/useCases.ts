@@ -112,9 +112,8 @@ export const USE_CASES: UseCase[] = [
     related: [
       { label: "The CEO Agent", to: "/ai-agents/ceo" },
       { label: "The Personal Agent", to: "/ai-agents/personal-assistant" },
-      { label: "Professional Services", to: "/industries/professional-services" },
     ],
-    caseStudy: { industry: "/industries/professional-services", sector: "B2B Services" },
+    caseStudy: { industry: "professional-services", sector: "B2B Services" },
   },
   {
     slug: "front-desk",
@@ -287,7 +286,6 @@ export const USE_CASES: UseCase[] = [
     related: [
       { label: "Personal Injury Law", to: "/industries/personal-injury-law" },
       { label: "Law Firms", to: "/industries/law-firms" },
-      { label: "Professional Services", to: "/industries/professional-services" },
     ],
     caseStudy: { industry: "/industries/personal-injury-law", sector: "Personal Injury" },
   },
@@ -357,7 +355,6 @@ export const USE_CASES: UseCase[] = [
     ],
     related: [
       { label: "The CFO Agent", to: "/ai-agents/cfo" },
-      { label: "Financial Services", to: "/industries/financial-services" },
       { label: "Accounting Firms", to: "/industries/accounting-firms" },
     ],
     caseStudy: { industry: "/industries/insurance", sector: "Finance" },
@@ -392,7 +389,6 @@ export const USE_CASES: UseCase[] = [
       "No more awkward chasing by the owner",
     ],
     related: [
-      { label: "Professional Services", to: "/industries/professional-services" },
       { label: "Accounting Firms", to: "/industries/accounting-firms" },
       { label: "The CFO Agent", to: "/ai-agents/cfo" },
     ],
@@ -429,7 +425,6 @@ export const USE_CASES: UseCase[] = [
     related: [
       { label: "Law Firms", to: "/industries/law-firms" },
       { label: "Insurance", to: "/industries/insurance" },
-      { label: "Professional Services", to: "/industries/professional-services" },
     ],
   },
   {
