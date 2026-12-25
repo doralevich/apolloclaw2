@@ -1281,10 +1281,11 @@ home page was about 1,100 words and 19 cards with one large image. It is now und
 
 David asked for a review: no mention of Apollo.io, the redundant sections merged, "Let's Find Out What
 an AI Agent Can Do for Your Business" removed, and the top in the same format as the other pages.
-/company is now the standard hero ("The People Behind Your AI Agent"), the founder, one section on the
-agent, three steps and the FAQ link. The Apollo.io line stays in structured data and /llms.txt, where
+/company is now the standard hero ("The Team Behind Your AI Agent"), the founder, a row of the
+AI agents, three steps and the FAQ link. The Apollo.io line stays in structured data and /llms.txt, where
 only search engines and AI tools read it. Two claims came out because nothing supports them: that this
 kind of agent "first became usable with us", and "30 days of support" (the 30 days are training).
+The page lists only real people, with real names and roles; agents are always labeled as AI.
 
 ## Large robots on the agent pages (Dec 25, 2026)
 
