@@ -7,10 +7,14 @@ import { BuiltForYou } from "@/components/home/BuiltForYou";
 import { Proof } from "@/components/home/Proof";
 import { AgentCards } from "@/components/home/AgentCards";
 import { HomeFaq } from "@/components/home/HomeFaq";
+import { HomeBlog } from "@/components/home/HomeBlog";
 import { HOME_FAQS } from "@/config/faqs";
 import { FinalCta } from "@/components/home/FinalCta";
 import PageDates from "@/components/PageDates";
 import { OG_IMAGES, CANONICAL_DESCRIPTION } from "@/lib/seo";
+
+// The From the Blog section reads Sanity; refresh hourly, like /blog.
+export const revalidate = 3600;
 
 // The day the home page's words last changed (the subline, Oct 25 2026). The WebPage node
 // below carries it as dateModified; app/sitemap.ts carries the same day. No visible line here:
@@ -69,6 +73,7 @@ export default function HomePage() {
       <BuiltForYou />
       <AgentCards />
       <Proof />
+      <HomeBlog />
       <HomeFaq />
       <FinalCta />
     </>

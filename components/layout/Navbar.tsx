@@ -8,7 +8,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import ApolloClawLogo from "@/components/ApolloClawLogo";
 
 // Site IA, current top-level order per David's direct call: Agents · Integrations · Security ·
-// Enterprise · Case Studies · Connect. Case Studies is a plain link to /use-cases; industry pages
+// Enterprise · Custom Software · Case Studies · Blog · Connect. Case Studies is a plain link to /use-cases; industry pages
 // are reached from the footer and Agents. Industries and
 // Agents (which one you're hiring) are two separate triggers, briefly merged into one two-column
 // "Solutions" mega-menu and then split back out as too dense. Company used to be a small
@@ -223,7 +223,8 @@ export default function Navbar() {
   }, [pathname]);
 
   // Top-level order per David's call (Sept 27 2026): Agents, Integrations, Security, Enterprise,
-  // Case Studies, Connect. Company lives in the footer. Pricing joined before Connect once the
+  // Case Studies, Connect. Custom Software (after Enterprise) and Blog (after Case Studies) joined
+  // on Dec 25 2026. Company lives in the footer. Pricing joined before Connect once the
   // plans were priced in public (David, Oct 4 2026).
   const navEntries: NavEntry[] = [
     {
@@ -259,12 +260,26 @@ export default function Navbar() {
       active: (p) => p.startsWith("/enterprise"),
     },
     {
+      // Custom software we build for clients: case management, billing, CRM (David, Dec 25 2026).
+      kind: "link",
+      label: "Custom Software",
+      to: "/custom-software",
+      active: (p) => p.startsWith("/custom-software"),
+    },
+    {
       // Was the "Use Cases" dropdown (David, Sept 27 2026): now a plain link to /use-cases, the
       // client results grouped by industry. The individual task pages stay live and in the sitemap.
       kind: "link",
       label: "Case Studies",
       to: "/use-cases",
       active: (p) => p.startsWith("/use-cases"),
+    },
+    {
+      // Back in the top nav (David, Dec 25 2026); it had been footer only.
+      kind: "link",
+      label: "Blog",
+      to: "/blog",
+      active: (p) => p.startsWith("/blog"),
     },
     // "Pricing" came off the nav on Oct 26 2026 (David: hide the pricing page for now). The
     // /pricing route redirects to /contact until it returns; see next.config.ts.
