@@ -27,7 +27,7 @@ export const PAGE_DATES: Record<string, PageDate> = {
   "/ai-agents": { name: "AI Agents", modified: "2026-12-25", ownNode: true },
   "/ai-consulting-long-island": { name: "AI Consulting for Long Island Businesses", modified: "2026-12-25", ownNode: true },
   "/blog/what-three-law-firms-got-back": { name: "What Three Law Firms Got Back", modified: "2026-12-22", ownNode: true },
-  "/company": { name: "About Apollo Claw", modified: "2026-12-25", ownNode: true },
+  "/company": { name: "About Apollo Claw", modified: "2026-12-26", ownNode: true },
   "/compare/ai-agent-vs-chatbot": { name: "AI Agent vs Chatbot", modified: "2026-12-25", ownNode: true },
   "/compare/ai-consultant-vs-in-house": { name: "AI Consultant vs Building In House", modified: "2026-12-25", ownNode: true },
   "/compare/harvey-alternative-for-law-firms": { name: "Harvey Alternative for Small Law Firms", modified: "2026-12-25", ownNode: true },
