@@ -102,7 +102,7 @@ export interface SeoLandingData {
     title: string;
     titleAccent?: string;
     accentFirst?: boolean;
-    description?: string;
+    description?: React.ReactNode;
     cta?: { label: string; href: string };
   };
   /** Rendered straight under the hero, on the first section's ground: the place for a page's

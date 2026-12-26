@@ -1477,3 +1477,15 @@ Added the same day (#499): the custom software price FAQ, "How it is sold" on th
 comparisons, the pricing line in the /contact description and a few cost phrases in copy are gone too.
 Two posts, "AI vs. Hiring: The Real Cost Comparison" and "AI Automation ROI: Real Numbers", redirect
 through BLOG_MERGES (lib/blog-triage.ts); their Sanity source stays. /terms keeps its billing section.
+
+## The Long Island page answers automation searches (Dec 26, 2026)
+
+/ai-consulting-long-island got about 394 impressions and 1 click at position 15, on searches for implementation,
+automation, "business audit", phone answering and appointment booking.
+
+- Title and description now say automation and implementation, and drop "on your own hardware" (Dec 22 rule).
+- One new section under the hero, built from the existing link cards. No new FAQ block (Dec 25 rule).
+- There is no audit product. "AI business audit" is answered with discovery: we map your workflows.
+- Phone answering and booking say only what /ai-agents/receptionist says.
+- The New York and contact pages link to it from their existing "Long Island" wording.
+- The chatbot comparison says "environment reserved for you", not "hardware".

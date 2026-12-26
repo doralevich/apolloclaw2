@@ -8,7 +8,7 @@ interface PageHeroProps {
   title: string;
   titleAccent?: string;
   accentFirst?: boolean;
-  description?: string;
+  description?: React.ReactNode;
   cta?: { label: string; href: string };
 }
 
