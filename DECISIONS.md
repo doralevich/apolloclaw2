@@ -1227,6 +1227,20 @@ The copy half of the AEO brief (sections 3 and 4), on top of part 1.
 - No personal data in event parameters. Events use the existing gtag shim and Consent Mode, so
   visitors who have not accepted send cookieless pings only, as page views already do.
 
+## ChatGPT Ads pixel (Dec 26, 2026)
+
+David's tag, for ads in ChatGPT, counting `appointment_scheduled`. Rules live in `lib/openai-pixel.ts`.
+
+- **It counts bookings, not clicks.** Booking happens on cal.com, so cal.com sends the booker to
+  `/call-booked?from=cal`, which drops their name and email and forwards to `/call-booked/thanks`, where the
+  event fires. Until "Redirect on booking" is set in the cal.com event type, nothing is counted.
+- **Nothing loads before Accept.** The banner names ads now, and anyone who accepted analytics before today is
+  asked once more. /cookies and /privacy used to promise no advertising cookies; both describe the pixel.
+- **Automatic advanced matching was on for this pixel.** It collects emails and phone numbers from forms.
+  The CSP blocks the settings file that enables it, on purpose. Allowing it means rewriting both policies.
+- `debug: true` from Ads Manager's snippet is not shipped. `?pixel_debug=1` turns logging on, on any host;
+  previews are otherwise silent so tests never count as conversions.
+
 ## Answer-engine pass on the New York and legal pages (Dec 22, 2026)
 
 David's request: the New York City, law firms, personal injury, family law and estate planning

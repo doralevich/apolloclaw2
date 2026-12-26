@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { ADS_CONSENT_KEY, CONSENT_EVENT } from "@/lib/openai-pixel";
 import { NAVY, PAPER, PAPER_MUTED, RED } from "@/components/home/ui";
 
 const STORAGE_KEY = "ac-cookie-consent";
@@ -17,7 +18,11 @@ function subscribe(onChange: () => void) {
 
 function readStored(): string | null {
   try {
-    return localStorage.getItem(STORAGE_KEY);
+    const choice = localStorage.getItem(STORAGE_KEY);
+    // An Accept from before the ChatGPT Ads pixel covered analytics only, so ask again once. A
+    // Decline stands for both.
+    if (choice === "accepted" && !localStorage.getItem(ADS_CONSENT_KEY)) return null;
+    return choice;
   } catch {
     // Private mode / storage disabled: treat as undecided rather than crashing.
     return null;
@@ -28,7 +33,8 @@ function readStored(): string | null {
 // (which means "hydrated, and this visitor has not chosen yet").
 const UNKNOWN = "unknown";
 
-// Cookie banner gating Google Analytics.
+// Cookie banner gating Google Analytics and the ChatGPT Ads pixel. The pixel is not downloaded at all
+// until Accept (lib/openai-pixel.ts); what follows is about Analytics.
 //
 // The actual gating is Google Consent Mode v2, set up in app/layout.tsx: analytics_storage
 // defaults to 'denied', so GA writes no cookie or identifier until this banner grants it.
@@ -45,13 +51,14 @@ export default function CookieConsent() {
   function decide(value: "accepted" | "declined") {
     try {
       localStorage.setItem(STORAGE_KEY, value);
+      localStorage.setItem(ADS_CONSENT_KEY, value);
     } catch {
       // Nothing to persist to; the consent update below still applies for this page view.
     }
-    if (value === "accepted" && typeof window !== "undefined") {
-      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
-      w.gtag?.("consent", "update", { analytics_storage: "granted" });
-    }
+    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+    // "denied" matters for someone who once accepted analytics and declines when asked again.
+    w.gtag?.("consent", "update", { analytics_storage: value === "accepted" ? "granted" : "denied" });
+    window.dispatchEvent(new Event(CONSENT_EVENT));
     setJustDecided(value);
   }
 
@@ -73,8 +80,8 @@ export default function CookieConsent() {
         }}
       >
         <p className="flex-1 text-[13px] leading-[1.6]" style={{ color: PAPER_MUTED }}>
-          We use cookies to understand how the site is used. Analytics stay off until you
-          accept. Cookies needed to keep you signed in are always on.{" "}
+          We use cookies to understand how the site is used and whether our ads work. Both stay off
+          until you accept. Cookies needed to keep you signed in are always on.{" "}
           <Link href="/cookies" className="underline" style={{ color: PAPER }}>
             Cookie Policy
           </Link>{" "}

@@ -33,7 +33,8 @@ const SECTIONS: LegalSection[] = [
         head: ["Cookie", "Purpose"],
         rows: [
           ["Authentication session (set by Supabase)", "Keeps you signed in to the dashboard as you move between pages. Set only if you log in. Cleared when you sign out."],
-          ["ac-cookie-consent (browser local storage)", "Remembers whether you accepted or declined analytics, so we stop asking. Strictly speaking this is local storage rather than a cookie, but it is listed here because it works the same way from your point of view."],
+          ["ac-cookie-consent (browser local storage)", "Remembers whether you accepted or declined, so we stop asking. Strictly speaking this is local storage rather than a cookie, but it is listed here because it works the same way from your point of view."],
+          ["ac-ads-consent (browser local storage)", "Remembers the same choice for advertising measurement, described below."],
         ],
       },
     ],
@@ -72,14 +73,35 @@ const SECTIONS: LegalSection[] = [
     ],
   },
   {
+    heading: "Advertising measurement, only with your consent",
+    blocks: [
+      {
+        kind: "prose",
+        text: "We advertise in ChatGPT, and use OpenAI's measurement pixel to learn whether an ad led to a booked call. Nothing from OpenAI is loaded until you press Accept. If your browser sends a Global Privacy Control signal, it stays off even then. If you press Accept, the following are set.",
+      },
+      {
+        kind: "table",
+        head: ["Cookie", "Purpose"],
+        rows: [
+          ["__oppref", "Set only if you arrived from one of our ads in ChatGPT. Holds the reference to that ad click. Expires after 30 days."],
+          ["__obref", "A random reference for your browser on this site, used to match a booked call to an ad. Expires after one year."],
+        ],
+      },
+      {
+        kind: "prose",
+        text: "While it is on, OpenAI receives those references, the address of each page that loads, and your browser and device type and IP address. If you book a call, it is also told that a call was booked and when, and we mark that record as opted out of ad personalization. We do not send it your name, email, phone number or anything you type.",
+      },
+    ],
+  },
+  {
     heading: "What we do not use",
     blocks: [
       {
         kind: "bullets",
         items: [
-          "No advertising or retargeting cookies.",
+          "No retargeting cookies, and no advertising cookies of any kind unless you accept.",
           "No social media tracking pixels.",
-          "No cross-site tracking, and we do not sell or share your data for advertising.",
+          "No selling of your data, and no advertising profiles.",
         ],
       },
     ],
