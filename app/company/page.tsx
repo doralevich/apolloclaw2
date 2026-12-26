@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageDates from "@/components/PageDates";
 import PageHero from "@/components/PageHero";
-import { Proof } from "@/components/home/Proof";
 import { BodyLarge, H2, RED, Section, SoftLink, TAN, TAN_INK, TAN_INK_MUTED } from "@/components/home/ui";
 import { SCHEDULE_CONSULT_CTA, SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 import { pageDate } from "@/lib/page-dates";
@@ -60,7 +59,7 @@ const PANELS = [
   },
 ];
 
-// The company: who does the work, what it stands for, what clients got back, where it is and who it is
+// The company: who does the work, what it stands for, where it is and who it is
 // hiring. "How We Work" and the FAQ link came off (David, Dec 25 2026).
 export default function CompanyPage() {
   return (
@@ -144,8 +143,6 @@ export default function CompanyPage() {
           ))}
         </ul>
       </Section>
-
-      <Proof />
 
       <Section bg="#FFFFFF">
         <div className="grid gap-6 md:grid-cols-2">

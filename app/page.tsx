@@ -2,7 +2,6 @@ import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { SeeItWork } from "@/components/home/SeeItWork";
-import { Proof } from "@/components/home/Proof";
 import { AgentCards } from "@/components/home/AgentCards";
 import { HomeBlog } from "@/components/home/HomeBlog";
 import { FinalCta } from "@/components/home/FinalCta";
@@ -42,11 +41,11 @@ export const metadata: Metadata = {
   twitter: { title: TITLE, description: DESCRIPTION },
 };
 
-// Five sections and a close (visual rebuild, Dec 2026, David: "too much content, not enough
-// imagery"): Hero, the Donna demo, the agents, the results, the blog, the call to action. The hero and
+// Four sections and a close (visual rebuild, Dec 2026, David: "too much content, not enough
+// imagery"): Hero, the Donna demo, the agents, the blog, the call to action. The hero and
 // the agent cards are the ones from before that rebuild, back at David's request (Dec 25 2026). What
 // came off lives on its own page: the questions (and their FAQPage markup) on /faq, the four
-// stories on /use-cases. Backgrounds: navy, white, cream, navy, white, red. The sitewide PreFooter is skipped here (RootShell) because FinalCta closes the page.
+// stories on /use-cases. The three results came off too (David, Dec 26 2026). Backgrounds: navy, white, cream, white, red. The sitewide PreFooter is skipped here (RootShell) because FinalCta closes the page.
 export default function HomePage() {
   return (
     <>
@@ -54,7 +53,6 @@ export default function HomePage() {
       <Hero />
       <SeeItWork />
       <AgentCards />
-      <Proof />
       <HomeBlog />
       <FinalCta />
     </>
