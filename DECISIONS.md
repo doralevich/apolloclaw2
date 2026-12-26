@@ -1413,6 +1413,11 @@ call setup included. This replaces the wording set on Oct 19, 2026. Two places s
 online plans, because they state what a buyer is charged: /terms and the checkout step of the
 onboarding form. Changing those is David's call.
 
+## The results section is gone (Dec 26, 2026)
+
+David: "take this out 10 to 20 Hours a Week, Back in Your Hands. That whole section." The three client figures
+came off the home page and /company, and components/home/Proof.tsx with them. The stories stay on /use-cases.
+
 ## Notes from Dave O (Dec 25, 2026)
 
 David: "a history of all of the newsletters we've ever done." /notes lists all 30 issues of The Weekly Claw,
