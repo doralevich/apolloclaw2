@@ -1371,6 +1371,12 @@ real employee, contractor or partner can take one of the spots.
 **The team is off again** (Dec 26, David: "the company page looks horrible with the agents. Put me back on
 top"). David alone, large photo beside the bio, right under the hero. No agents on this page again.
 
+**Fuller, with a road from 1999 to today** (Dec 26, David: remove "What We Stand For", "more extensive page
+content", "a timeline from 1999 to current", "more of a roadmap than a straight line"). The page is now David's
+story, the winding road (`components/company/Roadmap.tsx`), What We Build, Who We Serve, headquarters and
+careers. Every stop on the road is real and sourced in that file; milestones are never invented, since clients
+can check them. The heading says "Nearly Thirty Years" because the road beside it starts in 1999.
+
 ## Large robots on the agent pages (Dec 25, 2026)
 
 After the home page went out, the same large robots went onto every page with the shared agent hero
