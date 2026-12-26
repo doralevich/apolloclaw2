@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
 
@@ -60,6 +61,7 @@ const SECTIONS: LegalSection[] = [
           "To send you the Weekly Claw newsletter, if you subscribed. Every edition contains an unsubscribe link.",
           "To keep our own records of the engagement in our CRM.",
           "To understand which pages are useful and improve the site, where you have accepted analytics cookies.",
+          "To measure whether ChatGPT ads lead to enquiries or booking clicks, only after you press Accept, using the OpenAI advertising pixel.",
           "To meet legal, tax, and accounting obligations.",
         ],
       },
@@ -74,7 +76,7 @@ const SECTIONS: LegalSection[] = [
     blocks: [
       {
         kind: "prose",
-        text: "We share personal information only with service providers that help us operate, each of which processes it on our instructions. We do not sell personal information or share it for cross-context behavioral advertising.",
+        text: "We share personal information with service providers that help us operate, each of which processes it on our instructions, and, only after you press Accept, with OpenAI through its advertising pixel. We do not sell personal information.",
       },
       {
         kind: "table",
@@ -86,6 +88,7 @@ const SECTIONS: LegalSection[] = [
           ["xCloud (Elastic Email relay)", "Transactional email, including confirmations and the PDF summary of your intake form"],
           ["Anthropic", "Processing messages you send to the site assistant so it can reply"],
           ["Google Analytics", "Aggregate site usage measurement, only after you accept analytics cookies"],
+          ["OpenAI (advertising pixel)", "Measuring whether ChatGPT ads lead to enquiries or booking clicks, only after you press Accept"],
           ["Sanity", "Hosting our blog content"],
           ["Vercel", "Website hosting and server logs"],
           ["Telegram", "An internal alert to our team that a form was submitted"],
@@ -130,7 +133,7 @@ const SECTIONS: LegalSection[] = [
       },
       {
         kind: "prose",
-        text: "To exercise any of them, email hello@apolloclaw.ai. We will respond within the timeframe the applicable law requires, and we may need to verify your identity first. Deletion and data export are available on request. You can withdraw analytics consent at any time by clearing this site's cookies and data in your browser, which brings the cookie banner back.",
+        text: "To exercise any of them, email hello@apolloclaw.ai. We will respond within the timeframe the applicable law requires, and we may need to verify your identity first. Deletion and data export are available on request. You can withdraw analytics and advertising measurement consent at any time by clearing this site's cookies and data in your browser, which brings the cookie banner back.",
       },
     ],
   },
@@ -162,6 +165,7 @@ export default function PrivacyPage() {
       titleAccent="Policy"
       description="What we collect, why we collect it, who processes it, and how to get it deleted."
       effective={EFFECTIVE}
+      updated={pageDate("/privacy")}
       url="https://apolloclaw.ai/privacy"
       sections={SECTIONS}
     />

@@ -9,6 +9,7 @@ import CookieConsent from "@/components/CookieConsent";
 import BookCallTracking from "@/components/BookCallTracking";
 import { OG_IMAGES, ORG_ID, ORG_REF, PERSON_ID, PERSON_REF, CANONICAL_DESCRIPTION, DISAMBIGUATION } from "@/lib/seo";
 import { PHONE_DASHED } from "@/config/contact";
+import { OPENAI_PIXEL_SNIPPET } from "@/lib/openai-pixel";
 
 // The GA4 property the site actually reports into.
 //
@@ -289,6 +290,8 @@ export default function RootLayout({
           gtag('js', new Date());
           gtag('config', '${GA_MEASUREMENT_ID}');
         `}</Script>
+        {/* ChatGPT Ads pixel. Skips private routes and follows the same cookie banner choice. */}
+        <Script id="openai-pixel" strategy="afterInteractive">{OPENAI_PIXEL_SNIPPET}</Script>
         <PageViewTracker />
         <BookCallTracking />
         {/* CHAT_API_TOKEN travels from here to Donna, in both places she renders. Read in one

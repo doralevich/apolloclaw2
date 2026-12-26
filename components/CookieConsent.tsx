@@ -28,7 +28,7 @@ function readStored(): string | null {
 // (which means "hydrated, and this visitor has not chosen yet").
 const UNKNOWN = "unknown";
 
-// Cookie banner gating Google Analytics.
+// Cookie banner gating Google Analytics and the OpenAI ad pixel (lib/openai-pixel.ts).
 //
 // The actual gating is Google Consent Mode v2, set up in app/layout.tsx: analytics_storage
 // defaults to 'denied', so GA writes no cookie or identifier until this banner grants it.
@@ -48,10 +48,14 @@ export default function CookieConsent() {
     } catch {
       // Nothing to persist to; the consent update below still applies for this page view.
     }
-    if (value === "accepted" && typeof window !== "undefined") {
-      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+    const w = window as unknown as {
+      gtag?: (...args: unknown[]) => void;
+      oaiq?: (...args: unknown[]) => void;
+    };
+    if (value === "accepted") {
       w.gtag?.("consent", "update", { analytics_storage: "granted" });
     }
+    w.oaiq?.("consent", value === "accepted");
     setJustDecided(value);
   }
 
@@ -74,7 +78,9 @@ export default function CookieConsent() {
       >
         <p className="flex-1 text-[13px] leading-[1.6]" style={{ color: PAPER_MUTED }}>
           We use cookies to understand how the site is used. Analytics stay off until you
-          accept. Cookies needed to keep you signed in are always on.{" "}
+          accept. Only after you accept, we also use the OpenAI advertising pixel to measure
+          whether ChatGPT ads lead to enquiries or booking clicks. Cookies needed to keep you
+          signed in are always on.{" "}
           <Link href="/cookies" className="underline" style={{ color: PAPER }}>
             Cookie Policy
           </Link>{" "}

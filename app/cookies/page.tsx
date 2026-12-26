@@ -17,7 +17,7 @@ const SECTIONS: LegalSection[] = [
     blocks: [
       {
         kind: "prose",
-        text: "A cookie is a small file a site stores in your browser. We use very few. This page lists all of them, split into the ones the site cannot work without and the ones you choose.",
+        text: "A cookie is a small file a site stores in your browser. We use very few. This page describes them, split into the ones the site cannot work without and the ones you choose.",
       },
     ],
   },
@@ -33,7 +33,7 @@ const SECTIONS: LegalSection[] = [
         head: ["Cookie", "Purpose"],
         rows: [
           ["Authentication session (set by Supabase)", "Keeps you signed in to the dashboard as you move between pages. Set only if you log in. Cleared when you sign out."],
-          ["ac-cookie-consent (browser local storage)", "Remembers whether you accepted or declined analytics, so we stop asking. Strictly speaking this is local storage rather than a cookie, but it is listed here because it works the same way from your point of view."],
+          ["ac-cookie-consent (browser local storage)", "Remembers whether you accepted or declined analytics and advertising measurement, so we stop asking. Strictly speaking this is local storage rather than a cookie, but it is listed here because it works the same way from your point of view."],
         ],
       },
     ],
@@ -72,14 +72,30 @@ const SECTIONS: LegalSection[] = [
     ],
   },
   {
+    heading: "Advertising measurement, only with your consent",
+    blocks: [
+      {
+        kind: "prose",
+        text: "Only after you press Accept, we use the OpenAI advertising pixel to measure whether ChatGPT ads lead to enquiries or booking clicks. The pixel's script loads on public pages before you choose. Until you accept, or if you decline, consent is switched off: OpenAI receives a technical notice that consent is off, but no visit or enquiry events. It is not loaded on sign-in, dashboard or onboarding pages.",
+      },
+      {
+        kind: "table",
+        head: ["Cookie", "Purpose"],
+        rows: [
+          ["__oaiq_consent", "Set by the OpenAI pixel to remember whether measurement is allowed. Can be set before you choose."],
+          ["__obref", "Set by the OpenAI pixel after you accept, used in measuring ad results."],
+        ],
+      },
+    ],
+  },
+  {
     heading: "What we do not use",
     blocks: [
       {
         kind: "bullets",
         items: [
-          "No advertising or retargeting cookies.",
           "No social media tracking pixels.",
-          "No cross-site tracking, and we do not sell or share your data for advertising.",
+          "We do not sell your data.",
         ],
       },
     ],
@@ -114,7 +130,7 @@ export default function CookiePolicyPage() {
       label="Legal"
       title="Cookie"
       titleAccent="Policy"
-      description="Every cookie this site sets, which ones you control, and how to change your mind."
+      description="The cookies this site uses, which ones you control, and how to change your mind."
       effective={EFFECTIVE}
       updated={pageDate("/cookies")}
       url="https://apolloclaw.ai/cookies"
