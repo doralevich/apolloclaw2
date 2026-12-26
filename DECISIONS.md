@@ -1242,6 +1242,14 @@ short FAQ with matching FAQPage markup.
   every engagement is scoped.
 - All new copy is approved by David before merge.
 
+## Blog images carry the title (Dec 26, 2026)
+
+David: "use the blog post images for the image header ... and then a pre-text, now there are duplicate titles."
+Each featured image has its post's title printed on it, so the image IS the heading, on the post, on
+/blog and in the home page row (`components/blog/PostImage.tsx`, alt text = title). Then the pre-text: the
+summary, or the excerpt when the article does not already open with it. Posts with no image, or a square one
+with no title on it, keep a written heading. An image without its title on it should not be uploaded wide.
+
 ## Custom Software page, Blog back in the nav and on the home page (Dec 25, 2026)
 
 - **/custom-software** (David): software we build for clients, starting with law firms' case

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PortableText, toPlainText } from "@portabletext/react";
 import { sanityClient } from "@/lib/sanity";
 import { POST_BY_SLUG_QUERY, ALL_POST_SLUGS_QUERY, POSTS_QUERY } from "@/lib/sanity-queries";
-import { PostImage } from "@/components/blog/PostImage";
+import { PostImage, titleCard } from "@/components/blog/PostImage";
 import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Button } from "@/components/ui/button";
 import { isBlogMerged, isBlogNoindex } from "@/lib/blog-triage";
@@ -221,7 +221,7 @@ export default async function BlogPostPage({
   const excerpt: string = typeof post.excerpt === "string" ? post.excerpt.trim() : "";
   const opening = Array.isArray(post.body) ? toPlainText(post.body.slice(0, 3)).trim() : "";
   const intro = summary || (post.body && !opening.startsWith(excerpt.replace(/[.\u2026\s]+$/, "").slice(0, 60)) ? excerpt : "");
-  const headerImage: string | undefined = post.featuredImage?.asset?.url;
+  const headerImage = titleCard(post.featuredImage?.asset?.url);
 
   // BlogPosting structured data. Posts carried no schema at all, so Google had no author, no
   // dates and no image to show. dateModified falls back to publishedAt when Sanity gives us
@@ -277,8 +277,8 @@ export default async function BlogPostPage({
       {/* The post's own image is the header, and the title is printed on it (PostImage). */}
       {headerImage && (
         <div style={{ background: "#0B0F1A" }}>
-          <h1 className="container mx-auto max-w-5xl md:px-8">
-            <PostImage url={headerImage} title={post.title} width={960} eager />
+          <h1 className="mx-auto max-w-[800px]">
+            <PostImage url={headerImage} title={post.title} width={800} eager />
           </h1>
         </div>
       )}
