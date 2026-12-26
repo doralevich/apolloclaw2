@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SeoLanding, { type SeoLandingData } from "@/components/SeoLanding";
 import { OG_IMAGES, ORG_REF, breadcrumbJsonLd } from "@/lib/seo";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
@@ -53,8 +54,12 @@ const data: SeoLandingData = {
     label: "Manhattan · Brooklyn · Queens",
     title: "AI Consulting for New York City",
     titleAccent: "Businesses",
-    description:
-      "Apollo Claw provides AI consulting for New York City businesses. We build private AI agents, connect them to the tools you use, train your team and support you after launch. We are based in Roslyn Heights on Long Island and serve Manhattan, Brooklyn, Queens and the tri-state area.",
+    description: (
+      <>
+        Apollo Claw provides AI consulting for New York City businesses. We build private AI agents, connect them to the tools you use, train your team and support you after launch. We are based in Roslyn Heights on{" "}
+        <Link href="/ai-consulting-long-island" className="underline">Long Island</Link> and serve Manhattan, Brooklyn, Queens and the tri-state area.
+      </>
+    ),
     cta: { label: "Book a Discovery Call", href: SCHEDULE_CONSULT_URL },
   },
   sections: [

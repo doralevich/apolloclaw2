@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { Phone, Mail, MapPin, Send } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_E164 } from "@/config/contact";
 import { Button } from "@/components/ui/button";
@@ -243,7 +244,7 @@ export default function ContactClient() {
                     </div>
                     <div>
                       <p className="font-body text-sm font-medium text-foreground">HQ: Roslyn Heights, NY</p>
-                      <p className="font-body text-xs text-muted-foreground">Serving New York City, Long Island and businesses across the United States</p>
+                      <p className="font-body text-xs text-muted-foreground">Serving New York City, <Link href="/ai-consulting-long-island" className="underline">Long Island</Link> and businesses across the United States</p>
                     </div>
                   </div>
                 </div>

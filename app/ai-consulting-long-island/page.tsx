@@ -10,17 +10,17 @@ import FaqLink from "@/components/FaqLink";
 const UPDATED = pageDate("/ai-consulting-long-island");
 
 export const metadata: Metadata = {
-  // The SEO brief's copy (Donna, Oct 9 2026). This page is the canonical target for the
+  // Title and description rewritten for automation and implementation searches (Dec 26 2026). This page is the canonical target for the
   // Long Island query; the blog post that competed with it gets a different intent in Sanity.
-  title: { absolute: "AI Consulting for Long Island Businesses | Apollo Claw" },
+  title: { absolute: "AI Consulting & Automation for Long Island | Apollo Claw" },
   description:
-    "Long Island AI consulting for owner-led businesses. We set up a private AI agent on your own hardware, train your team and support you after launch.",
+    "AI consulting, automation and implementation for Nassau and Suffolk businesses. We build private AI agents, train your team and support you after launch.",
   alternates: { canonical: "https://apolloclaw.ai/ai-consulting-long-island" },
   openGraph: {
     images: OG_IMAGES,
-    title: "AI Consulting for Long Island Businesses | Apollo Claw",
+    title: "AI Consulting & Automation for Long Island | Apollo Claw",
     description:
-      "Long Island AI consulting for owner-led businesses. We set up a private AI agent on your own hardware, train your team and support you after launch.",
+      "AI consulting, automation and implementation for Nassau and Suffolk businesses. We build private AI agents, train your team and support you after launch.",
     url: "https://apolloclaw.ai/ai-consulting-long-island",
     type: "website",
   },
@@ -38,9 +38,9 @@ const jsonLd = {
       "@type": "Service",
       "@id": "https://apolloclaw.ai/ai-consulting-long-island#service",
       name: "AI Consulting for Long Island Businesses",
-      serviceType: "AI Consulting and Implementation",
+      serviceType: "AI Consulting, Automation and Implementation",
       description:
-        "AI consulting for Long Island businesses. We install custom AI agents into local companies across Nassau and Suffolk counties.",
+        "AI consulting, automation and implementation for businesses in Nassau and Suffolk counties. We build private AI agents, train your team and support you after launch.",
       url: "https://apolloclaw.ai/ai-consulting-long-island",
       areaServed: [
         { "@type": "AdministrativeArea", name: "Nassau County, NY" },
@@ -69,12 +69,29 @@ const data: SeoLandingData = {
     <PageDates
       url="https://apolloclaw.ai/ai-consulting-long-island"
       name="AI Consulting for Long Island Businesses"
-      description="Long Island AI consulting for owner-led businesses: a private AI agent set up, your team trained and supported after launch."
+      description="AI consulting, automation and implementation for Nassau and Suffolk businesses: private AI agents, team training and support after launch."
       dateModified={UPDATED}
       byline
     />
   ),
   sections: [
+    // Answers the automation, implementation, audit, phone and booking searches up front (Dec 26 2026).
+    // Phone and booking claims are only what /ai-agents/receptionist says. There is no audit product:
+    // discovery is the honest answer to that search.
+    {
+      type: "links",
+      kicker: "Automation",
+      heading: "AI Automation and Implementation on",
+      headingAccent: "Long Island",
+      intro:
+        "For a Nassau or Suffolk business, AI automation means an agent takes on repeat work, like drafting replies, preparing meetings and chasing invoices. Implementation means we build it, connect it to the tools you use and train your team. Looking for an AI business audit? We start with discovery. We map your workflows and find where an agent helps most.",
+      links: [
+        { label: "AI Phone Answering and Appointment Booking", desc: "The Receptionist Agent answers calls and routes what needs a person. It books and reschedules appointments against your live calendar, including after hours.", href: "/ai-agents/receptionist" },
+        { label: "AI Agents", desc: "See the agents we build, from the CEO and CFO Agents to sales and recruiting.", href: "/ai-agents" },
+        { label: "AI Agents for Business", desc: "A plain-English guide to what an agent is, who it is for and how it gets to work.", href: "/ai-agent-for-business" },
+        { label: "Talk to Us", desc: "Tell us where your week goes. Our office is in Roslyn Heights, NY.", href: "/contact" },
+      ],
+    },
     {
       type: "columns",
       kicker: "Why Now",

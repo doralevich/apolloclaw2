@@ -126,7 +126,7 @@ const data: SeoLandingData = {
       items: [
         { title: "Your Inbox Is the Bottleneck", desc: "Replies wait days because drafting them takes focus you are out of at 6 pm. An agent drafts them in your voice for a morning approval." },
         { title: "Follow-Ups Slip", desc: "Lost deals, late invoices and stalled matters come down to a nudge nobody sent. An agent tracks every open thread and sends it on schedule." },
-        { title: "The Work Touches Private Data", desc: "Client files, patient records, financials. An agent runs on hardware reserved for you, with rules you can read and approval before anything leaves." },
+        { title: "The Work Touches Private Data", desc: "Client files, patient records, financials. An agent runs in an environment reserved for you, with rules you can read and approval before anything leaves." },
         { title: "You Want It to Grow", desc: "Inbox triage this month, deadline tracking next month, billing prompts after that. An agent takes on a second job; a chatbot stays a chatbot." },
       ],
     },
