@@ -76,7 +76,7 @@ const SECTIONS: LegalSection[] = [
     blocks: [
       {
         kind: "prose",
-        text: "Only after you press Accept, we use the OpenAI advertising pixel to measure whether ChatGPT ads lead to enquiries or booking clicks. The pixel's script loads on public pages before you choose. Until you accept, or if you decline, consent is switched off: OpenAI receives a technical notice that consent is off, but no visit or enquiry events. It is not loaded on sign-in, dashboard or onboarding pages. The pixel can also detect contact details you enter in our forms, such as your email address, convert them in your browser into a one-way code (a SHA-256 hash) and include that code with these events.",
+        text: "Only after you press Accept, we use the OpenAI advertising pixel to measure whether ChatGPT ads lead to enquiries, booking clicks or booked calls. The pixel's script loads on public pages before you choose. Until you accept, or if you decline, consent is switched off: OpenAI receives a technical notice that consent is off, but no visit or enquiry events. It is not loaded on sign-in, dashboard or onboarding pages. The pixel can also detect contact details you enter in our forms, such as your email address, convert them in your browser into a one-way code (a SHA-256 hash) and include that code with these events.",
       },
       {
         kind: "table",

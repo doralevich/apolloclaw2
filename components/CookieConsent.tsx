@@ -79,7 +79,7 @@ export default function CookieConsent() {
         <p className="flex-1 text-[13px] leading-[1.6]" style={{ color: PAPER_MUTED }}>
           We use cookies to understand how the site is used. Analytics stay off until you
           accept. Only after you accept, we also use the OpenAI advertising pixel to measure
-          whether ChatGPT ads lead to enquiries or booking clicks. Cookies needed to keep you
+          whether ChatGPT ads lead to enquiries, booking clicks or booked calls. Cookies needed to keep you
           signed in are always on.{" "}
           <Link href="/cookies" className="underline" style={{ color: PAPER }}>
             Cookie Policy

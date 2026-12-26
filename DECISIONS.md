@@ -1227,6 +1227,16 @@ The copy half of the AEO brief (sections 3 and 4), on top of part 1.
 - No personal data in event parameters. Events use the existing gtag shim and Consent Mode, so
   visitors who have not accepted send cookieless pings only, as page views already do.
 
+## ChatGPT Ads: booked calls (Dec 26, 2026)
+
+The pixel, consent handling and policy wording came in with #519 (`lib/openai-pixel.ts`), which sends
+`book_call_click` and `lead_created`. This adds `appointment_scheduled`, the event David set up.
+
+- **It counts bookings, not clicks.** Booking happens on cal.com, so cal.com sends the booker to
+  `/call-booked?from=cal`, which drops their name and email and forwards to `/call-booked/thanks`, where the
+  event fires once. Until "Redirect on booking" is set in the cal.com event type, no booking is counted.
+- Automatic advanced matching stays available, as #519 discloses on /cookies and /privacy.
+
 ## Answer-engine pass on the New York and legal pages (Dec 22, 2026)
 
 David's request: the New York City, law firms, personal injury, family law and estate planning
