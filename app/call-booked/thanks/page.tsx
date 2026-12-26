@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CallBookedConversion from "@/components/CallBookedConversion";
 import PageHero from "@/components/PageHero";
 import { H2, Section, SoftLink } from "@/components/home/ui";
 
@@ -9,10 +10,11 @@ export const metadata: Metadata = {
 };
 
 // Reached only from cal.com after a booking (app/call-booked/route.ts). The ChatGPT Ads conversion fires
-// here (components/OpenAIPixel.tsx).
+// here (components/CallBookedConversion.tsx).
 export default function CallBookedPage() {
   return (
     <>
+      <CallBookedConversion />
       <PageHero
         title="Your Call Is"
         titleAccent="Booked"

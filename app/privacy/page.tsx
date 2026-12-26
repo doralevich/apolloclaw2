@@ -1,3 +1,4 @@
+import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
 
@@ -38,8 +39,7 @@ const SECTIONS: LegalSection[] = [
           "Account information. If you create an account, we store your email address and an authentication session. Passwords are handled by our authentication provider and are never visible to us.",
           "Billing information. If you purchase an agent, our payment processor collects and stores your card details. We never see or store full card numbers.",
           "Messages you send us. Anything you type into the site assistant, plus email and phone correspondence.",
-          "Usage data. If you accept cookies, we collect pages viewed, approximate location derived from IP address, referring site, and device and browser type.",
-          "Advertising data. If you accept cookies, we measure our ads in ChatGPT using the pages you load, whether you booked a call, and a reference to the ad you clicked, if you came from one.",
+          "Usage data. If you accept analytics cookies, we collect pages viewed, approximate location derived from IP address, referring site, and device and browser type.",
           "Technical data. Server logs recording IP address, timestamp, and requested URL, which we use to keep the site running and to investigate abuse.",
         ],
       },
@@ -60,8 +60,8 @@ const SECTIONS: LegalSection[] = [
           "To process payments and manage subscriptions.",
           "To send you the Weekly Claw newsletter, if you subscribed. Every edition contains an unsubscribe link.",
           "To keep our own records of the engagement in our CRM.",
-          "To understand which pages are useful and improve the site, where you have accepted cookies.",
-          "To learn whether our ads lead to booked calls, where you have accepted cookies.",
+          "To understand which pages are useful and improve the site, where you have accepted analytics cookies.",
+          "To measure whether ChatGPT ads lead to enquiries, booking clicks or booked calls, only after you press Accept, using the OpenAI advertising pixel. The pixel can also detect contact details you enter in our forms, such as your email address, convert them in your browser into a one-way code (a SHA-256 hash) and include that code with these events.",
           "To meet legal, tax, and accounting obligations.",
         ],
       },
@@ -76,7 +76,7 @@ const SECTIONS: LegalSection[] = [
     blocks: [
       {
         kind: "prose",
-        text: "We share personal information only with service providers that help us operate, each of which processes it on our instructions. We do not sell personal information or share it for cross-context behavioral advertising. We do measure our own ads in ChatGPT, only if you accept cookies, and a booked call is reported as opted out of ad personalization.",
+        text: "We share personal information with service providers that help us operate, each of which processes it on our instructions, and, only after you press Accept, with OpenAI through its advertising pixel. We do not sell personal information.",
       },
       {
         kind: "table",
@@ -87,8 +87,8 @@ const SECTIONS: LegalSection[] = [
           ["Sendy", "Newsletter subscriptions and marketing email (self-hosted by us)"],
           ["xCloud (Elastic Email relay)", "Transactional email, including confirmations and the PDF summary of your intake form"],
           ["Anthropic", "Processing messages you send to the site assistant so it can reply"],
-          ["Google Analytics", "Aggregate site usage measurement, only after you accept cookies"],
-          ["OpenAI (ChatGPT Ads)", "Measuring whether an ad led to a booked call, only after you accept cookies. No names, contact details or form contents. See our Cookie Policy"],
+          ["Google Analytics", "Aggregate site usage measurement, only after you accept analytics cookies"],
+          ["OpenAI (advertising pixel)", "Measuring whether ChatGPT ads lead to enquiries, booking clicks or booked calls, only after you press Accept"],
           ["Sanity", "Hosting our blog content"],
           ["Vercel", "Website hosting and server logs"],
           ["Telegram", "An internal alert to our team that a form was submitted"],
@@ -120,7 +120,6 @@ const SECTIONS: LegalSection[] = [
           "Billing records: retained as long as tax and accounting law requires.",
           "Newsletter subscriptions: retained until you unsubscribe.",
           "Analytics data: retained according to our Google Analytics configuration.",
-          "Advertising data: the ad-click cookie lasts 30 days, and OpenAI keeps the events it receives under its own terms.",
         ],
       },
     ],
@@ -134,7 +133,7 @@ const SECTIONS: LegalSection[] = [
       },
       {
         kind: "prose",
-        text: "To exercise any of them, email hello@apolloclaw.ai. We will respond within the timeframe the applicable law requires, and we may need to verify your identity first. Deletion and data export are available on request. You can withdraw analytics consent at any time by clearing this site's cookies and data in your browser, which brings the cookie banner back.",
+        text: "To exercise any of them, email hello@apolloclaw.ai. We will respond within the timeframe the applicable law requires, and we may need to verify your identity first. Deletion and data export are available on request. You can withdraw analytics and advertising measurement consent at any time by clearing this site's cookies and data in your browser, which brings the cookie banner back.",
       },
     ],
   },
@@ -166,6 +165,7 @@ export default function PrivacyPage() {
       titleAccent="Policy"
       description="What we collect, why we collect it, who processes it, and how to get it deleted."
       effective={EFFECTIVE}
+      updated={pageDate("/privacy")}
       url="https://apolloclaw.ai/privacy"
       sections={SECTIONS}
     />

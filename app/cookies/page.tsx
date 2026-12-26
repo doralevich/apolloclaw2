@@ -17,7 +17,7 @@ const SECTIONS: LegalSection[] = [
     blocks: [
       {
         kind: "prose",
-        text: "A cookie is a small file a site stores in your browser. We use very few. This page lists all of them, split into the ones the site cannot work without and the ones you choose.",
+        text: "A cookie is a small file a site stores in your browser. We use very few. This page describes them, split into the ones the site cannot work without and the ones you choose.",
       },
     ],
   },
@@ -33,8 +33,7 @@ const SECTIONS: LegalSection[] = [
         head: ["Cookie", "Purpose"],
         rows: [
           ["Authentication session (set by Supabase)", "Keeps you signed in to the dashboard as you move between pages. Set only if you log in. Cleared when you sign out."],
-          ["ac-cookie-consent (browser local storage)", "Remembers whether you accepted or declined, so we stop asking. Strictly speaking this is local storage rather than a cookie, but it is listed here because it works the same way from your point of view."],
-          ["ac-ads-consent (browser local storage)", "Remembers the same choice for advertising measurement, described below."],
+          ["ac-cookie-consent-v2 (browser local storage)", "Remembers whether you accepted or declined analytics and advertising measurement, so we stop asking. Strictly speaking this is local storage rather than a cookie, but it is listed here because it works the same way from your point of view."],
         ],
       },
     ],
@@ -77,19 +76,15 @@ const SECTIONS: LegalSection[] = [
     blocks: [
       {
         kind: "prose",
-        text: "We advertise in ChatGPT, and use OpenAI's measurement pixel to learn whether an ad led to a booked call. Nothing from OpenAI is loaded until you press Accept. If your browser sends a Global Privacy Control signal, it stays off even then. If you press Accept, the following are set.",
+        text: "Only after you press Accept, we use the OpenAI advertising pixel to measure whether ChatGPT ads lead to enquiries, booking clicks or booked calls. The pixel's script loads on public pages before you choose. Until you accept, or if you decline, consent is switched off: OpenAI receives a technical notice that consent is off, but no visit or enquiry events. It is not loaded on sign-in, dashboard or onboarding pages. The pixel can also detect contact details you enter in our forms, such as your email address, convert them in your browser into a one-way code (a SHA-256 hash) and include that code with these events.",
       },
       {
         kind: "table",
         head: ["Cookie", "Purpose"],
         rows: [
-          ["__oppref", "Set only if you arrived from one of our ads in ChatGPT. Holds the reference to that ad click. Expires after 30 days."],
-          ["__obref", "A random reference for your browser on this site, used to match a booked call to an ad. Expires after one year."],
+          ["__oaiq_consent", "Set by the OpenAI pixel to remember whether measurement is allowed. Can be set before you choose."],
+          ["__obref", "Set by the OpenAI pixel after you accept, used in measuring ad results."],
         ],
-      },
-      {
-        kind: "prose",
-        text: "While it is on, OpenAI receives those references, the address of each page that loads, and your browser and device type and IP address. If you book a call, it is also told that a call was booked and when, and we mark that record as opted out of ad personalization. We do not send it your name, email, phone number or anything you type.",
       },
     ],
   },
@@ -99,9 +94,8 @@ const SECTIONS: LegalSection[] = [
       {
         kind: "bullets",
         items: [
-          "No retargeting cookies, and no advertising cookies of any kind unless you accept.",
           "No social media tracking pixels.",
-          "No selling of your data, and no advertising profiles.",
+          "We do not sell your data.",
         ],
       },
     ],
@@ -136,7 +130,7 @@ export default function CookiePolicyPage() {
       label="Legal"
       title="Cookie"
       titleAccent="Policy"
-      description="Every cookie this site sets, which ones you control, and how to change your mind."
+      description="The cookies this site uses, which ones you control, and how to change your mind."
       effective={EFFECTIVE}
       updated={pageDate("/cookies")}
       url="https://apolloclaw.ai/cookies"

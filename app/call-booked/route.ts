@@ -16,8 +16,6 @@ export function GET(req: NextRequest) {
     const uid = params.get("uid") ?? params.get("bookingUid");
     to.searchParams.set("ref", uid ? createHash("sha256").update(uid).digest("hex").slice(0, 32) : randomUUID());
   }
-  // Keeps the pixel's test switch (lib/openai-pixel.ts) through the redirect.
-  if (params.has("pixel_debug")) to.searchParams.set("pixel_debug", "1");
   const res = NextResponse.redirect(to, 303);
   res.headers.set("Cache-Control", "no-store");
   res.headers.set("X-Robots-Tag", "noindex");

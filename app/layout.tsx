@@ -7,9 +7,9 @@ import { Toaster } from "sonner";
 import PageViewTracker from "@/components/GoogleAnalytics";
 import CookieConsent from "@/components/CookieConsent";
 import BookCallTracking from "@/components/BookCallTracking";
-import OpenAIPixel from "@/components/OpenAIPixel";
 import { OG_IMAGES, ORG_ID, ORG_REF, PERSON_ID, PERSON_REF, CANONICAL_DESCRIPTION, DISAMBIGUATION } from "@/lib/seo";
 import { PHONE_DASHED } from "@/config/contact";
+import { OPENAI_PIXEL_SNIPPET } from "@/lib/openai-pixel";
 
 // The GA4 property the site actually reports into.
 //
@@ -283,17 +283,17 @@ export default function RootLayout({
             wait_for_update: 500
           });
           try {
-            if (localStorage.getItem('ac-cookie-consent') === 'accepted') {
+            if (localStorage.getItem('ac-cookie-consent-v2') === 'accepted') {
               gtag('consent', 'update', { analytics_storage: 'granted' });
             }
           } catch (e) {}
           gtag('js', new Date());
           gtag('config', '${GA_MEASUREMENT_ID}');
         `}</Script>
+        {/* ChatGPT Ads pixel. Skips private routes and follows the same cookie banner choice. */}
+        <Script id="openai-pixel" strategy="afterInteractive">{OPENAI_PIXEL_SNIPPET}</Script>
         <PageViewTracker />
         <BookCallTracking />
-        {/* ChatGPT Ads. Loads nothing until the visitor accepts in the banner (lib/openai-pixel.ts). */}
-        <OpenAIPixel />
         {/* CHAT_API_TOKEN travels from here to Donna, in both places she renders. Read in one
             spot so the value the browser sends and the value app/api/chat/route.ts checks are
             the same variable and cannot drift; unset, both sides go quiet together. */}

@@ -55,7 +55,8 @@ const CSP_DIRECTIVES = [
   // 'unsafe-inline' is required today by the inline GA config script and the JSON-LD blocks in
   // app/layout.tsx; 'unsafe-eval' by the Next.js runtime. Tightening these to a nonce is a
   // follow-up, and is the reason this ships report-only first.
-  // bzrcdn.openai.com: the ChatGPT Ads pixel (lib/openai-pixel.ts).
+  // bzrcdn.openai.com here, plus bzr.openai.com in connect-src: the ChatGPT Ads pixel
+  // (lib/openai-pixel.ts).
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://bzrcdn.openai.com",
   // This codebase styles almost everything with inline `style={{...}}`, so 'unsafe-inline' here
   // is structural rather than incidental.
@@ -67,14 +68,10 @@ const CSP_DIRECTIVES = [
   // policy was enforced (Oct 5, 2026);
   // the report-only run never had a dashboard session to catch the avatars. i.ytimg.com: the
   // video thumbnails on /podcast (Nov 10 2026).
-  `img-src 'self' data: blob: ${SUPABASE_ORIGIN} https://cdn.sanity.io https://logos.composio.dev https://www.googletagmanager.com https://www.google-analytics.com https://i.ytimg.com https://bzr.openai.com`,
-  // bzr.openai.com receives the ChatGPT Ads events. OpenAI's guide also lists bzrcdn.openai.com here,
-  // for the pixel's settings file, and it is LEFT OUT ON PURPOSE: that file switches on "automatic
-  // advanced matching", which collects emails and phone numbers typed into our forms. Blocked, the
-  // pixel runs without it whatever Ads Manager says. The one console warning this leaves is expected.
+  `img-src 'self' data: blob: ${SUPABASE_ORIGIN} https://cdn.sanity.io https://logos.composio.dev https://www.googletagmanager.com https://www.google-analytics.com https://i.ytimg.com`,
   // analytics.google.com: gtag's collect endpoint can land there as well as on the two
   // google-analytics.com hosts, depending on the visitor's region and GA's routing.
-  `connect-src 'self' ${SUPABASE_ORIGIN} ${SUPABASE_WS} https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://bzr.openai.com`,
+  `connect-src 'self' ${SUPABASE_ORIGIN} ${SUPABASE_WS} https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://bzrcdn.openai.com https://bzr.openai.com`,
   // 'self' covers the /demo.html lightbox. The YouTube domains are allowed so /karan.html can
   // embed the intro video (sent to Karan at Composio) inline via the YouTube player; scheduling
   // stays a link-out to cal.com, so no cal frame is needed here. /podcast embeds its videos

@@ -1,70 +1,74 @@
-// The ChatGPT Ads pixel (David, Dec 26 2026). It answers one question: did a ChatGPT ad lead to a
-// booked call? Docs: https://developers.openai.com/ads/measurement-pixel
+// OpenAI (ChatGPT Ads) Measurement Pixel: the loader, and the routes it must never see.
 //
-// Rules, all promised on /cookies and /privacy, so change those pages with this file:
-//   - Nothing is downloaded from OpenAI until the visitor accepts in the cookie banner, and never when
-//     the browser sends a Global Privacy Control signal.
-//   - A booking is marked opt_out, which keeps it out of ad personalization. The SDK also reports each
-//     page load (address, browser type) by itself; that has no opt_out, and /cookies says so.
-//   - NEVER PASS PERSONAL DATA (names, emails, phone numbers), hashed or not. "Automatic advanced
-//     matching" in Ads Manager would collect it from our forms, so it stays off.
+// Consent is switched off before init unless the visitor already pressed Accept;
+// components/CookieConsent.tsx updates it on Accept and Decline. Events go through
+// lib/analytics.ts.
+
 const PIXEL_ID = "WRHRPLnCYhhCTHveTGNRS1";
-const SDK_URL = "https://bzrcdn.openai.com/sdk/oaiq.min.js";
 
-// Previews and local copies stay silent, so test clicks never count as conversions. Add
-// ?pixel_debug=1 to any page to switch it on there and log its activity to the browser console.
-const LIVE_HOSTS = ["apolloclaw.ai", "www.apolloclaw.ai"];
-const DEBUG_PARAM = "pixel_debug";
+// Signed-in or token-bearing pages. Each entry covers the path and everything under it.
+const PRIVATE_ROUTES = [
+  "/admin",
+  "/dashboard",
+  "/login",
+  "/auth",
+  "/invite",
+  "/reset-password",
+  "/setup",
+  "/onboard",
+  "/pre-call",
+  "/davidtest",
+];
 
-/** Separate from ac-cookie-consent: an Accept given before Dec 26 2026 covered analytics only. */
-export const ADS_CONSENT_KEY = "ac-ads-consent";
-/** Sent by the cookie banner when the visitor chooses, so the pixel can start on the same page. */
-export const CONSENT_EVENT = "ac-consent-change";
-
-type Oaiq = { (...args: unknown[]): void; q?: unknown[][] };
-type PixelWindow = Window & { oaiq?: Oaiq };
-
-// The click reference ChatGPT adds to an ad's landing URL. Held in memory only, so a visitor who reads
-// a second page before accepting is still matched to the ad; it is gone if they never accept.
-let clickId: string | undefined;
-
-export function rememberClickId(): void {
-  const values = new URLSearchParams(window.location.search).getAll("oppref").filter((v) => v.trim());
-  if (values.length === 1) clickId = values[0];
+export function isPrivatePath(pathname: string): boolean {
+  return PRIVATE_ROUTES.some((r) => pathname === r || pathname.startsWith(r + "/"));
 }
 
-function allowed(): boolean {
-  if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return false;
-  try {
-    return localStorage.getItem(ADS_CONSENT_KEY) === "accepted";
-  } catch {
-    return false;
+// Inline, run once per document from app/layout.tsx.
+//
+// Nothing loads if this document is private, or was reached from a private page (the referrer
+// would carry that page's URL, token included). Once loaded, a soft navigation into a private
+// route is turned into a full page load, so the pixel is not running when that page appears.
+// The history and popstate hooks are installed before the SDK is requested so they run first.
+export const OPENAI_PIXEL_SNIPPET = `
+(function (w, d) {
+  if (w.oaiq) return;
+  var routes = ${JSON.stringify(PRIVATE_ROUTES)};
+  function isPrivate(url) {
+    var p = new URL(url, w.location.href).pathname;
+    return routes.some(function (r) { return p === r || p.indexOf(r + '/') === 0; });
   }
-}
+  if (isPrivate(w.location.href)) return;
+  if (d.referrer && new URL(d.referrer).origin === w.location.origin && isPrivate(d.referrer)) return;
 
-/** Starts the pixel if this visitor allows it. Safe to call repeatedly; returns whether it is running. */
-export function startPixel(): boolean {
-  const w = window as PixelWindow;
-  if (!allowed()) return false;
-  if (w.oaiq) return true;
-  const debug = new URLSearchParams(window.location.search).has(DEBUG_PARAM);
-  if (!debug && !LIVE_HOSTS.includes(window.location.hostname)) return false;
+  ['pushState', 'replaceState'].forEach(function (name) {
+    var original = w.history[name];
+    w.history[name] = function (state, title, url) {
+      if (url && isPrivate(url)) {
+        w.location[name === 'pushState' ? 'assign' : 'replace'](url);
+        return;
+      }
+      return original.apply(this, arguments);
+    };
+  });
+  w.addEventListener('popstate', function (e) {
+    if (isPrivate(w.location.href)) {
+      e.stopImmediatePropagation();
+      w.location.reload();
+    }
+  }, true);
 
-  // OpenAI's own loader: calls queue up until the script arrives.
-  const queue: unknown[][] = [];
-  const oaiq: Oaiq = (...args) => void queue.push(args);
-  oaiq.q = queue;
-  w.oaiq = oaiq;
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = SDK_URL;
-  document.head.appendChild(script);
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var s = d.createElement('script');
+  s.async = true;
+  s.src = 'https://bzrcdn.openai.com/sdk/oaiq.min.js';
+  d.head.appendChild(s);
 
-  oaiq("init", { pixelId: PIXEL_ID, ...(clickId ? { oppref: clickId } : {}), ...(debug ? { debug } : {}) });
-  return true;
-}
-
-/** A booked call. `ref` identifies the booking without naming anyone, so a reload is counted once. */
-export function measureAppointment(ref: string): void {
-  (window as PixelWindow).oaiq?.("measure", "appointment_scheduled", { type: "customer_action" }, { event_id: ref, opt_out: true });
-}
+  var accepted = false;
+  try { accepted = w.localStorage.getItem('ac-cookie-consent-v2') === 'accepted'; } catch (e) {}
+  if (!accepted) w.oaiq('consent', false);
+  w.oaiq('init', { pixelId: '${PIXEL_ID}' });
+})(window, document);
+`;

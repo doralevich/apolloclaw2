@@ -11,7 +11,7 @@ import { NewsletterForm } from "@/components/layout/NewsletterForm";
 // asks of pop-ups on phones. It opens by itself once per visitor, after they have read a while, and
 // again only when someone clicks The Weekly Claw in the footer.
 const SEEN_KEY = "ac-weekly-claw-seen";
-const CONSENT_KEY = "ac-cookie-consent";
+const CONSENT_KEY = "ac-cookie-consent-v2";
 const OPEN_EVENT = "weekly-claw-open";
 const MIN_SECONDS = 20;
 const MIN_SCROLL = 0.4;
