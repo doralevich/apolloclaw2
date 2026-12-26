@@ -55,7 +55,9 @@ const CSP_DIRECTIVES = [
   // 'unsafe-inline' is required today by the inline GA config script and the JSON-LD blocks in
   // app/layout.tsx; 'unsafe-eval' by the Next.js runtime. Tightening these to a nonce is a
   // follow-up, and is the reason this ships report-only first.
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com",
+  // bzrcdn.openai.com here, plus bzr.openai.com in connect-src: the ChatGPT Ads pixel
+  // (lib/openai-pixel.ts).
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://bzrcdn.openai.com",
   // This codebase styles almost everything with inline `style={{...}}`, so 'unsafe-inline' here
   // is structural rather than incidental.
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
@@ -69,7 +71,7 @@ const CSP_DIRECTIVES = [
   `img-src 'self' data: blob: ${SUPABASE_ORIGIN} https://cdn.sanity.io https://logos.composio.dev https://www.googletagmanager.com https://www.google-analytics.com https://i.ytimg.com`,
   // analytics.google.com: gtag's collect endpoint can land there as well as on the two
   // google-analytics.com hosts, depending on the visitor's region and GA's routing.
-  `connect-src 'self' ${SUPABASE_ORIGIN} ${SUPABASE_WS} https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com`,
+  `connect-src 'self' ${SUPABASE_ORIGIN} ${SUPABASE_WS} https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://bzrcdn.openai.com https://bzr.openai.com`,
   // 'self' covers the /demo.html lightbox. The YouTube domains are allowed so /karan.html can
   // embed the intro video (sent to Karan at Composio) inline via the YouTube player; scheduling
   // stays a link-out to cal.com, so no cal frame is needed here. /podcast embeds its videos
