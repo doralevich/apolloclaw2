@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { PortableText } from "@portabletext/react";
+import { PortableText, toPlainText } from "@portabletext/react";
 import { sanityClient } from "@/lib/sanity";
 import { POST_BY_SLUG_QUERY, ALL_POST_SLUGS_QUERY, POSTS_QUERY } from "@/lib/sanity-queries";
+import { PostImage, titleCard } from "@/components/blog/PostImage";
 import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Button } from "@/components/ui/button";
 import { isBlogMerged, isBlogNoindex } from "@/lib/blog-triage";
@@ -125,7 +126,7 @@ export async function generateMetadata({
 }
 
 const ptComponents = {
-  // No imagery in blog posts, per David's call. Sanity image blocks in the post body render
+  // No imagery in the body of a post, per David's call; the featured image is the header. Sanity image blocks in the post body render
   // as nothing rather than a broken/missing type-handler warning.
   types: {
     image: () => null,
@@ -216,6 +217,12 @@ export default async function BlogPostPage({
   const summary: string = typeof post.summary === "string" ? post.summary.trim() : "";
   const faqs = postFaqs(post.faqs);
 
+  // The line under the header: the summary, or the excerpt when the article does not already open with it.
+  const excerpt: string = typeof post.excerpt === "string" ? post.excerpt.trim() : "";
+  const opening = Array.isArray(post.body) ? toPlainText(post.body.slice(0, 3)).trim() : "";
+  const intro = summary || (post.body && !opening.startsWith(excerpt.replace(/[.\u2026\s]+$/, "").slice(0, 60)) ? excerpt : "");
+  const headerImage = titleCard(post.featuredImage?.asset?.url);
+
   // BlogPosting structured data. Posts carried no schema at all, so Google had no author, no
   // dates and no image to show. dateModified falls back to publishedAt when Sanity gives us
   // nothing newer, so the two dates stay consistent rather than one being blank.
@@ -262,12 +269,20 @@ export default async function BlogPostPage({
   };
 
   return (
-    <div className="min-h-screen bg-background py-10 pt-8">
+    <div className="min-h-screen bg-background pb-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="container mx-auto max-w-6xl px-4 md:px-8">
+      {/* The post's own image is the header, and the title is printed on it (PostImage). */}
+      {headerImage && (
+        <div style={{ background: "#0B0F1A" }}>
+          <h1 className="mx-auto max-w-[800px]">
+            <PostImage url={headerImage} title={post.title} width={800} eager />
+          </h1>
+        </div>
+      )}
+      <div className="container mx-auto max-w-6xl px-4 pt-8 md:px-8">
         <Link
           href="/blog"
           className="inline-flex items-center gap-2 font-body text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
@@ -283,11 +298,13 @@ export default async function BlogPostPage({
                 {post.category}
               </span>
             )}
-            <h1 className="font-display text-3xl md:text-5xl text-foreground leading-tight mb-4">
-              {post.title}
-            </h1>
-            {summary && (
-              <p className="font-body text-lg md:text-xl text-foreground leading-relaxed mb-6">{summary}</p>
+            {!headerImage && (
+              <h1 className="font-display text-3xl md:text-5xl text-foreground leading-tight mb-4">
+                {post.title}
+              </h1>
+            )}
+            {intro && (
+              <p className="font-body text-xl md:text-2xl font-medium text-foreground leading-[1.5] mb-6">{intro}</p>
             )}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-muted-foreground">
               {post.author && <span>By {post.author}</span>}

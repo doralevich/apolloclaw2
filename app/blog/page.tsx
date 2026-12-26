@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { sanityClient } from "@/lib/sanity";
 import { POSTS_QUERY } from "@/lib/sanity-queries";
+import { PostImage, titleCard } from "@/components/blog/PostImage";
 import ScrollReveal from "@/components/ScrollReveal";
 import PageHero from "@/components/PageHero";
 import { isBlogMerged } from "@/lib/blog-triage";
@@ -61,17 +62,24 @@ export default async function BlogPage() {
               <ScrollReveal key={post._id || post.slug?.current} delay={i * 50}>
                 <Link href={`/blog/${post.slug?.current || post.slug}`} className="block group">
                   <div className="bg-card border border-border rounded-2xl overflow-hidden h-full hover:border-primary/40 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
-                    <div className="p-8">
+                    {titleCard(post.featuredImage?.asset?.url) && (
+                      <h2>
+                        <PostImage url={post.featuredImage.asset.url} title={post.title} width={600} eager={i < 2} />
+                      </h2>
+                    )}
+                    <div className="p-6 md:p-8">
                       {post.category && (
                         <span className="inline-block text-xs font-mono border border-border rounded-full px-3 py-1 mb-4 text-foreground">
                           {post.category}
                         </span>
                       )}
-                      <h2 className="font-display text-xl md:text-2xl text-foreground group-hover:text-primary transition-colors mb-3">
-                        {post.title}
-                      </h2>
+                      {!titleCard(post.featuredImage?.asset?.url) && (
+                        <h2 className="font-display text-xl md:text-2xl text-foreground group-hover:text-primary transition-colors mb-3">
+                          {post.title}
+                        </h2>
+                      )}
                       {post.excerpt && (
-                        <p className="font-body text-sm text-muted-foreground mb-4 line-clamp-3">
+                        <p className="font-body text-[17px] leading-[1.55] text-foreground mb-5 line-clamp-3">
                           {post.excerpt}
                         </p>
                       )}
