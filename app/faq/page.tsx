@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Plus } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { OG_IMAGES } from "@/lib/seo";
 import {
@@ -86,39 +87,46 @@ export default function FAQPage() {
         titleAccent="Asked Questions"
         description="Everything you want to know before your first call, from getting started to each specialist agent."
       />
-      <div className="bg-background py-16">
-        <div className="container mx-auto max-w-7xl px-4 md:px-8">
-          {/* Jump links, one per group */}
-          <nav aria-label="FAQ topics" className="mb-14 flex flex-wrap gap-2">
+      <div className="bg-white py-14 md:py-20">
+        <div className="container mx-auto max-w-7xl px-4 md:px-8 lg:grid lg:grid-cols-[230px_1fr] lg:gap-16">
+          {/* One link per group: a strip that scrolls sideways on phones, a menu that stays in view on desktop. */}
+          <nav
+            aria-label="FAQ topics"
+            className="-mx-4 mb-12 flex gap-2 overflow-x-auto px-4 pb-2 md:-mx-8 md:px-8 lg:sticky lg:top-40 lg:mx-0 lg:mb-0 lg:max-h-[calc(100vh-11rem)] lg:flex-col lg:gap-0 lg:self-start lg:overflow-y-auto lg:p-0"
+          >
             {GROUPS.map((g) => (
               <a
                 key={g.id}
                 href={`#${g.id}`}
-                className="font-body rounded-full border px-4 py-2 text-[13.5px] font-semibold transition-colors hover:border-[#D72B2B] hover:text-[#D72B2B]"
-                style={{ borderColor: "rgba(11,23,41,0.15)", color: "#000000" }}
+                className="font-body shrink-0 whitespace-nowrap rounded-full border border-black/20 px-4 py-2 text-[15px] font-semibold text-black transition-colors hover:text-[#D72B2B] lg:whitespace-normal lg:rounded-none lg:border-0 lg:px-0 lg:py-[7px]"
               >
                 {g.title}
               </a>
             ))}
           </nav>
 
-          <div className="flex flex-col gap-16">
+          <div className="flex min-w-0 flex-col gap-14 md:gap-16">
             {GROUPS.map((g) => (
-              <section key={g.id} id={g.id} className="scroll-mt-36">
-                <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-                  <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">{g.title}</h2>
+              <section key={g.id} id={g.id} className="scroll-mt-40">
+                <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h2 className="font-heading text-[clamp(1.6rem,2.6vw,2.1rem)] font-bold leading-[1.15] tracking-tight text-black">{g.title}</h2>
                   {g.href && (
-                    <Link href={g.href} className="font-mono text-xs font-bold uppercase tracking-widest" style={{ color: RED }}>
-                      Visit the page &rarr;
+                    <Link href={g.href} className="font-heading text-[15px] font-bold text-black hover:underline">
+                      Visit the Page <span aria-hidden style={{ color: RED }}>→</span>
                     </Link>
                   )}
                 </div>
-                <div className="grid gap-6 md:grid-cols-2">
+                {/* Native details: works without JavaScript, and every answer is in the HTML, which the
+                    FAQPage markup above needs. */}
+                <div className="border-b border-[#DDDDDD]">
                   {g.faqs.map((faq) => (
-                    <div key={faq.q} className="bauhaus-card p-8">
-                      <h3 className="font-display text-lg md:text-xl text-foreground mb-3">{faq.q}</h3>
-                      <p className="font-body text-base text-muted-foreground leading-relaxed">{faq.a}</p>
-                    </div>
+                    <details key={faq.q} className="group border-t border-[#DDDDDD]">
+                      <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-5 text-black transition-colors hover:text-[#D72B2B] [&::-webkit-details-marker]:hidden">
+                        <h3 className="font-heading text-[18px] font-bold leading-[1.35] md:text-[19px]">{faq.q}</h3>
+                        <Plus aria-hidden size={22} className="mt-0.5 shrink-0 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none" style={{ color: RED }} />
+                      </summary>
+                      <p className="font-body max-w-[68ch] pb-6 pr-10 text-[17px] leading-[1.65] text-black">{faq.a}</p>
+                    </details>
                   ))}
                 </div>
               </section>
