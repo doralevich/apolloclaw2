@@ -1429,6 +1429,12 @@ page has one line and a link (components/FaqLink.tsx) to its group on /faq, whic
 every one of those questions. This replaces the Oct 27 rule that those pages show their own list.
 Pages for one agent, one industry or one comparison keep theirs.
 
+## The FAQ page is an accordion (Dec 26, 2026)
+
+David: "make the FAQ page accordion style." Each question is one line that opens on click, several can be open
+at once, and the topics are a menu that stays in view on desktop. The section ids (/faq#law-agent and so on),
+the questions and the FAQPage markup did not change; closed answers are still in the HTML.
+
 ## One button style (Dec 25, 2026)
 
 David: "The button on the homepage bottom is horrible." Every booking button on the marketing pages is plain
