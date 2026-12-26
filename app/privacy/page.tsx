@@ -61,7 +61,7 @@ const SECTIONS: LegalSection[] = [
           "To send you the Weekly Claw newsletter, if you subscribed. Every edition contains an unsubscribe link.",
           "To keep our own records of the engagement in our CRM.",
           "To understand which pages are useful and improve the site, where you have accepted analytics cookies.",
-          "To measure whether ChatGPT ads lead to enquiries or booking clicks, only after you press Accept, using the OpenAI advertising pixel.",
+          "To measure whether ChatGPT ads lead to enquiries or booking clicks, only after you press Accept, using the OpenAI advertising pixel. The pixel can also detect contact details you enter in our forms, such as your email address, convert them in your browser into a one-way code (a SHA-256 hash) and include that code with these events.",
           "To meet legal, tax, and accounting obligations.",
         ],
       },

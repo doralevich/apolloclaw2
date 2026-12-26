@@ -67,7 +67,7 @@ export const OPENAI_PIXEL_SNIPPET = `
   d.head.appendChild(s);
 
   var accepted = false;
-  try { accepted = w.localStorage.getItem('ac-cookie-consent') === 'accepted'; } catch (e) {}
+  try { accepted = w.localStorage.getItem('ac-cookie-consent-v2') === 'accepted'; } catch (e) {}
   if (!accepted) w.oaiq('consent', false);
   w.oaiq('init', { pixelId: '${PIXEL_ID}' });
 })(window, document);

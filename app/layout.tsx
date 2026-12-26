@@ -283,7 +283,7 @@ export default function RootLayout({
             wait_for_update: 500
           });
           try {
-            if (localStorage.getItem('ac-cookie-consent') === 'accepted') {
+            if (localStorage.getItem('ac-cookie-consent-v2') === 'accepted') {
               gtag('consent', 'update', { analytics_storage: 'granted' });
             }
           } catch (e) {}

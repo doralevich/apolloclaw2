@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { NAVY, PAPER, PAPER_MUTED, RED } from "@/components/home/ui";
 
-const STORAGE_KEY = "ac-cookie-consent";
+const STORAGE_KEY = "ac-cookie-consent-v2";
 
 // Read through useSyncExternalStore rather than an effect: reading localStorage into state
 // inside useEffect trips react-hooks/set-state-in-effect, and this way the server and the
