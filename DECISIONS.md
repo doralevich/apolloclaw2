@@ -1368,6 +1368,9 @@ of the agents that work with her, each agent tagged "AI Agent", under "We Run on
 staff to list and asked for made-up people; the page does not carry any, because clients look people up. A
 real employee, contractor or partner can take one of the spots.
 
+**The team is off again** (Dec 26, David: "the company page looks horrible with the agents. Put me back on
+top"). David alone, large photo beside the bio, right under the hero. No agents on this page again.
+
 ## Large robots on the agent pages (Dec 25, 2026)
 
 After the home page went out, the same large robots went onto every page with the shared agent hero
