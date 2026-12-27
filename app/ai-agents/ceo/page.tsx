@@ -135,7 +135,6 @@ export default function CeoPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <AgentHero
         agentTypeId="ceo"
-        buildSlug="ceo"
         badge="Apollo[Claw] CEO Edition"
         title={<>Run Your Company.<br />Let Your Bot Run Everything Else.</>}
         punch="The CEO Agent. More Than AI. Your Executive Operating System."

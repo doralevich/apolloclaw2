@@ -121,7 +121,6 @@ export default function HealthcarePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <AgentHero
         agentTypeId="medical"
-        buildSlug="medical"
         badge="Apollo[Claw] Medical Edition"
         title={<>See More Patients.<br />Lose Fewer to No-Shows.</>}
         punch="The Medical Agent. More Than AI. Your Practice's Operating System."

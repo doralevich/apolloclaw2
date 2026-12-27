@@ -6,12 +6,13 @@ import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 //
 // Somebody reading /industries/law-firms and somebody reading thelawagent.ai are being sold the
 // same product, and until now they saw two different things: the standalone site opened with the
-// agent's own colour, its mascot and a Build My Agent button, while this one opened centred in
-// ApolloClaw navy with a single Book a Discovery Call link. The missing button is the part that
-// actually cost something - these pages had no self-serve path at all, only a call.
+// agent's own colour and mascot, while this one opened centred in ApolloClaw navy.
+//
+// Book a Discovery Call is the only button. A Build My Agent button sat beside it until Dec 27 2026,
+// when David took online signup off the public site.
 //
 // Structure mirrors app/components/Hero.tsx in each agent site repo: badge, headline, a
-// brand-coloured punch line, the sub, two CTAs, mascot on the right. Colour and mascot come from
+// brand-coloured punch line, the sub, the CTA, mascot on the right. Colour and mascot come from
 // agentBrand(), which is the same source /build/<slug> already uses, so a page and the funnel it
 // leads to can never disagree about what colour an agent is.
 //
@@ -23,7 +24,6 @@ const NAVY = "#0B1729";
 
 export default function AgentHero({
   agentTypeId,
-  buildSlug,
   badge,
   title,
   punch,
@@ -31,10 +31,6 @@ export default function AgentHero({
 }: {
   /** Keys agentBrand(): "legal", "cfo", "medical"... Omit for the ApolloClaw-red fallback. */
   agentTypeId?: string;
-  /** The role's slug on the paid door, /onboard?agent=<slug> (lib/buildFunnel.ts). Omit when the
-   *  agent is not sold self-serve; the Build button then drops out rather than pointing at the
-   *  wrong agent, and the consultation CTA carries the hero. */
-  buildSlug?: string;
   badge: string;
   title: React.ReactNode;
   punch: string;
@@ -137,33 +133,17 @@ export default function AgentHero({
           <div
             className={`mt-6 flex flex-wrap gap-3 ${hasMascot ? "" : "justify-center"}`}
           >
-            {buildSlug && (
-              <a
-                href={`/onboard?agent=${buildSlug}`}
-                className="inline-flex items-center justify-center rounded-[8px] font-bold transition-all hover:brightness-110"
-                style={{
-                  background: brand.color,
-                  color: "#ffffff",
-                  fontSize: 15,
-                  padding: "14px 30px",
-                  textDecoration: "none",
-                }}
-              >
-                Build My Agent
-              </a>
-            )}
             <a
               href={SCHEDULE_CONSULT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-[8px] font-bold transition-all hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-[8px] font-bold transition-all hover:brightness-110"
               style={{
-                background: "transparent",
+                background: brand.color,
                 color: "#ffffff",
                 fontSize: 15,
                 padding: "14px 30px",
                 textDecoration: "none",
-                border: "1px solid rgba(255,255,255,0.28)",
               }}
             >
               Book a Discovery Call

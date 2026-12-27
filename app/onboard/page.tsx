@@ -7,6 +7,9 @@ import { agentFromParam } from "@/lib/buildFunnel";
 // questionnaire -> build. No login anywhere in it; the account is created from the completed
 // Stripe checkout by the webhook, not before.
 //
+// NOT LINKED FROM THE PUBLIC SITE since Dec 27 2026 (David). It still works for a client sent the link,
+// and for the "Build" buttons on the standalone agent sites.
+//
 // WHICH AGENT it builds is `?agent=`: a role slug ("law", "real-estate", lib/buildFunnel.ts) pins
 // the role, with that role's deep-dive in the questionnaire and its brand on the first screen;
 // "apollo" or nothing named is the generic Apollo Agent. With no agent named the page opens on

@@ -1227,6 +1227,16 @@ The copy half of the AEO brief (sections 3 and 4), on top of part 1.
 - No personal data in event parameters. Events use the existing gtag shim and Consent Mode, so
   visitors who have not accepted send cookieless pings only, as page views already do.
 
+## Online signup is off the public site (Dec 27, 2026)
+
+David: clients should not register and build an agent online. Every page now leads to a discovery call.
+
+- "Build My Agent" is gone from the agent, industry and law comparison pages (`components/AgentHero.tsx`), and
+  /create-an-agent is deleted and redirects to /ai-agents. The login and /pre-call links book a call.
+- **`/onboard` still works** (noindex, unlinked) so a client can be sent a private link to pay and set up.
+- **Not changed:** the standalone agent sites, whose Build buttons land on `/onboard?agent=<slug>`. This
+  reverses "both options in every CTA" for apolloclaw.ai only.
+
 ## ChatGPT Ads: booked calls (Dec 26, 2026)
 
 The pixel, consent handling and policy wording came in with #519 (`lib/openai-pixel.ts`), which sends

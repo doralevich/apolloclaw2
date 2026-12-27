@@ -167,7 +167,7 @@ export const PLANS_ON_SALE: readonly AgentTier[] = PLANS.filter((p) => p.onSale)
 // the monthly AI allowance, $5, $15 and $40, which is what the college site's own plan file
 // gave them (lib/pricing/intro-cutoff.ts there) and what planCapMicros puts on the box.
 //
-// NOT IN `PLANS`, on purpose. PLANS_ON_SALE feeds /pricing, /create-an-agent, the terms page
+// NOT IN `PLANS`, on purpose. PLANS_ON_SALE feeds /pricing, the terms page
 // and the dashboard's upgrade cards, all of which are for business customers; a student plan on
 // any of them is a card for the wrong buyer. These are reached only through plansForAgentType,
 // which the paywall and the checkout route ask with the agent being built. They still sit in

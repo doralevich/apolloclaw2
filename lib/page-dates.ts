@@ -32,7 +32,6 @@ export const PAGE_DATES: Record<string, PageDate> = {
   "/compare/ai-consultant-vs-in-house": { name: "AI Consultant vs Building In House", modified: "2026-12-25", ownNode: true },
   "/compare/harvey-alternative-for-law-firms": { name: "Harvey Alternative for Small Law Firms", modified: "2026-12-25", ownNode: true },
   "/compare/lexis-ai-vs-ai-agent-for-law-firms": { name: "Lexis+ AI vs AI Agent for Law Firms", modified: "2026-12-25", ownNode: true },
-  "/create-an-agent": { name: "Create an Agent", modified: "2026-12-25", ownNode: true },
   "/industries/law-firms": { name: "Law Agent: AI for Law Firms and Attorneys", modified: "2026-12-25", ownNode: true },
   "/industries/law-firms/commercial-litigation": { name: "AI Agent for Commercial Litigation Firms", modified: "2026-12-22", ownNode: true },
   "/industries/law-firms/estate-planning": { name: "AI Agent for Estate Planning Firms", modified: "2026-12-22", ownNode: true },

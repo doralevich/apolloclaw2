@@ -80,7 +80,6 @@ export default function LegalCompare({ data: d }: { data: LegalCompareData }) {
           heroNode: (
             <AgentHero
               agentTypeId="legal"
-              buildSlug="law"
               badge={`${d.product} and the Law Agent`}
               title={d.title}
               punch={d.punch}

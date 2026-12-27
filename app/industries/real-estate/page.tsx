@@ -121,7 +121,6 @@ export default function RealEstatePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <AgentHero
         agentTypeId="realestate"
-        buildSlug="real-estate"
         badge="Apollo[Claw] Real Estate Edition"
         title={<>List More. Close More.<br />Follow Up on Everything.</>}
         punch="The Real Estate Agent. More Than AI. Your Deal Operating System."

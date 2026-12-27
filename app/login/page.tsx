@@ -3,7 +3,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import Link from "next/link";
+import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 import ApolloClawLogo from "@/components/ApolloClawLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -236,13 +236,18 @@ export default function LoginPage() {
             Accounts are now created as part of purchasing (David's call): /onboard captures the
             lead, takes payment, and provisions the account from the completed checkout. A
             self-serve signup here would let someone create an unpaid account that lands on the
-            no-access screen, which is a dead end rather than a funnel. The link below replaces
-            it so someone without an account still has somewhere to go. */}
+            no-access screen, which is a dead end rather than a funnel. The link below books
+            a call: since Dec 27 2026 /onboard is only for clients sent there directly. */}
         <p className="text-center text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}
-          <Link href="/onboard" className="font-medium text-foreground underline underline-offset-4">
-            Get started
-          </Link>
+          <a
+            href={SCHEDULE_CONSULT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-foreground underline underline-offset-4"
+          >
+            Book a Discovery Call
+          </a>
         </p>
       </div>
     </main>
