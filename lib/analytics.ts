@@ -1,10 +1,12 @@
-// GA4 and OpenAI ad pixel events. The gtag shim and the Consent Mode defaults live in
-// app/layout.tsx, the pixel loader in lib/openai-pixel.ts; everything here goes through those, so
-// the visitor's consent choice applies to these events. Nothing here reads or changes consent.
+// GA4, OpenAI ad pixel and first-party ad count events. The gtag shim and the Consent Mode defaults live in
+// app/layout.tsx, the pixel loader in lib/openai-pixel.ts; GA and pixel events go through those, so
+// the visitor's consent choice applies to them. The ad count (lib/ad-visit.ts) is anonymous daily
+// totals and does not depend on that choice. Nothing here reads or changes consent.
 //
 // NEVER PASS PERSONAL DATA. No names, emails, phone numbers, company names, message text or link
 // URLs (a booking link can carry ?name= and ?email=). The types below allow only fixed strings.
 
+import { countAdEvent } from "@/lib/ad-visit";
 import { isPrivatePath } from "@/lib/openai-pixel";
 
 export type LeadFormName = "contact" | "enterprise" | "chat" | "newsletter";
@@ -17,6 +19,8 @@ export function trackEvent(...[name, params]: LeadEvent): void {
   const { gtag } = window as unknown as { gtag?: (...args: unknown[]) => void };
   gtag?.("event", name, params ?? {});
   sendToOpenAI(name, params?.form_name);
+  if (name === "book_call_click") countAdEvent("booking_click");
+  else if (params?.form_name !== "newsletter") countAdEvent("lead");
 }
 
 // Newsletter signups are not leads for ad measurement, so they are not sent.

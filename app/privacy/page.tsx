@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://apolloclaw.ai/privacy" },
 };
 
-const EFFECTIVE = "2026-12-25";
+const EFFECTIVE = "2026-12-27";
 
 // Written against what this codebase actually does, not a template: every processor listed
 // below corresponds to a real integration (lib/sendy.ts, lib/email.ts,
@@ -45,6 +45,10 @@ const SECTIONS: LegalSection[] = [
       },
       {
         kind: "prose",
+        text: "We count visits, clicks and form submissions from our ads as anonymous daily totals, with no cookie and nothing that identifies you, whether or not you accept.",
+      },
+      {
+        kind: "prose",
         text: "We do not knowingly collect information from children under 16, and we do not sell personal information.",
       },
     ],
@@ -61,7 +65,7 @@ const SECTIONS: LegalSection[] = [
           "To send you the Weekly Claw newsletter, if you subscribed. Every edition contains an unsubscribe link.",
           "To keep our own records of the engagement in our CRM.",
           "To understand which pages are useful and improve the site, where you have accepted analytics cookies.",
-          "To measure whether ChatGPT ads lead to enquiries, booking clicks or booked calls, only after you press Accept, using the OpenAI advertising pixel. The pixel can also detect contact details you enter in our forms, such as your email address, convert them in your browser into a one-way code (a SHA-256 hash) and include that code with these events.",
+          "To measure with the OpenAI advertising pixel, only after you press Accept, whether ChatGPT ads lead to enquiries, booking clicks or booked calls. The pixel can also detect contact details you enter in our forms, such as your email address, convert them in your browser into a one-way code (a SHA-256 hash) and include that code with these events.",
           "To meet legal, tax, and accounting obligations.",
         ],
       },
