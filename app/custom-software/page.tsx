@@ -30,7 +30,7 @@ const SITE = "https://apolloclaw.ai";
 const URL = `${SITE}/custom-software`;
 const TITLE = "Custom Software Development for Law Firms | Apollo Claw";
 const DESCRIPTION =
-  "Apollo Claw builds custom software for law firms and growing businesses: case management systems, billing software and CRMs, built around how your team works and connected to your AI agent.";
+  "Apollo Claw builds custom software for law firms and growing businesses: case management, billing and CRM, connected to your AI agent.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

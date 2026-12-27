@@ -168,13 +168,17 @@ const jsonLd = {
       founder: PERSON_REF,
       // Profiles that exist. Crunchbase added Oct 27 2026 from David's URL. The share.google
       // link came out Dec 21, 2026 (AEO brief): a Google redirect is not a profile, and hasMap
-      // above already carries it. Wikidata, GoodFirms, Composio, Clutch and G2 go in the day
-      // their URLs are confirmed live; none can be checked from the build environment, and
-      // LinkedIn refuses automated requests, so its 404 to curl is not proof either way.
+      // above already carries it. GoodFirms and Clutch are confirmed live and listed. Wikidata,
+      // Composio and G2 go in the day their URLs are confirmed live; none can be checked from
+      // the build environment, and LinkedIn refuses automated requests, so its 404 to curl is
+      // not proof either way.
       sameAs: [
         "https://www.linkedin.com/company/apollo-claw/",
         "https://www.crunchbase.com/organization/apollo-claw",
         "https://www.designsbydaveo.com",
+        "https://clutch.co/profile/apollo-claw",
+        "https://www.goodfirms.co/company/apollo-claw",
+        "https://aiagentsdirectory.com/agency/apollo-claw",
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
