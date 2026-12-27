@@ -19,6 +19,10 @@ const SECTIONS: LegalSection[] = [
         kind: "prose",
         text: "A cookie is a small file a site stores in your browser. We use very few. This page describes them, split into the ones the site cannot work without and the ones you choose.",
       },
+      {
+        kind: "prose",
+        text: "We count visits, clicks and form submissions from our ads as anonymous daily totals, with no cookie and nothing that identifies you, whether or not you accept.",
+      },
     ],
   },
   {

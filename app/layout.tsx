@@ -7,6 +7,7 @@ import { Toaster } from "sonner";
 import PageViewTracker from "@/components/GoogleAnalytics";
 import CookieConsent from "@/components/CookieConsent";
 import BookCallTracking from "@/components/BookCallTracking";
+import AdVisitTracking from "@/components/AdVisitTracking";
 import { OG_IMAGES, ORG_ID, ORG_REF, PERSON_ID, PERSON_REF, CANONICAL_DESCRIPTION, DISAMBIGUATION } from "@/lib/seo";
 import { PHONE_DASHED } from "@/config/contact";
 import { OPENAI_PIXEL_SNIPPET } from "@/lib/openai-pixel";
@@ -298,6 +299,7 @@ export default function RootLayout({
         <Script id="openai-pixel" strategy="afterInteractive">{OPENAI_PIXEL_SNIPPET}</Script>
         <PageViewTracker />
         <BookCallTracking />
+        <AdVisitTracking />
         {/* CHAT_API_TOKEN travels from here to Donna, in both places she renders. Read in one
             spot so the value the browser sends and the value app/api/chat/route.ts checks are
             the same variable and cannot drift; unset, both sides go quiet together. */}

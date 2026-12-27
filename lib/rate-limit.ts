@@ -26,6 +26,8 @@ export const LIMITS = {
   newsletter: { max: 5, windowSeconds: 300 },
   // The assistant: spends the platform's Anthropic key on every call.
   assistant: { max: 30, windowSeconds: 3600 },
+  // The anonymous ad counter: a landing and a few clicks per visitor, with room for shared offices.
+  visitCount: { max: 30, windowSeconds: 60 },
   // The build screen's progress poll (/api/onboard/status): one cheap read every five seconds
   // for up to six minutes, and David runs several demos an hour from one address. It shared
   // the assistant's 30-an-hour bucket until Nov 5 2026, which ran dry two and a half minutes

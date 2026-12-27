@@ -1499,3 +1499,19 @@ automation, "business audit", phone answering and appointment booking.
 - Phone answering and booking say only what /ai-agents/receptionist says.
 - The New York and contact pages link to it from their existing "Long Island" wording.
 - The chatbot comparison says "environment reserved for you", not "hardware".
+
+## ChatGPT ads: a cookie-free count of our own (Dec 27, 2026)
+
+GA4 and the OpenAI pixel report nothing until a visitor presses Accept, so most ad visitors were
+invisible. `lib/ad-visit.ts` counts three events whatever the banner says: landing, booking click
+and lead form (not newsletter). Consent, GA and the pixel are unchanged.
+
+- Stored: daily totals only (New York day, ad id, event, landing path, count), in
+  `ad_event_counts` (migration 0037). No cookie, storage or visitor id.
+- Only links with `utm_source=chatgpt` and a real ad id in `utm_content` are counted.
+- "Came from an ad" is held in memory. A full page load (reload, plain `<a>` link, new tab,
+  public/hello.html) forgets it, so clicks and leads are an undercount.
+- Counts are events, not people: a reload or a second click counts again.
+- The shared rate limiter keys rows by IP. The counting function deletes this endpoint's rows
+  older than an hour, the next time anything is counted.
+- Read with `node scripts/ad-counts.mjs`.
