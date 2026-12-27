@@ -121,7 +121,6 @@ export default function InsurancePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <AgentHero
         agentTypeId="insurance"
-        buildSlug="insurance"
         badge="Apollo[Claw] Insurance Edition"
         title={<>Write More Business.<br />Lose Fewer Renewals.</>}
         punch="The Insurance Agent. More Than AI. Your Agency's Operating System."

@@ -218,10 +218,13 @@ const nextConfig: NextConfig = {
         destination: "/ai-agents",
         permanent: true,
       },
-      // /create-an-agent is LIVE again — it now serves the "Create an Agent" landing page
-      // (app/create-an-agent/page.tsx), the destination for the email mailer. Its old 301 to
-      // /contact was removed so the route resolves to the page; re-add a redirect here only if
-      // the page is retired again.
+      {
+        // Retired Dec 27 2026 with online signup (David). It was the email mailer's landing page, so
+        // old links still arrive; the fleet page is the closest thing to what they were promised.
+        source: "/create-an-agent",
+        destination: "/ai-agents",
+        permanent: true,
+      },
       // /membership deleted (David: "not needed, just noise"). It was linked from the footer
       // Resources column, so it has been crawled. /contact is the honest destination: anyone
       // who landed there was looking for a way to work with us.

@@ -124,7 +124,6 @@ export default function CfoPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <AgentHero
         agentTypeId="cfo"
-        buildSlug="cfo"
         badge="Apollo[Claw] CFO Edition"
         title={<>Close Faster.<br />Report Smarter.</>}
         punch="The CFO Agent. More Than AI. Your Finance Operating System."

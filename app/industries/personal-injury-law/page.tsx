@@ -99,7 +99,6 @@ export default function PersonalInjuryLawPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <AgentHero
         agentTypeId="legal"
-        buildSlug="law"
         badge="Apollo[Claw] Injury Law Edition"
         title={<>Every Injured Client,<br />Answered Within Minutes.</>}
         punch="The Law Agent. More Than AI. Your Intake Operating System."

@@ -15,12 +15,12 @@ interface UseCase {
   /** No longer rendered. Hero banners carry no sub-brand wordmark per David's call. */
   logo?: { name: string; accent: string };
   /** OPT IN to the agent-branded hero the standalone sites use: the agent's own colour and
-   *  mascot, a badge, a brand-coloured punch line and a Build My Agent button.
+   *  mascot, a badge, a brand-coloured punch line and the booking button.
    *
    *  Opt-in rather than automatic because this template also serves pages with no agent behind
    *  them - receptionist and hr are functions, not products, and have no site, no mascot and no
    *  /build funnel to send anybody to. Those keep the plain centred hero. */
-  agent?: { typeId: string; buildSlug?: string; badge: string; punch: string };
+  agent?: { typeId: string; badge: string; punch: string };
 }
 
 // Hero is headline + description only: no category pill, no sub-brand wordmark.
@@ -49,7 +49,6 @@ export default function UseCaseTemplate({ uc, path }: { uc: UseCase; path?: stri
       {uc.agent ? (
         <AgentHero
           agentTypeId={uc.agent.typeId}
-          buildSlug={uc.agent.buildSlug}
           badge={uc.agent.badge}
           title={<>{uc.title} {uc.subtitle}</>}
           punch={uc.agent.punch}

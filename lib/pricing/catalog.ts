@@ -146,8 +146,8 @@ export type PlanSkuId = keyof typeof PLAN_SKUS;
 // monthly is the kind of thing a customer only notices on their second invoice.
 //
 // CUSTOM BUILD IS THE EXCEPTION, David's call: no number at all, anywhere it renders. It is
-// call-only sitewide now (no buy button reaches `advanced` on the paywall, /pricing or
-// /create-an-agent - each one routes it to a discovery call or the white-glove intake instead),
+// call-only sitewide now (no buy button reaches `advanced` on the paywall or
+// /pricing - each one routes it to a discovery call or the white-glove intake instead),
 // so a dollar figure here would read as a fixed price for something that is actually scoped and
 // quoted on the call. `amountCents` stays accurate for whatever still resolves a sold license
 // against it; it is just no longer printed as an up-front number.
