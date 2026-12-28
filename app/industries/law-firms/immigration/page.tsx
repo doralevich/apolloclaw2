@@ -8,13 +8,13 @@ import { agentOgImages } from "@/lib/seo";
 const URL = "https://apolloclaw.ai/industries/law-firms/immigration";
 
 export const metadata: Metadata = {
-  title: { absolute: "AI Agent for Immigration Law Firms | Apollo Claw" },
+  title: { absolute: "AI for Immigration Law Firms: RFE Deadline Tracking | Apollo Claw" },
   description:
     "An AI agent for immigration law firms: intake in the client's language, document checklists that chase themselves, RFE and filing deadlines tracked.",
   alternates: { canonical: URL },
   openGraph: {
     images: agentOgImages("legal"),
-    title: "AI Agent for Immigration Law Firms | Apollo Claw",
+    title: "AI for Immigration Law Firms: RFE Deadline Tracking | Apollo Claw",
     description: "Intake in the client's language, document checklists, RFE and filing deadlines tracked, status updates clients understand.",
     url: URL,
     type: "website",
@@ -50,6 +50,7 @@ const data: PracticeAreaData = {
     { title: "Time Captured on Every Case", desc: "An end-of-day prompt listing the cases each timekeeper touched, so flat-fee and hourly work alike are tracked and the firm sees where the hours go." },
   ],
   faqs: [
+    { q: "How does AI track RFE deadlines for an immigration law firm?", a: "The agent reads RFE response dates, status expirations and priority dates from your case system into one morning brief for each attorney, with early alerts. It drafts response outlines for attorney review. It reminds. Your attorneys own the calendar and anything filed with USCIS." },
     { q: "Which languages can the agent handle?", a: "Any language the firm serves clients in. It is set up with the languages you choose at intake, and it keeps the client's language through checklists and updates. A paralegal who reads the language approves anything that goes out." },
     { q: "Does it fill USCIS forms?", a: "It prepares first drafts and supporting letters from the file for the attorney to review, and it keeps the checklist that feeds them. Filing, signatures and anything submitted to USCIS or a court stay with a licensed attorney." },
     { q: "Which case management systems does it connect to?", a: "Clio, MyCase, PracticePanther, Filevine and the major immigration platforms, plus Outlook or Google Workspace for email and calendar. Every engagement is scoped to your stack." },

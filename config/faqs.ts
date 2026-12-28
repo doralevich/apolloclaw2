@@ -245,6 +245,10 @@ export const LAW_AGENT_FAQS: Faq[] = [
 
 export const INSURANCE_FAQS: Faq[] = [
   {
+    q: "What can an AI agent do for insurance agency renewals and quotes?",
+    a: "It follows up with prospects after a quote goes out and answers common questions. It starts renewal outreach 90 days out and hands non-responders to your team. Your producers step in when a decision is needed.",
+  },
+  {
     q: "What agency management systems does the Insurance Agent connect to?",
     a: "We connect to Applied Epic, Hawksoft, AMS360, EZLynx, and most major AMS platforms. We also work with spreadsheet-based systems. Every engagement is scoped individually.",
   },
@@ -295,6 +299,10 @@ export const LAW_FIRMS_FAQS: Faq[] = [
 
 export const MEDICAL_FAQS: Faq[] = [
   {
+    q: "What does an AI front desk agent do for a medical or dental practice?",
+    a: "It handles the repetitive front desk work: appointment reminders, intake collection and follow-up sequences. It books, confirms and reschedules by the rules you set, so your staff can focus on the patients in front of them.",
+  },
+  {
     q: "What EHR and practice management systems does the Medical Agent connect to?",
     a: "We connect to athenahealth, Epic, DrChrono, Kareo, Jane App, and most major EHR and practice management platforms. Every engagement is scoped individually.",
   },
@@ -317,6 +325,10 @@ export const MEDICAL_FAQS: Faq[] = [
 ];
 
 export const REAL_ESTATE_FAQS: Faq[] = [
+  {
+    q: "How does an AI assistant follow up with real estate leads?",
+    a: "It replies to a new lead within minutes, asks about timeline and needs, and schedules showings. It confirms showings, sends reminders, collects feedback and keeps your CRM current.",
+  },
   {
     q: "What CRM systems does the Real Estate Agent connect to?",
     a: "We connect to Follow Up Boss, kvCORE, BoomTown, HubSpot, Salesforce, and most major real estate CRMs. We also work with spreadsheet-based systems. Every engagement is scoped individually.",

@@ -62,7 +62,7 @@ const data: SeoLandingData = {
     title: "AI Consulting for Long Island",
     titleAccent: "Businesses",
     description:
-      "Apollo Claw is Long Island's AI consulting firm. We install custom AI agents into local businesses, no tech background required. Based in Roslyn Heights, NY.",
+      "Apollo Claw is an AI consulting firm in Roslyn Heights, NY, serving Nassau and Suffolk businesses. We build private AI agents, train your team and support you after launch. No tech background required.",
     cta: { label: "Book a Free Discovery Call", href: SCHEDULE_CONSULT_URL },
   },
   afterHero: (
