@@ -1254,9 +1254,10 @@ The pixel, consent handling and policy wording came in with #519 (`lib/openai-pi
   `/call-booked?from=cal&uid=...`, which hashes the booking id and forwards to `/call-booked/thanks`, where the event
   fires once. A rescheduled call is a separate signal and is not counted. A booking made on cal.com itself is not
   counted: its "Redirect on booking" setting needs the paid Teams plan, and David is not upgrading for it.
-- **`/call-booked/thanks` is the confirmation page**: the booked time, three next steps with the pre-call form as the one
-  button, and who the call is with. No links to browse (David, Dec 28, 2026, of "While You Wait": "that's not nice").
-  The time comes from this tab's session storage, never the address, so analytics does not see it.
+- **`/call-booked/thanks` is the confirmation page**: the booked time, an "Add to Calendar" file and the Zoom link (David,
+  Dec 28, 2026), three next steps with the pre-call form, and who the call is with. No links to browse (David, Dec 28, 2026, of "While You Wait": "that's not nice").
+  The time and link come from this tab's session storage, never the address, so analytics does not see them. The Zoom
+  button is a button and not a link for the same reason: the link can carry the meeting passcode.
 - Automatic advanced matching stays available, as #519 discloses on /cookies and /privacy.
 
 ## Answer-engine pass on the New York and legal pages (Dec 22, 2026)

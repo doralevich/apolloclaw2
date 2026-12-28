@@ -38,7 +38,7 @@ const SECTIONS: LegalSection[] = [
         rows: [
           ["Authentication session (set by Supabase)", "Keeps you signed in to the dashboard as you move between pages. Set only if you log in. Cleared when you sign out."],
           ["ac-cookie-consent-v2 (browser local storage)", "Remembers whether you accepted or declined analytics and advertising measurement, so we stop asking. Strictly speaking this is local storage rather than a cookie, but it is listed here because it works the same way from your point of view."],
-          ["ac-booked-at (browser session storage)", "Holds the time of the call you just booked, so the confirmation page can show it. It is never sent to us, and it goes when you close the tab."],
+          ["ac-booked-call (browser session storage)", "Holds the time, booking number and meeting link of the call you just booked, so the confirmation page can show them. That copy stays in your browser, and it goes when you close the tab."],
         ],
       },
       {
