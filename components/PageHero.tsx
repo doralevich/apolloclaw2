@@ -10,9 +10,11 @@ interface PageHeroProps {
   accentFirst?: boolean;
   description?: React.ReactNode;
   cta?: { label: string; href: string };
+  /** Sits above the title: the check on /call-booked/thanks. */
+  mark?: React.ReactNode;
 }
 
-export default function PageHero({ title, titleAccent, accentFirst, description, cta }: PageHeroProps) {
+export default function PageHero({ title, titleAccent, accentFirst, description, cta, mark }: PageHeroProps) {
   return (
     <section
       style={{ background: "#0B1729", color: "#ffffff" }}
@@ -46,6 +48,7 @@ export default function PageHero({ title, titleAccent, accentFirst, description,
         }}
       />
       <div className="container mx-auto px-5 md:px-8 py-10 md:py-14 text-center max-w-7xl relative z-10">
+        {mark}
         <h1
           className="font-display leading-[1.05] tracking-tight"
           style={{
