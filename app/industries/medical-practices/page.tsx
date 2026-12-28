@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { agentOgImages, ORG_REF } from "@/lib/seo";
 import AgentHero from "@/components/AgentHero";
+import WorkflowSteps, { type Workflow } from "@/components/WorkflowSteps";
 import { CaseStudiesSection } from "@/components/CaseStudiesSection";
 import { MEDICAL_FAQS, faqEntities } from "@/config/faqs";
 
@@ -109,6 +110,17 @@ const testimonials = [
 ];
 
 const faqs = MEDICAL_FAQS;
+
+const workflow: Workflow = {
+  heading: "How an Appointment Gets Kept",
+  intro: "One job, start to finish.",
+  steps: [
+    { title: "Booked by Your Rules", desc: "The agent reads availability and books by the rules you define." },
+    { title: "Confirmed and Reminded", desc: "Confirmations and reminders go out on schedule." },
+    { title: "Missed Visits Are Followed Up", desc: "Patients who miss an appointment are contacted to reschedule." },
+    { title: "Your Staff Handle the Rest", desc: "Anything clinical goes to your team." },
+  ],
+};
 
 const NAVY = "#0B1729";
 const CREAM = "#F2F1ED";
@@ -231,6 +243,8 @@ export default function HealthcarePage() {
           </a>
         </div>
       </section>
+
+      <WorkflowSteps background={CREAM2} {...workflow} />
 
       {/* FAQ */}
       <section style={{ background: CREAM }} className="py-20">

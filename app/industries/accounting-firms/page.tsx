@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import UseCaseTemplate from "@/components/UseCaseTemplate";
+import WorkflowSteps, { type Workflow } from "@/components/WorkflowSteps";
+import { ACCOUNTING_FAQS, faqEntities } from "@/config/faqs";
 import { OG_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -45,6 +47,48 @@ const uc = {
   ],
 };
 
+const workflow: Workflow = {
+  heading: "How Document Collection Works",
+  intro: "One job, start to finish.",
+  steps: [
+    { title: "The Request Goes Out", desc: "The agent sends each client a list of the documents you need." },
+    { title: "Missing Items Are Chased", desc: "It follows up on what has not arrived, so your staff do not have to." },
+    { title: "Receipt Is Confirmed", desc: "It confirms what came in and routes it to the right place." },
+    { title: "Your Team Steps In", desc: "Anything that needs professional judgment goes to your staff." },
+  ],
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://apolloclaw.ai/industries/accounting-firms#faq",
+  mainEntity: faqEntities(ACCOUNTING_FAQS),
+};
+
 export default function AccountingPage() {
-  return <UseCaseTemplate uc={uc} path="/industries/accounting-firms" />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <UseCaseTemplate uc={uc} path="/industries/accounting-firms" />
+      <WorkflowSteps background="#F2F1ED" {...workflow} />
+
+      {/* FAQ */}
+      <section style={{ background: "#FAFAF7" }} className="py-20">
+        <div className="container mx-auto max-w-7xl px-5 md:px-8">
+          <div className="text-center mb-12">
+            <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: "#D72B2B" }}>FAQ</p>
+            <h2 className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#000000" }}>Frequently Asked Questions</h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {ACCOUNTING_FAQS.map((f) => (
+              <div key={f.q} className="rounded-xl p-7" style={{ background: "#ffffff", border: "1px solid rgba(11,23,41,0.07)" }}>
+                <h3 className="font-display text-base font-bold mb-2" style={{ color: "#000000" }}>{f.q}</h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: "#000000" }}>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
 }

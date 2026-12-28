@@ -351,6 +351,21 @@ export const REAL_ESTATE_FAQS: Faq[] = [
   },
 ];
 
+export const ACCOUNTING_FAQS: Faq[] = [
+  {
+    q: "How does an AI agent collect documents for an accounting firm?",
+    a: "It sends each client a request list, follows up on missing items and confirms receipt. Your staff handle what needs professional judgment.",
+  },
+  {
+    q: "Can it help during tax season?",
+    a: "Yes. It tracks filing deadlines, extension requests and client deliverables, and drafts status updates for your clients.",
+  },
+  {
+    q: "Does it replace our accountants?",
+    a: "No. It takes on reminders, follow-up and routine questions. Judgment, advice and filings stay with your team.",
+  },
+];
+
 export const PERSONAL_INJURY_FAQS: Faq[] = [
   {
     q: "What is an AI intake agent for a personal injury law firm?",

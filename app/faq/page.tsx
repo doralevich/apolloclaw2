@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { OG_IMAGES } from "@/lib/seo";
 import {
+  ACCOUNTING_FAQS,
   CEO_AGENT_FAQS,
   CFO_AGENT_FAQS,
   COMPANY_FAQS,
@@ -53,6 +54,7 @@ const GROUPS: { id: string; title: string; href?: string; faqs: Faq[] }[] = [
   { id: "insurance", title: "Insurance", href: "/industries/insurance", faqs: INSURANCE_FAQS },
   { id: "law-firms", title: "Law Firms", href: "/industries/law-firms", faqs: LAW_FIRMS_FAQS },
   { id: "personal-injury", title: "Personal Injury Law", href: "/industries/personal-injury-law", faqs: PERSONAL_INJURY_FAQS },
+  { id: "accounting", title: "Accounting Firms", href: "/industries/accounting-firms", faqs: ACCOUNTING_FAQS },
   { id: "medical", title: "Medical Practices", href: "/industries/medical-practices", faqs: MEDICAL_FAQS },
   { id: "real-estate", title: "Real Estate", href: "/industries/real-estate", faqs: REAL_ESTATE_FAQS },
 ];

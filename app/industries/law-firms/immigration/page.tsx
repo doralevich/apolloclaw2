@@ -49,6 +49,17 @@ const data: PracticeAreaData = {
     { title: "Status Updates Clients Understand", desc: "When a receipt, biometrics notice, interview date or decision lands, the agent drafts a plain-language update in the client's language for a paralegal to approve. Clients hear from you first." },
     { title: "Time Captured on Every Case", desc: "An end-of-day prompt listing the cases each timekeeper touched, so flat-fee and hourly work alike are tracked and the firm sees where the hours go." },
   ],
+  workflow: {
+    heading: "How RFE Deadline Tracking Works",
+    intro: "The agent keeps each Request for Evidence in front of the attorney until the response is filed. It reminds. Your attorneys own the calendar.",
+    steps: [
+      { title: "The Date Is Recorded", desc: "The agent reads the response date from your case system. The date printed on the notice controls. By regulation, an RFE response period cannot exceed twelve weeks, and a Notice of Intent to Deny allows no more than thirty days (8 CFR 103.2(b)(8)(iv))." },
+      { title: "Early Alerts Go Out", desc: "The deadline appears in a morning brief for the responsible attorney, with alerts well before it is due." },
+      { title: "Documents Are Collected", desc: "The agent builds the list of evidence still needed and follows up with the client in their language, after a person approves the message." },
+      { title: "A Response Outline Is Drafted", desc: "The agent prepares a draft outline from the file for attorney review." },
+      { title: "The Attorney Files", desc: "Filing, signatures and anything sent to USCIS stay with a licensed attorney." },
+    ],
+  },
   faqs: [
     { q: "How does AI track RFE deadlines for an immigration law firm?", a: "The agent reads RFE response dates, status expirations and priority dates from your case system into one morning brief for each attorney, with early alerts. It drafts response outlines for attorney review. It reminds. Your attorneys own the calendar and anything filed with USCIS." },
     { q: "Which languages can the agent handle?", a: "Any language the firm serves clients in. It is set up with the languages you choose at intake, and it keeps the client's language through checklists and updates. A paralegal who reads the language approves anything that goes out." },
