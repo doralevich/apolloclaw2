@@ -302,7 +302,7 @@ export default function AiAssistantForCeoPost() {
                 Book a discovery call, 30 minutes to an hour. We&apos;ll show you exactly how the CEO Agent would be
                 configured for your organization: your systems, your workflows, your priorities.
               </p>
-              <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer">
+              <a href="https://cal.com/therealdaveo/apollo-claw" target="_blank" rel="noopener noreferrer">
                 <Button variant="cta" size="lg">Book a Discovery Call</Button>
               </a>
             </div>
@@ -351,7 +351,7 @@ export default function AiAssistantForCeoPost() {
                 30 minutes to an hour. No obligation.
               </p>
               <a
-                href="https://cal.com/therealdaveo/dbdo-consultation"
+                href="https://cal.com/therealdaveo/apollo-claw"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block"

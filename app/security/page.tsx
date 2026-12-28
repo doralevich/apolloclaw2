@@ -52,7 +52,7 @@ const LABEL = "#000000";
 const BORDER = "rgba(0,0,0,0.08)";
 const GREEN = "#1E8E3E";
 const AMBER = "#B8860B";
-const CALENDLY = "https://cal.com/therealdaveo/dbdo-consultation";
+const CALENDLY = "https://cal.com/therealdaveo/apollo-claw";
 
 function Kicker({ children }: { children: React.ReactNode }) {
   return (

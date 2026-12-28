@@ -49,7 +49,7 @@ const resourceLinks = [
   { label: "Contact", to: "/contact" },
   {
     label: "Get Started",
-    to: "https://cal.com/therealdaveo/dbdo-consultation",
+    to: "https://cal.com/therealdaveo/apollo-claw",
     external: true,
   },
 ];
@@ -201,7 +201,7 @@ export default function Footer() {
               </a>
               <div className="mt-5">
                 <a
-                  href="https://cal.com/therealdaveo/dbdo-consultation"
+                  href="https://cal.com/therealdaveo/apollo-claw"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center whitespace-nowrap font-bold transition-all hover:brightness-110"

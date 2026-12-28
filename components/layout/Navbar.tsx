@@ -59,7 +59,7 @@ const CONTACT_EMAIL = "hello@apolloclaw.ai";
 import { AGENTS, externalLinkProps } from "@/config/navigation";
 
 
-const CONSULT_URL = "https://cal.com/therealdaveo/dbdo-consultation";
+const CONSULT_URL = "https://cal.com/therealdaveo/apollo-claw";
 
 interface NavGroup {
   kind: "group";

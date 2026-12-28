@@ -244,7 +244,7 @@ export default function CfoPage() {
           <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "#000000" }}>
             Every CFO Agent deployment is set up around your organization. Book a discovery call and we will scope yours with you.
           </p>
-          <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 15, padding: "14px 32px", borderRadius: 8, textDecoration: "none" }}>
+          <a href="https://cal.com/therealdaveo/apollo-claw" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 15, padding: "14px 32px", borderRadius: 8, textDecoration: "none" }}>
             Book a Discovery Call
           </a>
         </div>

@@ -104,9 +104,10 @@ agent type.
 
 ## Booking link
 
-**`https://cal.com/therealdaveo/dbdo-consultation`**, on apolloclaw.ai and on every agent site (David,
-Dec 28, 2026). The agent sites used a second event, `apollo-claw`, until then. If it turns up on any of
-them, replace it. The same change moved them from (917) 363-5487 to the main number, 516-814-9976.
+**`https://cal.com/therealdaveo/apollo-claw`** (David, Dec 28, 2026). David has two calendars: this one is
+Apollo Claw's, and `dbdo-consultation` is the other one. apolloclaw.ai used `dbdo-consultation` until this change,
+and the ten agent sites were moved onto it earlier the same day. They still point there until they are moved back.
+The agent sites carry the main number, 516-814-9976.
 
 A call booked from an agent site counts in ChatGPT Ads only if the booker accepts cookies on
 apolloclaw.ai, where `/call-booked` lands them. The agent sites do not load that pixel.
@@ -1250,7 +1251,7 @@ The pixel, consent handling and policy wording came in with #519 (`lib/openai-pi
 
 - **It counts bookings, not clicks.** Booking happens on cal.com, so cal.com sends the booker to
   `/call-booked?from=cal`, which drops their name and email and forwards to `/call-booked/thanks`, where the
-  event fires once. Until "Redirect on booking" is set in the cal.com event type, no booking is counted.
+  event fires once. Until "Redirect on booking" is set on the `apollo-claw` event in cal.com, no booking is counted.
 - Automatic advanced matching stays available, as #519 discloses on /cookies and /privacy.
 
 ## Answer-engine pass on the New York and legal pages (Dec 22, 2026)

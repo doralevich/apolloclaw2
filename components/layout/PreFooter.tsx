@@ -1,6 +1,6 @@
 import { H2, RED, Section, TAN, TAN_INK_MUTED } from "@/components/home/ui";
 
-const CONSULT_URL = "https://cal.com/therealdaveo/dbdo-consultation";
+const CONSULT_URL = "https://cal.com/therealdaveo/apollo-claw";
 
 // The standing CTA above the footer on every marketing page, per David's call that pages should
 // end consistently sitewide. Rendered once from RootShell, so pages that previously closed with
