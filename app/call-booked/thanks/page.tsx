@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
-import BookedTime from "@/components/BookedTime";
+import { BookedCallActions, BookedTime } from "@/components/BookedCall";
 import CallBookedConversion from "@/components/CallBookedConversion";
 import PageHero from "@/components/PageHero";
 import { H2, PrimaryButton, RED, Section, TAN } from "@/components/home/ui";
@@ -52,7 +52,9 @@ export default function CallBookedPage() {
             Thank you. We look forward to talking with you.
           </>
         }
-      />
+      >
+        <BookedCallActions />
+      </PageHero>
 
       <Section bg={TAN}>
         <H2 light>Here&apos;s What Happens Next.</H2>

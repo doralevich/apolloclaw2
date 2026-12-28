@@ -12,9 +12,11 @@ interface PageHeroProps {
   cta?: { label: string; href: string };
   /** Sits above the title: the check on /call-booked/thanks. */
   mark?: React.ReactNode;
+  /** Sits below the description: the calendar and Zoom buttons on /call-booked/thanks. */
+  children?: React.ReactNode;
 }
 
-export default function PageHero({ title, titleAccent, accentFirst, description, cta, mark }: PageHeroProps) {
+export default function PageHero({ title, titleAccent, accentFirst, description, cta, mark, children }: PageHeroProps) {
   return (
     <section
       style={{ background: "#0B1729", color: "#ffffff" }}
@@ -84,6 +86,7 @@ export default function PageHero({ title, titleAccent, accentFirst, description,
             {description}
           </p>
         )}
+        {children}
         {cta && (
           <div style={{ marginTop: 24 }}>
             <a
