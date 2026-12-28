@@ -101,6 +101,9 @@ const data: SeoLandingData = {
         { label: "Medical Practices", desc: "The agent collects intake, sends reminders and runs follow-ups by the rules you set.", href: "/industries/medical-practices" },
         { label: "Founders and Executives", desc: "Inbox triaged, meetings prepared, follow-ups drafted for your approval.", href: "/ai-agents/ceo" },
         { label: "Finance Teams", desc: "A daily cash view, invoice follow-up and flagged exceptions.", href: "/ai-agents/cfo" },
+        { label: "Accounting Firms", desc: "A document is missing. The agent asks the client for it and follows up.", href: "/industries/accounting-firms" },
+        { label: "Personal Injury", desc: "An injury inquiry arrives. The agent collects the facts and books the consultation.", href: "/industries/personal-injury-law" },
+        { label: "Immigration", desc: "A filing window approaches. The agent flags it for the attorney and chases missing documents.", href: "/industries/law-firms/immigration" },
       ],
     },
     {

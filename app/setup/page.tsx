@@ -377,7 +377,7 @@ export default function SetupPage() {
               <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M5 13.5L10 18.5L21 8" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </div>
             <h2 style={{ fontSize: 28, fontWeight: 900, color: TX, margin: "0 0 12px", letterSpacing: "-0.02em" }}>Setup complete.</h2>
-            <p style={{ fontSize: 14, color: TXM, lineHeight: 1.7, maxWidth: 400, margin: "0 auto 8px" }}>David will configure your Mac Mini and reach out to schedule your first Zoom session within 2 business days.</p>
+            <p style={{ fontSize: 14, color: TXM, lineHeight: 1.7, maxWidth: 400, margin: "0 auto 8px" }}>David will set up your agent and reach out to schedule your first Zoom session within 2 business days.</p>
             <p style={{ fontSize: 14, color: TXM, lineHeight: 1.7, maxWidth: 400, margin: "0 auto 36px" }}>Questions in the meantime: <a href="mailto:hello@apolloclaw.ai" style={{ color: R, textDecoration: "none", fontWeight: 600 }}>hello@apolloclaw.ai</a></p>
             <a href="https://apolloclaw.ai" style={{ display: "inline-block", background: R, color: "#fff", fontWeight: 800, fontSize: 15, padding: "14px 36px", borderRadius: 6, textDecoration: "none" }}>Return to Apollo[Claw] →</a>
           </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { agentOgImages, ORG_REF } from "@/lib/seo";
 import AgentHero from "@/components/AgentHero";
+import WorkflowSteps, { type Workflow } from "@/components/WorkflowSteps";
 import { CaseStudiesSection } from "@/components/CaseStudiesSection";
 import { INSURANCE_FAQS, faqEntities } from "@/config/faqs";
 
@@ -109,6 +110,17 @@ const testimonials = [
 ];
 
 const faqs = INSURANCE_FAQS;
+
+const workflow: Workflow = {
+  heading: "How a Renewal Gets Worked",
+  intro: "One job, start to finish.",
+  steps: [
+    { title: "Outreach Starts Early", desc: "Renewal outreach starts 90 days out." },
+    { title: "Clients Are Contacted", desc: "The agent reaches each client on schedule and answers common questions." },
+    { title: "Non-Responders Are Escalated", desc: "Clients who do not reply go to your team." },
+    { title: "Your Producer Decides", desc: "Coverage advice and anything that needs a licensed person stays with your producers." },
+  ],
+};
 
 const NAVY = "#0B1729";
 const CREAM = "#F2F1ED";
@@ -225,6 +237,8 @@ export default function InsurancePage() {
           </a>
         </div>
       </section>
+
+      <WorkflowSteps background={CREAM2} {...workflow} />
 
       {/* FAQ */}
       <section style={{ background: CREAM }} className="py-20">

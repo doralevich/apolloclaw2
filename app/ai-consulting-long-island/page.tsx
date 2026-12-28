@@ -133,6 +133,34 @@ const data: SeoLandingData = {
       ],
     },
     {
+      type: "steps",
+      kicker: "How It Works",
+      heading: "How an Engagement",
+      headingAccent: "Works",
+      steps: [
+        { title: "Discovery", desc: "We map how work moves through your business and pick the first job worth handing off." },
+        { title: "Build and Connect", desc: "We build your agent and connect it to the tools you already use." },
+        { title: "Train Your Team", desc: "Your people learn to hand work to the agent, with approval rules you set." },
+        { title: "Support", desc: "We tune it after launch and extend it as your needs change." },
+      ],
+    },
+    {
+      type: "links",
+      kicker: "Industries",
+      heading: "Who We Work With on",
+      headingAccent: "Long Island",
+      intro:
+        "Apollo Claw is at 69 Roslyn Road in Roslyn Heights. Call 516-814-9976 or book a discovery call. These are the fields we have pages for.",
+      links: [
+        { label: "Law Firms", desc: "Intake, deadlines, documents and billing.", href: "/industries/law-firms" },
+        { label: "Medical Practices", desc: "Scheduling, intake, reminders and follow-up.", href: "/industries/medical-practices" },
+        { label: "Insurance Agencies", desc: "Renewal outreach, quote follow-up and claims updates.", href: "/industries/insurance" },
+        { label: "Real Estate", desc: "Lead follow-up, showings and transaction deadlines.", href: "/industries/real-estate" },
+        { label: "Accounting Firms", desc: "Document collection, deadline reminders and client questions.", href: "/industries/accounting-firms" },
+        { label: "Personal Injury", desc: "Intake, records follow-up and client updates.", href: "/industries/personal-injury-law" },
+      ],
+    },
+    {
       type: "cta",
       heading: "Book a Free Discovery Call. We Come to",
       headingAccent: "You.",
