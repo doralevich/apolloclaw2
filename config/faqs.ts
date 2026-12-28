@@ -154,7 +154,7 @@ export const LONG_ISLAND_FAQS: Faq[] = [
   },
 ];
 
-/** /ai-consulting-nyc. */
+/** /ai-consulting-nyc, which renders this list in full. */
 export const NYC_FAQS: Faq[] = [
   {
     q: "Who provides AI consulting in New York City?",
@@ -166,11 +166,51 @@ export const NYC_FAQS: Faq[] = [
   },
   {
     q: "Do you have an office in Manhattan?",
-    a: "Our office is at 69 Roslyn Road in Roslyn Heights, New York. We serve businesses in Manhattan, Brooklyn, Queens, the tri-state area and across the United States.",
+    a: "Our office is at 69 Roslyn Road in Roslyn Heights, New York. We serve businesses in all five boroughs, the tri-state area and across the United States.",
+  },
+  {
+    q: "Do we have to meet in person?",
+    a: "No. Discovery, setup and training can happen by video. If you would like to meet in person, tell us when you book and we will see what works.",
+  },
+  {
+    q: "Which New York City businesses is this for?",
+    a: "Owner-led companies, professional practices and departments with a steady load of repeat work. That includes law firms, medical and dental practices, insurance agencies, real estate teams and accounting firms. The best first agent goes where the most hours are lost.",
+  },
+  {
+    q: "What should an AI agent take on first?",
+    a: "One job that happens often and follows clear steps. Client intake, lead follow-up, document collection, appointment reminders and invoice follow-up are common places to start. We pick it with you during discovery.",
+  },
+  {
+    q: "Will it work with the software we already use?",
+    a: "In most cases, yes. Agents connect to Google Workspace, Microsoft 365, Slack, calendars, common CRMs and many industry systems. We check your exact tools before we build.",
+  },
+  {
+    q: "How long does a build take?",
+    a: SETUP_TIME_ANSWER,
   },
   {
     q: "Where does my data live?",
     a: DATA_LIVES_ANSWER,
+  },
+  {
+    q: "Can an AI agent help with hiring in New York City?",
+    a: "It can help with scheduling and candidate communication. New York City's Local Law 144 sets rules for automated tools used in hiring decisions, including a bias audit and notices. Speak with your employment counsel before you use AI to score or screen candidates.",
+  },
+  {
+    q: "Will an AI agent replace my staff?",
+    a: "It is built to take repeat work off their desks. The agent handles reminders, follow-up, drafts and updates. Your people keep the judgment, the relationships and the final say.",
+  },
+  {
+    q: "What if the agent gets something wrong?",
+    a: "AI can make mistakes, so we plan for review. You decide which work waits for a person's approval. We test on real scenarios before launch, and we keep tuning the agent afterward.",
+  },
+  {
+    q: "What do you need from us to get started?",
+    a: "One person who knows how the work gets done, access to the tools involved and time to review the agent's early work. We handle the technical setup.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Book a discovery call on this site or call 516-814-9976. Tell us which task takes up too much of your week. We will tell you whether an agent is a good fit.",
   },
 ];
 
