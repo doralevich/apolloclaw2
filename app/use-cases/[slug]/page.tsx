@@ -99,8 +99,7 @@ export default async function UseCasePage({ params }: Props) {
                         {o.label}
                       </Link>
                       <span className="font-body text-[13px]" style={{ color: "#000000" }}>
-                        {" "}
-                        &mdash; {o.summary}
+                        : {o.summary}
                       </span>
                     </li>
                   ))}
