@@ -76,34 +76,41 @@ masthead. Cutting a background out afterwards works only on a lossless source: i
 tried on the JPEG mascots and chewed the robots' white bodies to pieces, and it worked
 cleanly on the marketing PNG. Ask for a transparent export rather than repairing one.
 
-## Calls to action: always offer both paths
+## Calls to action: "Book a Discovery Call", and nothing else
 
-Every marketing site offers **both** options, in every CTA location (nav, hero, pricing
-section, closing CTA):
+Every marketing site has **one** call to action, in every CTA location (nav, hero, closing CTA):
+**Book a Discovery Call**, which opens the booking link below. David, Dec 28, 2026: clients do not
+register and build their agent online. This replaces the older rule that every site offered both
+"Build Your Agent" and "Schedule a Consultation".
 
-- **Build Your Agent** → `https://www.apolloclaw.ai/onboard?agent=<slug>` (self-serve purchase; the older `/build/<slug>` links redirect)
-- **Schedule a Consultation** → the booking link below (custom, scoped engagement)
+- apolloclaw.ai switched in #523. The Law, CEO, CFO, Sales, Recruiting, Marketing, Medical,
+  Insurance, Real Estate and Personal sites each have a pull request of the same name.
+- The College Agent site is the exception and keeps its own signup until David says otherwise.
+- `/onboard?agent=<slug>` still works, by private link, for clients David sends there. The old
+  `/build/<slug>` addresses still redirect to it. Do not link either from a marketing page.
+- Copy that assumed online signup went with the buttons: "running in fifteen minutes", "two ways to
+  start", "see the price before you pay". Do not bring it back.
 
-Rejected alternatives: consult-only (loses self-serve entirely), and build-in-nav-only
-(the page then says "priced on a call" while the button leads to a fixed price — an
-inconsistency a visitor will notice).
+## Pricing: never on a marketing page
 
-## Pricing: the price lives in the funnel, not on the sites
+No public page states or hints at what an agent or setup costs (David, Dec 25, 2026). The answer to
+"What does it cost?" is that it depends on the client's systems and scope, and that it is scoped on a
+discovery call. The price appears in the checkout, the signed-in app and the billing section of
+`/terms`, and nowhere else.
 
-The self-serve price is **not printed on the marketing sites**. The customer sees it in
-the checkout, before paying anything. The sites say there are two ways to start and that
-custom deployments are scoped and priced during a consultation.
-
-Why: it keeps custom engagements quotable on their own merits instead of being anchored
-to the self-serve number.
-
-Self-serve currently runs on the existing bundle checkout (Basic license + monthly
-managed hosting, `lib/pricing/catalog.ts`). Per-vertical pricing is possible later; it
-would be a catalog entry per agent type.
+The checkout runs on the existing bundle (Basic license + monthly managed hosting,
+`lib/pricing/catalog.ts`). Per-vertical pricing is possible later; it would be a catalog entry per
+agent type.
 
 ## Booking link
 
-**`https://cal.com/therealdaveo/apollo-claw`** — cal.com, everywhere.
+cal.com, everywhere, but two different events today:
+
+- apolloclaw.ai: **`https://cal.com/therealdaveo/dbdo-consultation`**
+- The standalone agent sites: **`https://cal.com/therealdaveo/apollo-claw`**
+
+Moving the agent sites to the first one is David's call and still open. Until then, a booking made from
+an agent site does not reach `/call-booked`, so it is not counted as a ChatGPT Ads conversion.
 
 The old Calendly link (`calendly.com/therealdaveo/apolloai`) is **stale**. If it turns up
 on any site, replace it.
@@ -195,7 +202,8 @@ The admin god-view is **two tabs**, not three:
 ## Where the three sites stand
 
 All three are migrated, on Vercel, serving, and now **multi-page Next.js apps**. Each has
-its own repo, its own accent color, and both-paths CTAs into its `/build/<slug>` funnel.
+its own repo and its own accent color. The funnel column is the private-link address: the sites
+themselves no longer link to it (see "Calls to action").
 
 | Site | Repo | Funnel |
 |---|---|---|
@@ -1234,8 +1242,7 @@ David: clients should not register and build an agent online. Every page now lea
 - "Build My Agent" is gone from the agent, industry and law comparison pages (`components/AgentHero.tsx`), and
   /create-an-agent is deleted and redirects to /ai-agents. The login and /pre-call links book a call.
 - **`/onboard` still works** (noindex, unlinked) so a client can be sent a private link to pay and set up.
-- **Not changed:** the standalone agent sites, whose Build buttons land on `/onboard?agent=<slug>`. This
-  reverses "both options in every CTA" for apolloclaw.ai only.
+- The standalone agent sites followed on Dec 28, 2026, all but College. See "Calls to action" near the top.
 
 ## ChatGPT Ads: booked calls (Dec 26, 2026)
 
