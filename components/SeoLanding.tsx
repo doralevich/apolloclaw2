@@ -19,8 +19,8 @@ export interface ColumnsSection {
   kicker?: string;
   heading: string;
   headingAccent?: string;
-  intro?: string;
-  items: { title: string; desc: string }[];
+  intro?: React.ReactNode;
+  items: { title: string; desc: React.ReactNode }[];
 }
 export interface StepsSection {
   type: "steps";
@@ -48,7 +48,7 @@ export interface CtaSection {
   type: "cta";
   heading: string;
   headingAccent?: string;
-  sub?: string;
+  sub?: React.ReactNode;
   button: { label: string; href: string };
 }
 // Two options side by side, one row per thing a buyer weighs. The comparison pages (Oct 19

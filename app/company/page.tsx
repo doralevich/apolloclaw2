@@ -67,7 +67,12 @@ const SERVES = [
 const PANELS = [
   {
     title: "Headquartered in Roslyn Heights, New York.",
-    body: "We serve New York City, Long Island and businesses across the United States.",
+    body: (
+      <>
+        We serve <Link href="/ai-consulting-nyc" className="underline">New York City</Link>,{" "}
+        <Link href="/ai-consulting-long-island" className="underline">Long Island</Link> and businesses across the United States.
+      </>
+    ),
     link: { label: "Contact Us", href: "/contact" },
   },
   {
@@ -184,20 +189,24 @@ export default function CompanyPage() {
       <Section bg="#FFFFFF">
         <div className="grid gap-6 md:grid-cols-2">
           {PANELS.map((p) => (
-            <Link
+            // Not one big <a>: a body may hold its own links. The bottom link stretches over the card.
+            <div
               key={p.title}
-              href={p.link.href}
-              className="group flex flex-col rounded-2xl p-8 transition-shadow hover:shadow-[0_14px_40px_rgba(11,23,41,0.1)] md:p-10"
-              style={{ background: TAN, textDecoration: "none" }}
+              className="relative flex flex-col rounded-2xl p-8 transition-shadow hover:shadow-[0_14px_40px_rgba(11,23,41,0.1)] md:p-10"
+              style={{ background: TAN }}
             >
               <h2 className="font-heading text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold leading-[1.12] tracking-tight" style={{ color: TAN_INK, textWrap: "balance" }}>
                 {p.title}
               </h2>
-              <p className="font-body mb-8 mt-3 max-w-[28rem] text-[17px] leading-[1.55]" style={{ color: TAN_INK_MUTED }}>{p.body}</p>
-              <span className="font-heading mt-auto text-[15px] font-bold" style={{ color: TAN_INK }}>
+              <p className="font-body mb-8 mt-3 max-w-[28rem] text-[17px] leading-[1.55] [&_a]:relative [&_a]:z-10" style={{ color: TAN_INK_MUTED }}>{p.body}</p>
+              <Link
+                href={p.link.href}
+                className="font-heading mt-auto text-[15px] font-bold after:absolute after:inset-0 after:rounded-2xl"
+                style={{ color: TAN_INK, textDecoration: "none" }}
+              >
                 {p.link.label} <span aria-hidden style={{ color: RED }}>→</span>
-              </span>
-            </Link>
+              </Link>
+            </div>
           ))}
         </div>
       </Section>

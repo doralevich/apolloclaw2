@@ -1470,6 +1470,7 @@ David: "Questions before Users Buy, shouldn't that go in FAQ?" The question list
 page has one line and a link (components/FaqLink.tsx) to its group on /faq, which already carried
 every one of those questions. This replaces the Oct 27 rule that those pages show their own list.
 Pages for one agent, one industry or one comparison keep theirs.
+Dec 28, 2026: /ai-consulting-nyc shows its own list again; see the end of this file.
 
 ## The FAQ page is an accordion (Dec 26, 2026)
 
@@ -1525,3 +1526,17 @@ and lead form (not newsletter). Consent, GA and the pixel are unchanged.
 - The shared rate limiter keys rows by IP. The counting function deletes this endpoint's rows
   older than an hour, the next time anything is counted.
 - Read with `node scripts/ad-counts.mjs`.
+
+## The New York City page is built out, with its own FAQ (Dec 28, 2026)
+
+David asked for /ai-consulting-nyc to be built out and expansive, because New York City is a big market.
+
+- The page renders NYC_FAQS in full and carries matching FAQPage markup. This is an exception to the Dec 25 rule
+  ("Questions Buyers Ask" lives on /faq) for this page only. The list still lives in config/faqs.ts, so /faq shows
+  the same words.
+- Service claims restate what other pages already say. It names no clients, results or prices, and it gives the
+  office as Roslyn Heights.
+- Local Law 144 and the SHIELD Act are described from the city's and the Attorney General's own pages, both
+  linked. Recheck them when the page is next edited.
+- Components: SeoLanding accepts links inside column text, section intros and the closing line.
+- Links in: the footer, /contact, /company and the Long Island page now link to it.

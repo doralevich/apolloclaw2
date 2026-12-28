@@ -90,6 +90,7 @@ const data: SeoLandingData = {
         { label: "AI Agents", desc: "See the agents we build, from the CEO and CFO Agents to sales and recruiting.", href: "/ai-agents" },
         { label: "AI Agents for Business", desc: "A plain-English guide to what an agent is, who it is for and how it gets to work.", href: "/ai-agent-for-business" },
         { label: "Talk to Us", desc: "Tell us where your week goes. Our office is in Roslyn Heights, NY.", href: "/contact" },
+        { label: "New York City Businesses", desc: "We serve all five boroughs too. See the industries, the workflows and how an engagement works.", href: "/ai-consulting-nyc" },
       ],
     },
     {
