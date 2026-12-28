@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { BOOKED_AT_KEY } from "@/components/BookedTime";
 import { CAL_EVENT, CAL_EVENT_URL } from "@/config/scheduling";
 
 // The cal.com calendar, on our own page (/book).
@@ -11,7 +12,8 @@ import { CAL_EVENT, CAL_EVENT_URL } from "@/config/scheduling";
 // see it, and the thank-you page counts the call once. A rescheduled call is a different event
 // (rescheduleBookingSuccessfulV2) and is deliberately not listened for.
 //
-// Nothing about the booker is read here except the booking id.
+// Nothing about the booker is read here except the booking id and the time they picked. The time stays in
+// this tab, for the confirmation page to show (components/BookedTime.tsx).
 
 const EMBED_JS = "https://app.cal.com/embed/embed.js";
 const NAMESPACE = "discovery";
@@ -22,7 +24,7 @@ type CalFn = ((...args: unknown[]) => void) & {
   loaded?: boolean;
 };
 type CalWindow = Window & { Cal?: CalFn };
-type BookedEvent = { detail?: { data?: { uid?: string } } };
+type BookedEvent = { detail?: { data?: { uid?: string; startTime?: string } } };
 
 // cal.com's loader, unminified: calls are queued until the script arrives.
 function loadCal(onError: () => void): CalFn {
@@ -80,6 +82,11 @@ export default function BookingCalendar() {
       to.searchParams.set("from", "cal");
       const uid = e.detail?.data?.uid;
       if (uid) to.searchParams.set("uid", uid);
+      const start = e.detail?.data?.startTime;
+      try {
+        if (start) sessionStorage.setItem(BOOKED_AT_KEY, start);
+        else sessionStorage.removeItem(BOOKED_AT_KEY);
+      } catch {}
       window.location.assign(to);
     };
 

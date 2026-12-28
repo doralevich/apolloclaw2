@@ -109,8 +109,8 @@ Every booking button on apolloclaw.ai goes there, in the same tab; `config/sched
 cal.com event behind it, `therealdaveo/apollo-claw`. David has a second calendar, `dbdo-consultation`, whose event is
 titled for his other business. Do not send Apollo Claw visitors to it.
 
-The ten agent sites still link to `dbdo-consultation`. They move to https://apolloclaw.ai/book once it is live, which
-also lets their bookings count in ChatGPT Ads if the booker accepts cookies on apolloclaw.ai. They carry the main
+The ten agent sites get the same address in their own pull requests (Dec 28, 2026), so their bookings count in ChatGPT
+Ads too if the booker accepts cookies on apolloclaw.ai. They carry the main
 number, 516-814-9976.
 
 The old Calendly link (`calendly.com/therealdaveo/apolloai`) is **stale**. If it turns up
@@ -1254,6 +1254,9 @@ The pixel, consent handling and policy wording came in with #519 (`lib/openai-pi
   `/call-booked?from=cal&uid=...`, which hashes the booking id and forwards to `/call-booked/thanks`, where the event
   fires once. A rescheduled call is a separate signal and is not counted. A booking made on cal.com itself is not
   counted: its "Redirect on booking" setting needs the paid Teams plan, and David is not upgrading for it.
+- **`/call-booked/thanks` is the confirmation page**: the booked time, three next steps with the pre-call form as the one
+  button, and who the call is with. No links to browse (David, Dec 28, 2026, of "While You Wait": "that's not nice").
+  The time comes from this tab's session storage, never the address, so analytics does not see it.
 - Automatic advanced matching stays available, as #519 discloses on /cookies and /privacy.
 
 ## Answer-engine pass on the New York and legal pages (Dec 22, 2026)
