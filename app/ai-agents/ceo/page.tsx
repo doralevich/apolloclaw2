@@ -271,7 +271,7 @@ export default function CeoPage() {
             Every CEO Bot deployment is set up around your organization. Book a discovery call and we will scope yours with you.
           </p>
           <a
-            href="https://cal.com/therealdaveo/dbdo-consultation"
+            href="https://cal.com/therealdaveo/apollo-claw"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110"

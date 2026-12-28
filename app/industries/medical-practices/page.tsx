@@ -238,7 +238,7 @@ export default function HealthcarePage() {
             </svg>
             <span className="font-mono text-xs font-bold uppercase tracking-widest" style={{ color: "#000000", opacity: 0.7 }}>Private by Design</span>
           </div>
-          <a href="https://cal.com/therealdaveo/dbdo-consultation" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 15, padding: "14px 32px", borderRadius: 8, textDecoration: "none" }}>
+          <a href="https://cal.com/therealdaveo/apollo-claw" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 15, padding: "14px 32px", borderRadius: 8, textDecoration: "none" }}>
             Book a Discovery Call
           </a>
         </div>

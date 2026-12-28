@@ -113,7 +113,7 @@ export default function UseCaseTemplate({ uc, path }: { uc: UseCase; path?: stri
             </p>
             <div style={{ marginTop: 24 }}>
               <a
-                href="https://cal.com/therealdaveo/dbdo-consultation"
+                href="https://cal.com/therealdaveo/apollo-claw"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110"
