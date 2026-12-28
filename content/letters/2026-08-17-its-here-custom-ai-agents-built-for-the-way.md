@@ -17,7 +17,7 @@ Your Personalized Agent learns how you work and remembers it. It works inside th
 - Connects with Telegram, Slack, and WhatsApp.
 - Email, sales, priorities. Briefed by 7am.
 
-[Create Your Agent](/create-an-agent)
+[Create Your Agent](/ai-agents)
 
 ## What's New at Apollo[Claw]: Two Things Worth Knowing
 
