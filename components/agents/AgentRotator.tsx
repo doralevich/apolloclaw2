@@ -9,8 +9,7 @@ import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 
 type Slide = { label: string; line: string; to: string; robot: string };
 
-// The order is David's (Dec 25 2026: the CEO, then the CFO, then the Medical). The receptionist has no
-// robot of its own yet, so it borrows the general Apollo Claw one.
+// The order is David's (Dec 25 2026: the CEO, then the CFO, then the Medical).
 const SLIDES: Slide[] = [
   { label: "The CEO Agent", line: "Runs your inbox and calendar, tracks every follow-up, and briefs you before every meeting.", to: "/ai-agents/ceo", robot: "/agents/robots/ceo.webp" },
   { label: "The CFO Agent", line: "Watches your cash, follows up on invoices, and has the reports ready for close.", to: "/ai-agents/cfo", robot: "/agents/robots/cfo.webp" },
@@ -21,7 +20,7 @@ const SLIDES: Slide[] = [
   { label: "The Real Estate Agent", line: "Answers leads in minutes, schedules showings, and drafts your listings.", to: "/industries/real-estate", robot: "/agents/robots/real-estate.webp" },
   { label: "The Recruiting Agent", line: "Screens candidates, schedules interviews, and keeps every applicant moving.", to: "/ai-agents/recruiting", robot: "/agents/robots/recruiting.webp" },
   { label: "The Personal Agent", line: "Handles your inbox, calendar and research, so your attention stays on what matters.", to: "/ai-agents/personal-assistant", robot: "/agents/robots/personal.webp" },
-  { label: "The AI Receptionist", line: "Answers every call, takes the details that matter, and books the appointment.", to: "/ai-agents/receptionist", robot: "/images/create-an-agent-how-built.png" },
+  { label: "The AI Receptionist", line: "Answers every call, takes the details that matter, and books the appointment.", to: "/ai-agents/receptionist", robot: "/agents/robots/receptionist.webp" },
 ];
 
 const HOLD_MS = 4500;

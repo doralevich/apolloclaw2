@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "Can our IT person work alongside you?",
-    a: "Yes, and it goes faster when they do. They know the systems and the permissions; we know the runtime and the agent files. The 30 days of hands-on onboarding is where that handover happens.",
+    a: "Yes, and it goes faster when they do. They know the systems and the permissions; we know the runtime and the agent files. The handover happens as we build it together.",
   },
   {
     q: "What if we already started in house and got stuck?",
@@ -102,7 +102,7 @@ const data: SeoLandingData = {
         { label: "The agent's files", a: "Written by whoever installed it, in whatever shape they chose.", b: "Written from your intake in your words, and yours to read and change." },
         { label: "Privacy and security", a: "Wherever your person put it. Often a laptop at first.", b: "Private and secure from day one: encrypted, locked down and reserved for your business." },
         { label: "Permissions and rules", a: "Decided as you go, usually after something goes out that should have been a draft.", b: "Decided before anything is connected, written down, and enforced by the runtime." },
-        { label: "The first 30 days", a: "Whatever time your person has left over.", b: "Hands-on onboarding and co-training with every custom build, with support a message away after." },
+        { label: "The first 30 days", a: "Whatever time your person has left over.", b: "Training for your team, with support a message away." },
         { label: "When something breaks", a: "Your person reads the logs, if they still work for you.", b: "We read the logs; it is the job." },
         { label: "What you keep if you part ways", a: "Everything, and the knowledge in one person's head.", b: "Everything: the hardware or server, the files, the agent and its memory." },
       ],

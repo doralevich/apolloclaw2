@@ -28,7 +28,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "What does support look like after launch?",
-    a: "Help is a message away: chat with our team on Telegram, or email support. Hands-on onboarding and 30 days of training are available as an add-on, and come with every custom build.",
+    a: "Help is a message away: chat with our team on Telegram, or email support. We also show your team how to hand work to the agent.",
   },
   {
     q: "Is this a fit for a business my size?",
@@ -102,7 +102,7 @@ export const FLEET_FAQS: Faq[] = [
   },
   {
     q: "What happens after launch?",
-    a: "Hosting, monitoring and updates are part of every plan, and hands-on training and support come with every custom build. The agent keeps learning your preferences, and you can add a second agent or a department when the first one has earned it.",
+    a: "Hosting, monitoring and updates are part of every plan, and our team stays a message away. The agent keeps learning your preferences, and you can add a second agent or a department when the first one has earned it.",
   },
 ];
 

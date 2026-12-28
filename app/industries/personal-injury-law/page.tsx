@@ -35,7 +35,7 @@ const jsonLd = {
       "@id": "https://apolloclaw.ai/industries/personal-injury-law#service",
       name: "AI Intake Specialist for Personal Injury Law Firms",
       description:
-        "AI agent for personal injury law firms that captures intake 24/7, triages new injury inquiries, runs follow-up sequences, chases documents, and keeps clients updated through long case timelines.",
+        "AI agent for personal injury law firms that captures intake after hours and on weekends, triages new injury inquiries, runs follow-up sequences, chases documents, and keeps clients updated through long case timelines.",
       provider: ORG_REF,
       url: "https://apolloclaw.ai/industries/personal-injury-law",
       serviceType: "AI Client Intake and Case Communication for Personal Injury Law Firms",
@@ -71,7 +71,7 @@ const pains = [
 
 const features = [
   {
-    title: "24/7 Intake Capture",
+    title: "After-Hours Intake Capture",
     desc: "Every call, form fill, and message answered the moment it arrives - nights, weekends, trial days. The agent collects the incident facts, screens against your case criteria, and books the consultation.",
   },
   {

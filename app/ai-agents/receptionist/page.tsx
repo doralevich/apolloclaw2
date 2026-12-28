@@ -5,19 +5,20 @@ import { OG_IMAGES } from "@/lib/seo";
 export const metadata: Metadata = {
   title: { absolute: "AI Receptionist for Calls and Appointments | Apollo Claw" },
   description:
-    "AI receptionist and intake agent for businesses. Answers calls, screens inquiries, books appointments, and routes messages 24/7 without adding headcount.",
+    "AI receptionist and intake agent for businesses. Answers calls, screens inquiries, books appointments, and routes messages, after hours included.",
   alternates: { canonical: "https://apolloclaw.ai/ai-agents/receptionist" },
   openGraph: {
     images: OG_IMAGES,
     title: "AI Receptionist & Intake Agent | Calls, Appointments & Front Desk Coverage",
     description:
-      "The Receptionist Agent answers calls, screens inquiries, books appointments, and routes messages 24/7 so the front line stays covered without adding headcount.",
+      "The Receptionist Agent answers calls, screens inquiries, books appointments, and routes messages, so the front line stays covered on evenings and weekends too.",
     url: "https://apolloclaw.ai/ai-agents/receptionist",
     type: "website",
   },
 };
 
 const uc = {
+  agent: { typeId: "receptionist", badge: "Apollo[Claw] Front Desk Edition", punch: "Every Call Answered, Every Message Delivered" },
   label: "Receptionist",
   title: "AI for",
   subtitle: "Your Front Desk",

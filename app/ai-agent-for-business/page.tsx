@@ -101,7 +101,7 @@ const data: SeoLandingData = {
         { title: "A Discovery Call", desc: "Thirty minutes to an hour on how your week runs and where the time goes. Free, and the scope comes out of it." },
         { title: "The Questionnaire", desc: "Your business, people, tools, voice and the job the agent should own first." },
         { title: "The Build", desc: "We build it around those answers, private and secure. Tools connected through their own permissions." },
-        { title: "Rehearsal and Training", desc: "Real scenarios from your business before go-live, then hands-on onboarding with every custom build, with support a message away." },
+        { title: "Rehearsal and Training", desc: "Real scenarios from your business before go-live, then training for your team, with support a message away." },
       ],
     },
     {
@@ -115,7 +115,7 @@ const data: SeoLandingData = {
         "A choice of model underneath: Claude, GPT, Gemini or Grok, switchable from a menu",
         "Approval before anything goes out on your behalf, for as long as you want it",
         "Hosting, monitoring and updates, private and secure from day one",
-        "Support a Telegram message away, and hands-on training with every custom build",
+        "Support a Telegram message away, and training for your team",
       ],
     },
     {

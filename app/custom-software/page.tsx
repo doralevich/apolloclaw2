@@ -89,7 +89,7 @@ const IN_HOUSE: { Icon: LucideIcon; title: string; body: string }[] = [
   {
     Icon: CreditCard,
     title: "Billing and Credits",
-    body: "Stripe checkout and subscriptions, with usage credits watched around the clock, low-balance warnings and automatic top-ups.",
+    body: "Stripe checkout and subscriptions, with usage credits watched automatically, low-balance warnings and automatic top-ups.",
   },
   {
     Icon: Contact,

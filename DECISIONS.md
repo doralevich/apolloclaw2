@@ -1546,3 +1546,16 @@ David asked for /ai-consulting-nyc to be built out and expansive, because New Yo
   linked. Recheck them when the page is next edited.
 - Components: SeoLanding accepts links inside column text, section intros and the closing line.
 - Links in: the footer, /contact, /company and the Long Island page now link to it.
+
+## Receptionist and accounting robots, hours and training wording (Dec 28, 2026)
+
+David: "Yes, robots for accounting and receptionist." "30 days of hands-on training for the Mac Mini." "24/7 is a
+bit much."
+
+- /ai-agents/receptionist and /industries/accounting-firms open with the agent banner and a robot. The accounting
+  robot is David's own art. The receptionist is his CEO robot adapted: orange, a headset mic, a phone on the chest.
+- Accounting has a robot, not an agent: there is still no Accounting Agent in the menus or on /ai-agents.
+- No marketing page says "24/7" or "around the clock". After hours, evenings and weekends are fine.
+- The 30 days of hands-on training belong to the Mac mini, so they are stated only on /security, in its box.
+  Everywhere else the copy says we train your team, with no length.
+- The ten agent sites dropped their last cost and setup-time wording the same day.
