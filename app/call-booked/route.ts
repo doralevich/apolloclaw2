@@ -1,8 +1,9 @@
 import { createHash, randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 
-// Where cal.com sends someone the moment their call is booked. In the cal.com event type, "Redirect on
-// booking" is https://apolloclaw.ai/call-booked?from=cal
+// Where /book sends someone the moment their call is booked (components/BookingCalendar.tsx), as
+// /call-booked?from=cal&uid=<booking id>. The same address works as cal.com's own "Redirect on booking"
+// setting, which needs its paid Teams plan.
 //
 // cal.com can add the booker's name and email to that address. This drops everything before any page or
 // analytics tag loads, and passes on only a reference that identifies the booking and names nobody.

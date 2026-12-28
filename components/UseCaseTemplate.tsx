@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import AgentHero from "@/components/AgentHero";
 import { CheckCircle } from "lucide-react";
@@ -112,10 +113,8 @@ export default function UseCaseTemplate({ uc, path }: { uc: UseCase; path?: stri
               {uc.description}
             </p>
             <div style={{ marginTop: 24 }}>
-              <a
-                href="https://cal.com/therealdaveo/apollo-claw"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/book"
                 className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110"
                 style={{
                   background: "#D72B2B",
@@ -127,7 +126,7 @@ export default function UseCaseTemplate({ uc, path }: { uc: UseCase; path?: stri
                 }}
               >
                 Book a Discovery Call
-              </a>
+              </Link>
             </div>
           </div>
         </section>

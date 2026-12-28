@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 const R = "#D72B2B";
@@ -258,7 +259,7 @@ export default function PreCall() {
         </form>
         <p style={{ fontSize: 13, color: TXD, textAlign: "center", marginTop: 20, lineHeight: 1.6 }}>
           Or{" "}
-          <a href={SCHEDULE_CONSULT_URL} target="_blank" rel="noopener noreferrer" style={{ color: R, textDecoration: "none", fontWeight: 600 }}>book a discovery call</a>
+          <Link href={SCHEDULE_CONSULT_URL} style={{ color: R, textDecoration: "none", fontWeight: 600 }}>book a discovery call</Link>
         </p>
       </div>
       <div style={{ borderTop: `1px solid ${BDR}`, padding: "16px 32px", display: "flex", justifyContent: "space-between" }}>

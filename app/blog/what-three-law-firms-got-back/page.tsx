@@ -226,9 +226,9 @@ export default function WhatThreeLawFirmsGotBackPost() {
                 Bring your intake numbers, your deadline calendar or your paralegal&apos;s call log to a
                 discovery call. We will show you where the agent takes the first job.
               </p>
-              <a href="https://cal.com/therealdaveo/apollo-claw" target="_blank" rel="noopener noreferrer">
+              <Link href="/book">
                 <Button variant="cta" size="lg">Book a Discovery Call</Button>
-              </a>
+              </Link>
             </div>
           </article>
 
@@ -260,11 +260,11 @@ export default function WhatThreeLawFirmsGotBackPost() {
               <p className="font-body text-xs mb-4" style={{ color: "#000000" }}>
                 30 minutes to an hour. Your firm, your systems.
               </p>
-              <a href="https://cal.com/therealdaveo/apollo-claw" target="_blank" rel="noopener noreferrer" className="block">
+              <Link href="/book" className="block">
                 <Button variant="cta" size="sm" className="w-full">
                   Book a Discovery Call
                 </Button>
-              </a>
+              </Link>
             </div>
           </aside>
         </div>

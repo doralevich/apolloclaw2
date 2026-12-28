@@ -59,7 +59,7 @@ const CONTACT_EMAIL = "hello@apolloclaw.ai";
 import { AGENTS, externalLinkProps } from "@/config/navigation";
 
 
-const CONSULT_URL = "https://cal.com/therealdaveo/apollo-claw";
+const CONSULT_URL = "/book";
 
 interface NavGroup {
   kind: "group";
@@ -321,15 +321,13 @@ export default function Navbar() {
               )}
             </div>
 
-            <a
+            <Link
               href={CONSULT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-[6px] text-[13px] font-bold tracking-[0.02em] transition-opacity hover:opacity-90 xl:inline-flex"
               style={{ background: RED, color: "#ffffff", padding: "10px 18px" }}
             >
               Book a Discovery Call
-            </a>
+            </Link>
 
             <button
               className="ml-auto p-2 xl:hidden"
@@ -408,15 +406,13 @@ export default function Navbar() {
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-center text-sm" style={{ color: PAPER_MUTED }}>
                 {CONTACT_EMAIL}
               </a>
-              <a
+              <Link
                 href={CONSULT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-[8px] border text-[13px] font-bold tracking-[0.04em]"
                 style={{ borderColor: HAIRLINE, color: PAPER, padding: "14px 20px" }}
               >
                 Book a Discovery Call
-              </a>
+              </Link>
             </div>
           </div>
         </div>

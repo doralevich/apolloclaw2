@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://apolloclaw.ai/privacy" },
 };
 
-const EFFECTIVE = "2026-12-27";
+const EFFECTIVE = "2026-12-28";
 
 // Written against what this codebase actually does, not a template: every processor listed
 // below corresponds to a real integration (lib/sendy.ts, lib/email.ts,
@@ -90,6 +90,7 @@ const SECTIONS: LegalSection[] = [
           ["Stripe", "Payment processing and subscription billing"],
           ["Sendy", "Newsletter subscriptions and marketing email (self-hosted by us)"],
           ["xCloud (Elastic Email relay)", "Transactional email, including confirmations and the PDF summary of your intake form"],
+          ["Cal.com", "Scheduling: the name, email and answers you enter when you book a call, on the calendar shown on our booking page"],
           ["Anthropic", "Processing messages you send to the site assistant so it can reply"],
           ["Google Analytics", "Aggregate site usage measurement, only after you accept analytics cookies"],
           ["OpenAI (advertising pixel)", "Measuring whether ChatGPT ads lead to enquiries, booking clicks or booked calls, only after you press Accept"],

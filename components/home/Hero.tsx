@@ -44,7 +44,7 @@ export function Hero() {
               Already running for founders, physicians, and company leaders.
             </p>
             <div className="mt-8">
-              <PrimaryButton href={SCHEDULE_CONSULT_URL} external>
+              <PrimaryButton href={SCHEDULE_CONSULT_URL}>
                 Book a Discovery Call
               </PrimaryButton>
               <p className="font-body mt-3 text-[13px]" style={{ color: INK_SOFT }}>

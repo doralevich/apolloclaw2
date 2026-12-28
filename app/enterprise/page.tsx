@@ -62,7 +62,7 @@ export default function EnterprisePage() {
             Start with one team, then add the next. One partner for all of them.
           </p>
           <div className="mt-8">
-            <PrimaryButton href={SCHEDULE_CONSULT_URL} external>{SCHEDULE_CONSULT_CTA}</PrimaryButton>
+            <PrimaryButton href={SCHEDULE_CONSULT_URL}>{SCHEDULE_CONSULT_CTA}</PrimaryButton>
           </div>
         </div>
       </section>

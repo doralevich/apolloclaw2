@@ -357,9 +357,9 @@ export default async function BlogPostPage({
               <p className="font-body text-muted-foreground mb-6">
                 Schedule a consultation and let&apos;s talk about your business.
               </p>
-              <a href="https://cal.com/therealdaveo/apollo-claw" target="_blank" rel="noopener noreferrer">
+              <Link href="/book">
                 <Button variant="cta" size="lg">Book a Discovery Call</Button>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -399,9 +399,9 @@ export default async function BlogPostPage({
               <div className="font-mono text-xs text-primary uppercase tracking-widest mb-2">Free Consultation</div>
               <h3 className="font-display text-base text-foreground mb-2">See AI working in your business</h3>
               <p className="font-body text-xs text-muted-foreground mb-4">30 minutes to an hour. No obligation.</p>
-              <a href="https://cal.com/therealdaveo/apollo-claw" target="_blank" rel="noopener noreferrer" className="block">
+              <Link href="/book" className="block">
                 <Button variant="cta" size="sm" className="w-full">Book a Discovery Call</Button>
-              </a>
+              </Link>
             </div>
 
             <div className="bg-card border border-border rounded-2xl p-6">

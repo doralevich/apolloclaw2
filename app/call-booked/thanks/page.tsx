@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://apolloclaw.ai/call-booked/thanks" },
 };
 
-// Reached only from cal.com after a booking (app/call-booked/route.ts). The ChatGPT Ads conversion fires
+// Reached only after a booking on /book (app/call-booked/route.ts). The ChatGPT Ads conversion fires
 // here (components/CallBookedConversion.tsx).
 export default function CallBookedPage() {
   return (

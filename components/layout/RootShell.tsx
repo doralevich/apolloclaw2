@@ -80,8 +80,8 @@ export default function RootShell({
           which closes on its own call to action (components/home/FinalCta.tsx), and /pricing,
           which closes on its own consultation button. /careers speaks to
           applicants, so it closes on the careers address, and /call-booked/thanks to someone who
-          has just booked. */}
-      {pathname !== '/' && pathname !== '/pricing' && pathname !== '/careers' && pathname !== '/call-booked/thanks' && <PreFooter />}
+          has just booked. /book is where the band's own button leads. */}
+      {pathname !== '/' && pathname !== '/pricing' && pathname !== '/careers' && pathname !== '/call-booked/thanks' && pathname !== '/book' && <PreFooter />}
       <Footer />
       <NewsletterPopup />
       {showChat && <ChatWidget token={chatToken} />}

@@ -49,8 +49,7 @@ const resourceLinks = [
   { label: "Contact", to: "/contact" },
   {
     label: "Get Started",
-    to: "https://cal.com/therealdaveo/apollo-claw",
-    external: true,
+    to: "/book",
   },
 ];
 export default function Footer() {
@@ -127,29 +126,16 @@ export default function Footer() {
                 Resources
               </p>
               <div className="flex flex-col">
-                {resourceLinks.map((link) =>
-                  link.external ? (
-                    <a
-                      key={link.label}
-                      href={link.to}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-body text-[14px] transition-colors hover:text-white"
-                      style={{ color: WHITE_MUTED }}
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={link.to}
-                      href={link.to}
-                      className="font-body text-[14px] transition-colors hover:text-white"
-                      style={{ color: WHITE_MUTED }}
-                    >
-                      {link.label}
-                    </Link>
-                  ),
-                )}
+                {resourceLinks.map((link) => (
+                  <Link
+                    key={link.label}
+                    href={link.to}
+                    className="font-body text-[14px] transition-colors hover:text-white"
+                    style={{ color: WHITE_MUTED }}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
                 {/* Opens the pop-up, for anyone who wants the newsletter later (NewsletterPopup.tsx). */}
                 <button
                   type="button"
@@ -200,10 +186,8 @@ export default function Footer() {
                 </span>
               </a>
               <div className="mt-5">
-                <a
-                  href="https://cal.com/therealdaveo/apollo-claw"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/book"
                   className="inline-flex items-center justify-center whitespace-nowrap font-bold transition-all hover:brightness-110"
                   style={{
                     background: RED,
@@ -215,7 +199,7 @@ export default function Footer() {
                   }}
                 >
                   Book a Discovery Call
-                </a>
+                </Link>
               </div>
             </div>
           </div>

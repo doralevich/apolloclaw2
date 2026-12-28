@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { Phone, Mail, CalendarClock } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_E164 } from "@/config/contact";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
@@ -16,15 +17,13 @@ export default function GetStartedClient() {
             Book a free discovery call, 30 minutes to an hour. Pick a time that works and we&apos;ll come
             prepared.
           </p>
-          <a
+          <Link
             href={SCHEDULE_CONSULT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground shadow-sm shadow-primary/25 transition-shadow hover:shadow-md hover:shadow-primary/30"
           >
             <CalendarClock className="w-4 h-4" />
             Book a Discovery Call
-          </a>
+          </Link>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
             <a

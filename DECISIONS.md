@@ -104,13 +104,14 @@ agent type.
 
 ## Booking link
 
-**`https://cal.com/therealdaveo/apollo-claw`** (David, Dec 28, 2026). David has two calendars: this one is
-Apollo Claw's, and `dbdo-consultation` is the other one. apolloclaw.ai used `dbdo-consultation` until this change,
-and the ten agent sites were moved onto it earlier the same day. They still point there until they are moved back.
-The agent sites carry the main number, 516-814-9976.
+**`/book`** (https://apolloclaw.ai/book), our own page with David's Apollo Claw calendar on it (Dec 28, 2026).
+Every booking button on apolloclaw.ai goes there, in the same tab; `config/scheduling.ts` holds the address and the
+cal.com event behind it, `therealdaveo/apollo-claw`. David has a second calendar, `dbdo-consultation`, whose event is
+titled for his other business. Do not send Apollo Claw visitors to it.
 
-A call booked from an agent site counts in ChatGPT Ads only if the booker accepts cookies on
-apolloclaw.ai, where `/call-booked` lands them. The agent sites do not load that pixel.
+The ten agent sites still link to `dbdo-consultation`. They move to https://apolloclaw.ai/book once it is live, which
+also lets their bookings count in ChatGPT Ads if the booker accepts cookies on apolloclaw.ai. They carry the main
+number, 516-814-9976.
 
 The old Calendly link (`calendly.com/therealdaveo/apolloai`) is **stale**. If it turns up
 on any site, replace it.
@@ -1225,7 +1226,7 @@ The copy half of the AEO brief (sections 3 and 4), on top of part 1.
 
 ## GA4 lead events (Dec 22, 2026)
 
-- **`book_call_click`**: any link to cal.com, caught by one delegated listener
+- **`book_call_click`**: any link to `/book` or cal.com, caught by one delegated listener
   (components/BookCallTracking.tsx). public/hello.html is static and carries its own copy of the
   tag, consent defaults and listener. A click is not a booking.
 - **`generate_lead`** with `form_name` = `contact`, `enterprise`, `chat` (the name and email form
@@ -1249,9 +1250,10 @@ David: clients should not register and build an agent online. Every page now lea
 The pixel, consent handling and policy wording came in with #519 (`lib/openai-pixel.ts`), which sends
 `book_call_click` and `lead_created`. This adds `appointment_scheduled`, the event David set up.
 
-- **It counts bookings, not clicks.** Booking happens on cal.com, so cal.com sends the booker to
-  `/call-booked?from=cal`, which drops their name and email and forwards to `/call-booked/thanks`, where the
-  event fires once. Until "Redirect on booking" is set on the `apollo-claw` event in cal.com, no booking is counted.
+- **It counts bookings, not clicks.** People book on `/book`. When cal.com's embed reports a booking, the page goes to
+  `/call-booked?from=cal&uid=...`, which hashes the booking id and forwards to `/call-booked/thanks`, where the event
+  fires once. A rescheduled call is a separate signal and is not counted. A booking made on cal.com itself is not
+  counted: its "Redirect on booking" setting needs the paid Teams plan, and David is not upgrading for it.
 - Automatic advanced matching stays available, as #519 discloses on /cookies and /privacy.
 
 ## Answer-engine pass on the New York and legal pages (Dec 22, 2026)

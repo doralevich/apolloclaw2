@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -240,14 +241,12 @@ export default function LoginPage() {
             a call: since Dec 27 2026 /onboard is only for clients sent there directly. */}
         <p className="text-center text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}
-          <a
+          <Link
             href={SCHEDULE_CONSULT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
             className="font-medium text-foreground underline underline-offset-4"
           >
             Book a Discovery Call
-          </a>
+          </Link>
         </p>
       </div>
     </main>

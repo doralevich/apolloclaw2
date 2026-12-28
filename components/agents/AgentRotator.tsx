@@ -94,7 +94,7 @@ export function AgentRotator({ title }: { title: string }) {
         </div>
 
         <div className="mt-8">
-          <PrimaryButton href={SCHEDULE_CONSULT_URL} external>
+          <PrimaryButton href={SCHEDULE_CONSULT_URL}>
             Book a Discovery Call
           </PrimaryButton>
         </div>
