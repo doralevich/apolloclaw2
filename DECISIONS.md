@@ -104,13 +104,12 @@ agent type.
 
 ## Booking link
 
-cal.com, everywhere, but two different events today:
+**`https://cal.com/therealdaveo/dbdo-consultation`**, on apolloclaw.ai and on every agent site (David,
+Dec 28, 2026). The agent sites used a second event, `apollo-claw`, until then. If it turns up on any of
+them, replace it. The same change moved them from (917) 363-5487 to the main number, 516-814-9976.
 
-- apolloclaw.ai: **`https://cal.com/therealdaveo/dbdo-consultation`**
-- The standalone agent sites: **`https://cal.com/therealdaveo/apollo-claw`**
-
-Moving the agent sites to the first one is David's call and still open. Until then, a booking made from
-an agent site does not reach `/call-booked`, so it is not counted as a ChatGPT Ads conversion.
+A call booked from an agent site counts in ChatGPT Ads only if the booker accepts cookies on
+apolloclaw.ai, where `/call-booked` lands them. The agent sites do not load that pixel.
 
 The old Calendly link (`calendly.com/therealdaveo/apolloai`) is **stale**. If it turns up
 on any site, replace it.
