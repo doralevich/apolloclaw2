@@ -302,9 +302,9 @@ export default function AiAssistantForCeoPost() {
                 Book a discovery call, 30 minutes to an hour. We&apos;ll show you exactly how the CEO Agent would be
                 configured for your organization: your systems, your workflows, your priorities.
               </p>
-              <a href="https://cal.com/therealdaveo/apollo-claw" target="_blank" rel="noopener noreferrer">
+              <Link href="/book">
                 <Button variant="cta" size="lg">Book a Discovery Call</Button>
-              </a>
+              </Link>
             </div>
           </article>
 
@@ -350,16 +350,14 @@ export default function AiAssistantForCeoPost() {
               <p className="font-body text-xs mb-4" style={{ color: "#000000" }}>
                 30 minutes to an hour. No obligation.
               </p>
-              <a
-                href="https://cal.com/therealdaveo/apollo-claw"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/book"
                 className="block"
               >
                 <Button variant="cta" size="sm" className="w-full">
                   Book a Discovery Call
                 </Button>
-              </a>
+              </Link>
             </div>
 
             <div

@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { H2, RED, Section, TAN, TAN_INK_MUTED } from "@/components/home/ui";
 
-const CONSULT_URL = "https://cal.com/therealdaveo/apollo-claw";
+const CONSULT_URL = "/book";
 
 // The standing CTA above the footer on every marketing page, per David's call that pages should
 // end consistently sitewide. Rendered once from RootShell, so pages that previously closed with
@@ -21,10 +22,8 @@ export function PreFooter() {
           The call is free and takes 30 minutes to an hour. You bring the bottlenecks, we bring the build.
         </p>
         <div className="mt-9">
-          <a
+          <Link
             href={CONSULT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center justify-center text-[15px] font-bold text-white transition-all hover:brightness-110"
             style={{
               background: RED,
@@ -34,7 +33,7 @@ export function PreFooter() {
             }}
           >
             Book a Discovery Call
-          </a>
+          </Link>
         </div>
       </div>
     </Section>

@@ -97,7 +97,7 @@ export default function WhatWeDoPage() {
             and look after it from there.
           </p>
           <div className="mt-8">
-            <PrimaryButton href={SCHEDULE_CONSULT_URL} external>
+            <PrimaryButton href={SCHEDULE_CONSULT_URL}>
               Book a Discovery Call
             </PrimaryButton>
           </div>

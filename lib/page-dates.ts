@@ -39,8 +39,8 @@ export const PAGE_DATES: Record<string, PageDate> = {
   "/industries/law-firms/immigration": { name: "AI Agent for Immigration Law Firms", modified: "2026-12-28", ownNode: true },
   "/security": { name: "Security You Can Verify", modified: "2026-12-28", ownNode: true },
   "/terms": { name: "Terms of Service", modified: "2026-11-12", ownNode: true },
-  "/privacy": { name: "Privacy Policy", modified: "2026-12-27", ownNode: true },
-  "/cookies": { name: "Cookie Policy", modified: "2026-12-27", ownNode: true },
+  "/privacy": { name: "Privacy Policy", modified: "2026-12-28", ownNode: true },
+  "/cookies": { name: "Cookie Policy", modified: "2026-12-28", ownNode: true },
   // Listed only in the sitemap until now; it has no WebPage node of its own.
   "/blog/ai-assistant-for-ceo": { name: "AI Assistant for CEOs", modified: "2026-09-21" },
   "/ai-101": { name: "AI 101 for Business Owners", modified: "2026-09-27" },
@@ -55,6 +55,7 @@ export const PAGE_DATES: Record<string, PageDate> = {
   "/ai-consulting-education": { name: "AI Consulting for Education", modified: "2026-10-04" },
   "/ai-consulting-nyc": { name: "AI Consulting in New York City", modified: "2026-12-28" },
   "/blog": { name: "AI Agent Guides & Insights", modified: "2026-09-27" },
+  "/book": { name: "Book a Discovery Call", modified: "2026-12-28" },
   "/careers": { name: "Careers at Apollo Claw", modified: "2026-12-25" },
   "/contact": { name: "Contact Apollo Claw | Book a Discovery Call", modified: "2026-12-28" },
   "/demo": { name: "Try our AI assistant", modified: "2026-09-26" },

@@ -57,7 +57,7 @@ const CSP_DIRECTIVES = [
   // follow-up, and is the reason this ships report-only first.
   // bzrcdn.openai.com here, plus bzr.openai.com in connect-src: the ChatGPT Ads pixel
   // (lib/openai-pixel.ts).
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://bzrcdn.openai.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://bzrcdn.openai.com https://app.cal.com",
   // This codebase styles almost everything with inline `style={{...}}`, so 'unsafe-inline' here
   // is structural rather than incidental.
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
@@ -73,10 +73,12 @@ const CSP_DIRECTIVES = [
   // google-analytics.com hosts, depending on the visitor's region and GA's routing.
   `connect-src 'self' ${SUPABASE_ORIGIN} ${SUPABASE_WS} https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://bzrcdn.openai.com https://bzr.openai.com`,
   // 'self' covers the /demo.html lightbox. The YouTube domains are allowed so /karan.html can
-  // embed the intro video (sent to Karan at Composio) inline via the YouTube player; scheduling
-  // stays a link-out to cal.com, so no cal frame is needed here. /podcast embeds its videos
+  // embed the intro video (sent to Karan at Composio) inline via the YouTube player; the
+  // cal.com calendar on /book (components/BookingCalendar.tsx) needs its two hosts here, and
+  // app.cal.com in script-src for the embed script. They apply site-wide because a visitor who
+  // clicks through to /book keeps the policy of the page they landed on. /podcast embeds its videos
   // through youtube-nocookie.com as well.
-  "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com",
+  "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://app.cal.com https://cal.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

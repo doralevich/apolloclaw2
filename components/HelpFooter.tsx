@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CalendarCheck, ExternalLink, Mail } from "lucide-react";
 
 // "Stuck or need help?" — the way out of a setup page.
@@ -15,7 +16,7 @@ import { CalendarCheck, ExternalLink, Mail } from "lucide-react";
 // A server component on purpose: two links and no state, so it costs nothing on any page that
 // carries it.
 
-const CALENDLY = "https://cal.com/therealdaveo/apollo-claw";
+const CALENDLY = "/book";
 const SUPPORT_EMAIL = "hello@apolloclaw.ai";
 
 export function HelpFooter({ className = "" }: { className?: string }) {
@@ -25,16 +26,14 @@ export function HelpFooter({ className = "" }: { className?: string }) {
     >
       <p className="text-sm text-muted-foreground">
         <span className="font-medium text-foreground">Stuck or need help?</span>{" "}
-        <a
+        <Link
           href={CALENDLY}
-          target="_blank"
-          rel="noopener noreferrer"
           className="inline-flex items-center gap-1 font-medium text-foreground underline underline-offset-4 hover:no-underline"
         >
           <CalendarCheck className="size-4" />
           Book a free setup call
           <ExternalLink className="size-3.5" />
-        </a>{" "}
+        </Link>{" "}
         or email{" "}
         <a
           href={`mailto:${SUPPORT_EMAIL}`}

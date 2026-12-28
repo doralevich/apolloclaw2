@@ -73,7 +73,7 @@ export default function IntegrationsPage() {
             once your agent is built.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <PrimaryButton href={SCHEDULE_CONSULT_URL} external>
+            <PrimaryButton href={SCHEDULE_CONSULT_URL}>
               Book a Discovery Call
             </PrimaryButton>
           </div>

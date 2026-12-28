@@ -70,6 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/compare/lexis-ai-vs-ai-agent-for-law-firms", priority: 0.8, changed: "2026-12-25" },
     { path: "/ai-consulting-long-island",     priority: 0.8, changed: "2026-10-27" },
     { path: "/ai-consulting-nyc",             priority: 0.8, changed: "2026-09-22" },
+    { path: "/book",         priority: 0.7, changed: "2026-12-28" },
     { path: "/contact",      priority: 0.7, changed: "2026-09-21" },
     { path: "/what-we-do",       priority: 0.8, changed: "2026-09-27" },
     { path: "/ai-101",       priority: 0.7, changed: "2026-09-27" },

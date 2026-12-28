@@ -40,6 +40,10 @@ const SECTIONS: LegalSection[] = [
           ["ac-cookie-consent-v2 (browser local storage)", "Remembers whether you accepted or declined analytics and advertising measurement, so we stop asking. Strictly speaking this is local storage rather than a cookie, but it is listed here because it works the same way from your point of view."],
         ],
       },
+      {
+        kind: "prose",
+        text: "Our booking page shows a calendar run by Cal.com, which may set its own cookies to run the calendar and protect it from abuse. They come from Cal.com, not from us, and only on that page.",
+      },
     ],
   },
   {

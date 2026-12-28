@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Bracket } from "@/components/Bracket";
 import { agentBrand, vividOnDark } from "@/lib/agentBrand";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
@@ -133,10 +134,8 @@ export default function AgentHero({
           <div
             className={`mt-6 flex flex-wrap gap-3 ${hasMascot ? "" : "justify-center"}`}
           >
-            <a
+            <Link
               href={SCHEDULE_CONSULT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-[8px] font-bold transition-all hover:brightness-110"
               style={{
                 background: brand.color,
@@ -147,7 +146,7 @@ export default function AgentHero({
               }}
             >
               Book a Discovery Call
-            </a>
+            </Link>
           </div>
         </div>
 

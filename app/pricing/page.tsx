@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ENTERPRISE, PLANS_ON_SALE } from "@/config/agent-plans";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
@@ -203,10 +204,8 @@ export default function PricingPage() {
                     );
                   })}
                 </ul>
-                <a
+                <Link
                   href={SCHEDULE_CONSULT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className={`${BTN} mt-7 w-full`}
                   style={
                     isFeatured
@@ -215,7 +214,7 @@ export default function PricingPage() {
                   }
                 >
                   Book a call
-                </a>
+                </Link>
               </article>
             );
           })}
@@ -249,15 +248,13 @@ export default function PricingPage() {
                 </li>
               ))}
             </ul>
-            <a
+            <Link
               href={SCHEDULE_CONSULT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               className={`${BTN} mt-7 w-full`}
               style={{ background: INK, color: "#FFFFFF" }}
             >
               Book a call
-            </a>
+            </Link>
           </article>
         </div>
 
@@ -276,9 +273,9 @@ export default function PricingPage() {
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row md:flex-col md:w-52">
-              <a href={SCHEDULE_CONSULT_URL} target="_blank" rel="noopener noreferrer" className={BTN} style={{ background: RED, color: "#FFFFFF" }}>
+              <Link href={SCHEDULE_CONSULT_URL} className={BTN} style={{ background: RED, color: "#FFFFFF" }}>
                 Book a call
-              </a>
+              </Link>
               <EnterpriseContactButton />
             </div>
           </div>
@@ -297,15 +294,13 @@ export default function PricingPage() {
             stay simple. */}
         <p className="font-body mt-2 text-center text-[15px]" style={{ color: INK_MUTED }}>
           Custom onboarding available on request.{" "}
-          <a
+          <Link
             href={SCHEDULE_CONSULT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
             className="font-semibold underline underline-offset-4"
             style={{ color: RED_INK }}
           >
             Book a call
-          </a>
+          </Link>
         </p>
         <p className="font-body mt-2 text-center text-[13px]" style={{ color: INK_MUTED }}>
           Fair use applies. Heavy usage may need an upgrade or a custom plan.
@@ -384,15 +379,13 @@ export default function PricingPage() {
         <p className="font-body mx-auto mt-3 max-w-xl text-[1.0625rem] leading-[1.6]" style={{ color: INK_MUTED }}>
           Tell us what you want your agents to handle and we will point you to the right one.
         </p>
-        <a
+        <Link
           href={SCHEDULE_CONSULT_URL}
-          target="_blank"
-          rel="noopener noreferrer"
           className={`${BTN} mt-7`}
           style={{ background: RED, color: "#FFFFFF" }}
         >
           Book a short consultation
-        </a>
+        </Link>
       </section>
     </div>
   );

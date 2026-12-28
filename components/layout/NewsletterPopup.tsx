@@ -18,7 +18,7 @@ const MIN_SCROLL = 0.4;
 
 // Pages where a visitor is already in the middle of something, or came to read a policy. The signed-in
 // app, login and the checkout never render this at all (components/layout/RootShell.tsx).
-const QUIET = ["/call-booked", "/contact", "/get-started", "/demo", "/pricing", "/careers", "/privacy", "/terms", "/cookies", "/accessibility"];
+const QUIET = ["/book", "/call-booked", "/contact", "/get-started", "/demo", "/pricing", "/careers", "/privacy", "/terms", "/cookies", "/accessibility"];
 
 export function openNewsletterPopup() {
   window.dispatchEvent(new Event(OPEN_EVENT));

@@ -4,7 +4,13 @@
 // the marketing chatbot, the 404). Switching schedulers meant a site-wide find-and-replace and a
 // real chance of missing one. New code imports this; when the destination changes again, it's a
 // one-line edit here.
-export const SCHEDULE_CONSULT_URL = "https://cal.com/therealdaveo/apollo-claw";
+//
+// Our own page, with the cal.com calendar on it (app/book, Dec 28 2026).
+export const SCHEDULE_CONSULT_URL = "/book";
+
+// The cal.com event behind that page: David's Apollo Claw calendar, not his other one.
+export const CAL_EVENT = "therealdaveo/apollo-claw";
+export const CAL_EVENT_URL = `https://cal.com/${CAL_EVENT}`;
 
 // What the meeting is, for copy that wants to name it.
 export const SCHEDULE_CONSULT_LABEL = "Discovery Call (30 minutes to an hour)";

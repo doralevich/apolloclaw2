@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import { AgentRotator } from "@/components/agents/AgentRotator";
@@ -104,15 +105,13 @@ export default function FleetPage() {
         <FleetGrid />
         <p className="mt-10 text-center text-[14px] leading-[1.7]" style={{ color: TAN_INK }}>
           Not sure which one?{" "}
-          <a
+          <Link
             href={SCHEDULE_CONSULT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
             className="font-bold transition-opacity hover:opacity-70"
             style={{ color: TAN_INK }}
           >
             Tell us what keeps landing on your desk
-          </a>{" "}
+          </Link>{" "}
           and we will tell you which agent covers it, or that none of them do.
         </p>
       </Section>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { H2, RED, Section } from "@/components/home/ui";
 import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 
@@ -13,15 +14,13 @@ export function FinalCta() {
           <p className="font-body mt-4 text-[1.125rem] leading-[1.6] text-white">
             A relaxed 30 minutes to an hour. You&apos;ll walk away with real ideas either way.
           </p>
-          <a
+          <Link
             href={SCHEDULE_CONSULT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
             className="mt-8 inline-flex items-center justify-center whitespace-nowrap rounded-[8px] px-8 py-4 text-[17px] font-bold text-white transition-opacity hover:opacity-90"
             style={{ background: "#0B1729" }}
           >
             Book a Discovery Call
-          </a>
+          </Link>
         </div>
         {/* Stands on the band's bottom edge: the negative margin is Section's bottom padding. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -184,9 +184,9 @@ export default function PracticeAreaPage({ data }: { data: PracticeAreaData }) {
           <p className="font-mono text-xs uppercase tracking-widest mb-4" style={{ color: RED }}>Get Started</p>
           <h2 className="font-display text-3xl md:text-4xl font-bold mb-6 text-white">{data.ctaHeading}</h2>
           <p className="font-body text-lg leading-relaxed mb-10" style={{ color: "rgba(255,255,255,0.65)" }}>{data.ctaSub}</p>
-          <a href="https://cal.com/therealdaveo/apollo-claw" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 15, padding: "14px 32px", borderRadius: 8, textDecoration: "none" }}>
+          <Link href="/book" className="inline-flex items-center justify-center font-bold transition-all hover:brightness-110" style={{ background: RED, color: "#ffffff", fontSize: 15, padding: "14px 32px", borderRadius: 8, textDecoration: "none" }}>
             Book a Discovery Call
-          </a>
+          </Link>
         </div>
       </section>
     </>

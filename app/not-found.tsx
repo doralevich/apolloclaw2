@@ -1,10 +1,13 @@
 'use client';
+import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import { SCHEDULE_CONSULT_URL } from '@/config/scheduling';
 
 export default function NotFound() {
+  const router = useRouter();
   useEffect(() => {
-    window.location.href = 'https://cal.com/therealdaveo/apollo-claw';
-  }, []);
+    router.replace(SCHEDULE_CONSULT_URL);
+  }, [router]);
 
   return null;
 }
