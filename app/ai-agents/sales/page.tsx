@@ -5,7 +5,7 @@ import { agentOgImages } from "@/lib/seo";
 export const metadata: Metadata = {
   title: { absolute: "Sales AI Agent | AI-Powered Sales Assistant | Apollo Claw" },
   description:
-    "The Sales Agent qualifies every lead, follows up with prospects on schedule and keeps your pipeline current around the clock, so reps spend the day closing.",
+    "The Sales Agent qualifies every lead, follows up with prospects on schedule and keeps your pipeline current, so reps spend the day closing.",
   alternates: {
     canonical: "https://apolloclaw.ai/ai-agents/sales",
   },

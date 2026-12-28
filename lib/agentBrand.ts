@@ -31,11 +31,20 @@ export type AgentBrand = {
 };
 
 const BRANDS: Record<string, AgentBrand> = {
-  // No robot of its own yet, so it borrows the general Apollo Claw one.
+  // Its robot (Dec 28, 2026) is the CEO one in orange, with a headset mic and a phone on its chest.
+  // `mascot` stays the general Apollo Claw robot, the avatar already saved for customers' agents.
   receptionist: {
-    color: APOLLO_RED,
-    colorRgb: APOLLO_RED_RGB,
+    color: "#BF530B",
+    colorRgb: "191, 83, 11",
     mascot: "/images/create-an-agent-how-built.png",
+    robot: "/agents/robots/receptionist.webp",
+  },
+  // No Accounting Agent is sold: this is for the hero of /industries/accounting-firms (Dec 28, 2026).
+  // The robot is David's; the blue is its own, darkened until white reads on it.
+  accounting: {
+    color: "#0A6FB5",
+    colorRgb: "10, 111, 181",
+    robot: "/agents/robots/accounting.webp",
   },
   realestate: {
     color: "#0F8743",

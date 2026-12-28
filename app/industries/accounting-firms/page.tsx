@@ -22,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 const uc = {
+  agent: { typeId: "accounting", badge: "Apollo[Claw] Accounting Edition", punch: "Documents Collected, Deadlines Met" },
   label: "Accounting Firms",
   title: "AI for",
   subtitle: "Accounting Firms",

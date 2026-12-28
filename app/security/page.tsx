@@ -334,6 +334,7 @@ export default function SecurityPage() {
                 title="A Dedicated Mac Mini in Your Building"
                 points={[
                   "One Mac mini, client-owned, assigned to you and no one else",
+                  "Comes with 30 days of hands-on training for your team",
                   "Full-disk encryption: FileVault",
                   "Your agent credentials are stored on the device",
                   "We keep remote admin access for support and maintenance, over an encrypted private network (Tailscale)",

@@ -70,7 +70,7 @@ export const AGENTS: NavItem[] = [
   { label: "The Real Estate Agent", agentTypeId: "realestate", Icon: Home, to: "/industries/real-estate", description: "Lead follow-up in minutes, showings scheduled, and listings drafted for you." },
   { label: "The Personal Agent", agentTypeId: "personal", Icon: User, to: "/ai-agents/personal-assistant", description: "Run your inbox, calendar, research, and follow-ups, so your attention stays on the work only you can do." },
   // Out of the old Industries list and in with the agents (David, Dec 25 2026: "keep AI receptionist
-  // options out there"). It has no robot of its own yet (lib/agentBrand.ts).
+  // options out there").
   { label: "The AI Receptionist", agentTypeId: "receptionist", Icon: Phone, to: "/ai-agents/receptionist", description: "Answer calls, route messages, and book appointments, keep the front line covered." },
   // LAST, AND THE ONLY ONE THAT LEAVES. The College Agent is sold, built and provisioned on its
   // own property (agent-types.ts: externalUrl, and nothing in this app ever creates one), so the
