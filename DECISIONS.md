@@ -86,8 +86,8 @@ register and build their agent online. This replaces the older rule that every s
 - apolloclaw.ai switched in #523. The Law, CEO, CFO, Sales, Recruiting, Marketing, Medical,
   Insurance, Real Estate and Personal sites each have a pull request of the same name.
 - The College Agent site is the exception and keeps its own signup until David says otherwise.
-- `/onboard?agent=<slug>` still works, by private link, for clients David sends there. The old
-  `/build/<slug>` addresses still redirect to it. Do not link either from a marketing page.
+- `/onboard` and `/build/<slug>` redirect to /contact: there is no checkout (David, Dec 29, 2026).
+  Free setup for a client David sends goes through `/white-glove-onboarding`.
 - Copy that assumed online signup went with the buttons: "running in fifteen minutes", "two ways to
   start", "see the price before you pay". Do not bring it back.
 
@@ -1242,7 +1242,8 @@ David: clients should not register and build an agent online. Every page now lea
 
 - "Build My Agent" is gone from the agent, industry and law comparison pages (`components/AgentHero.tsx`), and
   /create-an-agent is deleted and redirects to /ai-agents. The login and /pre-call links book a call.
-- **`/onboard` still works** (noindex, unlinked) so a client can be sent a private link to pay and set up.
+- **No checkout (Dec 29, 2026, David).** `/onboard` now redirects to /contact unless `?paid=1`, and both new-purchase
+  checkout routes return 403 (`lib/checkout-status.ts`). This replaces the private pay link.
 - The standalone agent sites followed on Dec 28, 2026, all but College. See "Calls to action" near the top.
 
 ## ChatGPT Ads: booked calls (Dec 26, 2026)

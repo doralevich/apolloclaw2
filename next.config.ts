@@ -203,6 +203,14 @@ const nextConfig: NextConfig = {
       // industry and agent pages came off in the same commit, so the redirect only catches old
       // links and typed URLs. The earlier lesson stands: a route can exist, build and still be
       // invisible behind a redirect, which you only catch by fetching the URL.
+      // No public checkout (David, Dec 29 2026). ?paid=1 stays reachable so anyone who already
+      // paid can finish their setup.
+      {
+        source: "/onboard",
+        missing: [{ type: "query", key: "paid" }],
+        destination: "/contact",
+        permanent: false,
+      },
       {
         source: "/pricing",
         destination: "/contact",
