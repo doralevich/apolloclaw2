@@ -1,6 +1,7 @@
 import { getAgentType } from "@/config/agent-types";
 import { requireAdmin, requireUser } from "@/lib/auth";
 import { ApiError, json, readJson, route } from "@/lib/http";
+import { NEW_PURCHASE_CHECKOUT_OPEN } from "@/lib/checkout-status";
 import { HOSTING_PLAN, planForAgentType } from "@/lib/pricing/catalog";
 import { publicSiteOrigin } from "@/lib/site-url";
 import { getStripe } from "@/lib/stripe/client";
@@ -14,6 +15,10 @@ import { createAdminClient } from "@/lib/supabase/admin";
 // chosen agent in its metadata — that's everything the webhook needs to provision after
 // checkout.session.completed. Nothing is provisioned here.
 export const POST = route(async (request: Request) => {
+  if (!NEW_PURCHASE_CHECKOUT_OPEN) {
+    throw new ApiError(403, "forbidden", "Online checkout is closed. Book a call at apolloclaw.ai/book.");
+  }
+
   const { supabase, user } = await requireUser();
   const body = await readJson<{ workspace_id?: string; type?: string; name?: string }>(request);
 

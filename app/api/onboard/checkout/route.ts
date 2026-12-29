@@ -1,5 +1,6 @@
 import { getAgentType } from "@/config/agent-types";
 import { ApiError, json, readJson, route } from "@/lib/http";
+import { NEW_PURCHASE_CHECKOUT_OPEN } from "@/lib/checkout-status";
 import { PLAN_SKUS } from "@/lib/pricing/catalog";
 import { plansForAgentType, type AgentTier } from "@/config/agent-plans";
 import { enforceRateLimit, LIMITS } from "@/lib/rate-limit";
@@ -55,6 +56,10 @@ function clean(value: string | undefined, max: number): string {
 }
 
 export const POST = route(async (request: Request) => {
+  if (!NEW_PURCHASE_CHECKOUT_OPEN) {
+    throw new ApiError(403, "forbidden", "Online checkout is closed. Book a call at apolloclaw.ai/book.");
+  }
+
   const limited = await enforceRateLimit(request, "onboard_checkout", LIMITS.checkout);
   if (limited) return limited;
 
