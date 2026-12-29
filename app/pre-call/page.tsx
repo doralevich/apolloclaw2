@@ -1,7 +1,5 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
-import { SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 const R = "#D72B2B";
 const BG = "#FAFAF7";
 const SRF = "#F2F1ED";
@@ -248,7 +246,7 @@ export default function PreCall() {
                 </FF>
               </div>
             </Stack>
-            {error && <div style={{ marginTop: 20, padding: "10px 14px", borderRadius: 6, background: "rgba(232,52,42,0.1)", border: `1px solid rgba(232,52,42,0.3)`, fontSize: 13, color: "#fca5a5" }}>{error}</div>}
+            {error && <div role="alert" style={{ marginTop: 20, padding: "10px 14px", borderRadius: 6, background: "rgba(232,52,42,0.1)", border: `1px solid rgba(232,52,42,0.3)`, fontSize: 14, fontWeight: 600, color: "#A31515" }}>{error}</div>}
           </div>
           <div style={{ marginTop: 20 }}>
             <button type="submit" disabled={submitting}
@@ -258,8 +256,8 @@ export default function PreCall() {
           </div>
         </form>
         <p style={{ fontSize: 13, color: TXD, textAlign: "center", marginTop: 20, lineHeight: 1.6 }}>
-          Or{" "}
-          <Link href={SCHEDULE_CONSULT_URL} style={{ color: R, textDecoration: "none", fontWeight: 600 }}>book a discovery call</Link>
+          Questions before your call? Call{" "}
+          <a href="tel:+15168149976" style={{ color: R, textDecoration: "none", fontWeight: 600, whiteSpace: "nowrap" }}>516-814-9976</a>.
         </p>
       </div>
       <div style={{ borderTop: `1px solid ${BDR}`, padding: "16px 32px", display: "flex", justifyContent: "space-between" }}>
