@@ -69,7 +69,7 @@ const SECTIONS: LegalSection[] = [
         kind: "bullets",
         items: [
           "Setup. Building your agents from your setup questionnaire, the configuration, and the work that turns your answers into working assistants.",
-          "Hosting. Your agents run on a server we manage, keep patched, and keep running.",
+          "Hosting. Your agents run on a private server we manage, keep patched, and keep running, or on a Mac Mini you own, in your building. We keep remote access to a Mac Mini so we can support and maintain your agent.",
           "Usage. Every conversation your agents have uses paid AI models. How that is covered is under Usage credit below.",
         ],
       },
