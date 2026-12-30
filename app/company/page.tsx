@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageDates from "@/components/PageDates";
 import PageHero from "@/components/PageHero";
-import { Roadmap } from "@/components/company/Roadmap";
 import { BodyLarge, H2, RED, Section, SoftLink, TAN, TAN_INK, TAN_INK_MUTED } from "@/components/home/ui";
 import { SCHEDULE_CONSULT_CTA, SCHEDULE_CONSULT_URL } from "@/config/scheduling";
 import { pageDate } from "@/lib/page-dates";
@@ -82,9 +81,35 @@ const PANELS = [
   },
 ];
 
-// The company: the founder, his road from 1999 to today, what we build, who we serve, where we are and
+// Real people only, each of whom has agreed to be here. The founder has his own section above.
+// Photos show in black and white, to match his, on one light grey background with the eyes at the same height.
+const TEAM: { first: string; last: string; role: string; line: string; photo?: string }[] = [
+  {
+    first: "Sonia",
+    last: "Gupta Anand",
+    role: "Strategic Advisor",
+    line: "Advisory Board member, guiding our brand positioning and go-to-market strategy. Principal of Sonia Anand Consulting.",
+    photo: "/team/sonia-gupta-anand.webp",
+  },
+  {
+    first: "Avidor",
+    last: "Rabinovich",
+    role: "Chief Technologist",
+    line: "An engineer and founder based in Israel, with a background in software, connected devices and AI.",
+    photo: "/team/avidor-rabinovich.webp",
+  },
+  {
+    first: "Atachart (James)",
+    last: "Changtroraleke",
+    role: "Senior Software Engineer",
+    line: "A full-stack engineer who turns what a business needs into working software, data pipelines and AI tools.",
+    photo: "/team/james-changtroraleke.webp",
+  },
+];
+
+// The company: the founder, the team, what we build, who we serve, where we are and
 // who we are hiring. "How We Work", the FAQ link, the client results, the row of AI agents and "What We
-// Stand For" all came off (David, Dec 25 and 26 2026).
+// Stand For" all came off (David, Dec 25 and 26 2026), and the 1999 road when the team went on (Dec 29).
 export default function CompanyPage() {
   return (
     <>
@@ -143,7 +168,28 @@ export default function CompanyPage() {
         </div>
       </Section>
 
-      <Roadmap />
+      <Section bg={TAN}>
+        <H2 light>Meet the Team.</H2>
+        <ul className="mt-9 grid gap-6 lg:grid-cols-3">
+          {TEAM.map((t) => (
+            <li key={t.last} className="overflow-hidden rounded-2xl bg-white sm:grid sm:grid-cols-[220px_1fr] lg:block">
+              {t.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={t.photo} alt={`${t.first} ${t.last}`} loading="lazy" className="aspect-square w-full object-cover object-top grayscale sm:h-full lg:h-auto" />
+              ) : (
+                <div aria-hidden className="font-heading flex aspect-square w-full items-center justify-center text-[3.5rem] font-bold sm:h-full lg:h-auto" style={{ background: "#0B1729", color: "#FFFFFF" }}>
+                  {t.first[0]}{t.last[0]}
+                </div>
+              )}
+              <div className="p-7 sm:self-center">
+                <h3 className="font-heading text-[1.4rem] font-bold leading-[1.2]" style={{ color: TAN_INK }}>{t.first} <span className="lg:block">{t.last}</span></h3>
+                <p className="font-body mt-1 text-[15px] font-semibold" style={{ color: RED }}>{t.role}</p>
+                <p className="font-body mt-3 text-[17px] leading-[1.5]" style={{ color: TAN_INK_MUTED, textWrap: "pretty" }}>{t.line}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <Section bg="#FFFFFF">
         <H2 light>What We Build.</H2>
