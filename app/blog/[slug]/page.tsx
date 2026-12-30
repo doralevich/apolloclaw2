@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -7,6 +8,7 @@ import { POST_BY_SLUG_QUERY, ALL_POST_SLUGS_QUERY, POSTS_QUERY } from "@/lib/san
 import { PostImage, titleCard } from "@/components/blog/PostImage";
 import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Button } from "@/components/ui/button";
+import { postLink, withLinks } from "@/lib/blog-links";
 import { isBlogMerged, isBlogNoindex } from "@/lib/blog-triage";
 import { OG_IMAGES, ORG_REF, PERSON_REF, breadcrumbJsonLd } from "@/lib/seo";
 
@@ -139,7 +141,7 @@ const ptComponents = {
       <h3 className="font-display text-xl md:text-2xl text-foreground mt-8 mb-3">{children}</h3>
     ),
     normal: ({ children }: any) => (
-      <p className="font-body text-base text-foreground leading-relaxed mb-4">{children}</p>
+      <p className="font-body text-base text-foreground leading-relaxed mb-4">{withLinks(children)}</p>
     ),
     blockquote: ({ children }: any) => (
       <blockquote className="border-l-4 border-primary pl-6 italic my-6 text-muted-foreground">
@@ -147,6 +149,7 @@ const ptComponents = {
       </blockquote>
     ),
   },
+  listItem: ({ children }: { children?: ReactNode }) => <li>{withLinks(children)}</li>,
   list: {
     bullet: ({ children }: any) => (
       <ul className="list-disc list-outside ml-6 space-y-2 mb-4 font-body text-foreground">
@@ -161,16 +164,7 @@ const ptComponents = {
   },
   marks: {
     strong: ({ children }: any) => <strong className="font-semibold text-foreground">{children}</strong>,
-    link: ({ value, children }: any) => (
-      <a
-        href={value?.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-primary underline hover:no-underline"
-      >
-        {children}
-      </a>
-    ),
+    link: ({ value, children }: any) => <>{postLink(value?.href, children)}</>,
   },
 };
 
