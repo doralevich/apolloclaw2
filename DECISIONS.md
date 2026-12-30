@@ -1423,6 +1423,11 @@ story, the winding road (`components/company/Roadmap.tsx`), What We Build, Who W
 careers. Every stop on the road is real and sourced in that file; milestones are never invented, since clients
 can check them. The heading says "Nearly Thirty Years" because the road beside it starts in 1999.
 
+**The team is on, the road is off** (Dec 29, David). Three people under David's story, in black and white: Sonia
+Gupta Anand (Strategic Advisor), Avidor Rabinovich (Chief Technologist) and Atachart (James) Changtroraleke
+(Senior Software Engineer). David confirmed on Dec 30 that all three agreed. Anyone added later has to agree first.
+David's bio still gives 1999 and 2007.
+
 ## Large robots on the agent pages (Dec 25, 2026)
 
 After the home page went out, the same large robots went onto every page with the shared agent hero
