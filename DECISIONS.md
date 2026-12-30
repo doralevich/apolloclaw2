@@ -95,8 +95,12 @@ register and build their agent online. This replaces the older rule that every s
 
 No public page states or hints at what an agent or setup costs (David, Dec 25, 2026). The answer to
 "What does it cost?" is that it depends on the client's systems and scope, and that it is scoped on a
-discovery call. The price appears in the checkout, the signed-in app and the billing section of
-`/terms`, and nowhere else.
+discovery call. The price appears in the client's written agreement and the signed-in app, and
+nowhere else.
+
+`/terms` (David, Dec 30, 2026): price, billing dates, renewal and cancellation come from the client's
+written agreement. The monthly, renews-automatically and cancel-any-time rules stay on the page for
+customers who subscribed online, and are labeled as theirs.
 
 The checkout runs on the existing bundle (Basic license + monthly managed hosting,
 `lib/pricing/catalog.ts`). Per-vertical pricing is possible later; it would be a catalog entry per
@@ -1460,9 +1464,7 @@ pages, /pricing and thirteen FAQ lists. It only ever described the online build.
 "Month to month, with setup included" came off the same day (David: "That's not right. Off the
 site completely"). It also contradicted PRICING_FAQ_ANSWER, which says a one-time setup plus a flat
 monthly rate. Agent pages, comparison pages, FAQs and llms.txt name no contract length and never
-call setup included. This replaces the wording set on Oct 19, 2026. Two places still describe the
-online plans, because they state what a buyer is charged: /terms and the checkout step of the
-onboarding form. Changing those is David's call.
+call setup included. This replaces the wording set on Oct 19, 2026. /terms followed on Dec 30, 2026.
 
 ## The results section is gone (Dec 26, 2026)
 

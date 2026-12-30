@@ -2,18 +2,20 @@ import { pageDate } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
 
-// No plan prices appear in these terms (David, Nov 12 2026: no pricing on public pages). The
-// price a customer pays is the one shown at checkout, and the terms say that is what binds.
-const PLAN_TERMS =
-  "Current prices are shown at checkout and are what binds. Plans are month to month with setup included on the standard plans and no minimum commitment. Customers who subscribed before the current plans keep the price and terms they signed up on.";
+// No prices appear in these terms (David, Nov 12 2026: no pricing on public pages). Online checkout
+// is closed (David, Dec 29 2026), so a client's price and billing are set in their written
+// agreement. Customers who subscribed online keep the terms they signed up on, and the rules that
+// apply only to them say so.
+const PRICE_TERMS =
+  "What we build for you, what it costs and when you pay are set in your written agreement with us. If you subscribed online, you keep the price and terms you signed up on.";
 
 const USAGE_TERMS =
-  "Your plan includes a monthly usage allowance, shared across its agents. If your agents use all of it, they pause until the allowance renews at the start of the next month, or until you add credit in the dashboard, so you are never billed for usage you did not choose to buy.";
+  "Unless your written agreement says otherwise, your service includes a monthly usage allowance, shared across your agents. If your agents use all of it, they pause until the allowance renews at the start of the next month, or until you add credit in the dashboard, so you are never billed for usage you did not choose to buy.";
 
 export const metadata: Metadata = {
   title: { absolute: "Terms of Service | Apollo Claw" },
   description:
-    "The agreement for buying and using an Apollo Claw agent: what you get, what it costs, how billing and cancellation work, and where our responsibility ends.",
+    "The terms for using an Apollo Claw agent: what you get, how billing and cancellation work, and where our responsibility ends.",
   alternates: { canonical: "https://apolloclaw.ai/terms" },
 };
 
@@ -33,9 +35,9 @@ export const metadata: Metadata = {
 // of terms for it, written so a customer can actually read it. Two clauses are business
 // decisions rather than drafting - the refund position and the liability cap - and both are
 // flagged to David rather than quietly chosen. Have counsel read this before relying on it.
-const EFFECTIVE = "2026-09-07";
-// The wording last changed on Nov 12 2026 (the plan prices came off the page), after the
-// effective date. Both show on the page and the later one is the dateModified.
+// Moved with the Dec 30 2026 billing change, which altered the terms themselves. A change that only
+// tidies the wording moves the date in lib/page-dates.ts and leaves this one alone.
+const EFFECTIVE = "2026-12-30";
 const UPDATED = pageDate("/terms");
 
 const SECTIONS: LegalSection[] = [
@@ -48,7 +50,7 @@ const SECTIONS: LegalSection[] = [
       },
       {
         kind: "prose",
-        text: "These terms are the agreement between you and us for buying and using an agent, and for using apolloclaw.ai and the Apollo[Claw] dashboard. By buying an agent or using the dashboard you agree to them. If you are agreeing on behalf of a company, you are confirming you have the authority to bind it.",
+        text: "These terms are the agreement between you and us for having an agent built and using it, and for using apolloclaw.ai and the Apollo[Claw] dashboard. By engaging us to build an agent or using the dashboard you agree to them. If you are agreeing on behalf of a company, you are confirming you have the authority to bind it.",
       },
       {
         kind: "prose",
@@ -57,27 +59,27 @@ const SECTIONS: LegalSection[] = [
     ],
   },
   {
-    heading: "What you are buying",
+    heading: "What you are getting",
     blocks: [
       {
         kind: "prose",
-        text: "An Apollo[Claw] plan is a monthly subscription, and it is worth being precise about what it covers:",
+        text: "It is worth being precise about what the service covers:",
       },
       {
         kind: "bullets",
         items: [
-          "Setup. Building your agents from your questionnaire, the configuration, and the work that turns your answers into working assistants. Setup is included on the standard plans; custom builds are quoted separately.",
+          "Setup. Building your agents from your setup questionnaire, the configuration, and the work that turns your answers into working assistants.",
           "Hosting. Your agents run on a server we manage, keep patched, and keep running.",
-          "Usage. Every conversation your agents have costs money in AI model usage. Your plan includes a monthly allowance shared across its agents.",
+          "Usage. Every conversation your agents have uses paid AI models. How that is covered is under Usage credit below.",
         ],
       },
       {
         kind: "prose",
-        text: PLAN_TERMS,
+        text: PRICE_TERMS,
       },
       {
         kind: "prose",
-        text: "What we do not sell is a fixed feature list. What your agent does is decided by your questionnaire answers and by what you connect it to, which means two customers on the same plan get materially different agents. That is the design, not a gap in it.",
+        text: "What we do not sell is a fixed feature list. What your agent does is decided by your questionnaire answers and by what you connect it to, which means two customers with the same type of agent get materially different ones. That is the design, not a gap in it.",
       },
     ],
   },
@@ -85,14 +87,27 @@ const SECTIONS: LegalSection[] = [
     heading: "Billing, renewal and cancellation",
     blocks: [
       {
+        kind: "prose",
+        text: "Your written agreement sets your price, when you are billed, whether and how it renews, and how to cancel. These apply to everyone:",
+      },
+      {
         kind: "bullets",
         items: [
-          "Payments are processed by Stripe. We never see or store your full card details.",
-          "Your plan is charged monthly in advance and renews automatically until you cancel. An extra agent added mid-month is charged for the rest of that month.",
-          "You can cancel your plan at any time. Cancellation stops the next renewal; it does not refund the month you are in.",
+          "Card payments are processed by Stripe. We never see or store your full card details.",
           "After cancellation you keep dashboard access for 10 days, so you can export what you need. After that the account is closed to sign-in.",
           "If a payment fails we may suspend the agent until it is settled. We will tell you before we do.",
-          "Taxes are yours where they apply, and are added at checkout where we are required to collect them.",
+          "Taxes are yours where they apply, and are added where we are required to collect them.",
+        ],
+      },
+      {
+        kind: "prose",
+        text: "If you subscribed online, these apply to your subscription as well:",
+      },
+      {
+        kind: "bullets",
+        items: [
+          "Your plan is charged monthly in advance and renews automatically until you cancel. An extra agent added mid-month is charged for the rest of that month.",
+          "You can cancel your plan at any time. Cancellation stops the next renewal; it does not refund the month you are in.",
         ],
       },
       {
@@ -188,7 +203,7 @@ const SECTIONS: LegalSection[] = [
     blocks: [
       {
         kind: "prose",
-        text: "The platform itself - the software, the dashboard, the agent templates and configuration system, the site, and the Apollo[Claw] name and artwork - belongs to us or our licensors. Buying an agent buys the right to use the service, not a copy of the software.",
+        text: "The platform itself - the software, the dashboard, the agent templates and configuration system, the site, and the Apollo[Claw] name and artwork - belongs to us or our licensors. Paying for an agent gives you the right to use the service, not a copy of the software.",
       },
       {
         kind: "prose",
@@ -239,7 +254,7 @@ const SECTIONS: LegalSection[] = [
     blocks: [
       {
         kind: "prose",
-        text: "You can stop at any time by cancelling in the dashboard or writing to us. We may end the agreement if you break these terms, if fees go unpaid, or on reasonable notice.",
+        text: "Your written agreement says how you can end the service. If you subscribed online, you can stop at any time by cancelling in the dashboard or writing to us. We may end the agreement if you break these terms, if fees go unpaid, or on reasonable notice.",
       },
       {
         kind: "bullets",
@@ -322,7 +337,7 @@ export default function TermsPage() {
       label="Legal"
       title="Terms of"
       titleAccent="Service"
-      description="What you are buying, how billing works, what your agent may and may not do, and where our responsibility ends."
+      description="What you are getting, how billing works, what your agent may and may not do, and where our responsibility ends."
       effective={EFFECTIVE}
       updated={UPDATED}
       url="https://apolloclaw.ai/terms"
