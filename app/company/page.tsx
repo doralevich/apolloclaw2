@@ -88,7 +88,7 @@ const TEAM: { first: string; last: string; role: string; line: string; photo?: s
     first: "Sonia",
     last: "Gupta Anand",
     role: "Strategic Advisor",
-    line: "Advisory Board member, guiding our brand positioning and go-to-market strategy. Principal of Sonia Anand Consulting.",
+    line: "Advisory Board member, guiding our brand positioning and go\u2011to\u2011market strategy. Principal of Sonia Anand Consulting.",
     photo: "/team/sonia-gupta-anand.webp",
   },
   {
@@ -172,19 +172,19 @@ export default function CompanyPage() {
         <H2 light>Meet the Team.</H2>
         <ul className="mt-9 grid gap-6 lg:grid-cols-3">
           {TEAM.map((t) => (
-            <li key={t.last} className="rounded-2xl bg-white p-6">
+            <li key={t.last} className="rounded-2xl bg-white px-6 py-8 text-center">
               {t.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={t.photo} alt={`${t.first} ${t.last}`} width={144} height={144} loading="lazy" className="h-36 w-36 rounded-xl object-cover object-top grayscale" />
+                <img src={t.photo} alt={`${t.first} ${t.last}`} width={160} height={160} loading="lazy" className="mx-auto h-40 w-40 rounded-xl object-cover object-top grayscale" />
               ) : (
-                <div aria-hidden className="font-heading flex h-36 w-36 items-center justify-center rounded-xl text-[2.5rem] font-bold" style={{ background: "#0B1729", color: "#FFFFFF" }}>
+                <div aria-hidden className="font-heading mx-auto flex h-40 w-40 items-center justify-center rounded-xl text-[2.5rem] font-bold" style={{ background: "#0B1729", color: "#FFFFFF" }}>
                   {t.first[0]}{t.last[0]}
                 </div>
               )}
               {/* Sized so the longest name stays on one line in a card and on a phone (David, Dec 30). */}
               <h3 className="font-heading mt-5 whitespace-nowrap text-[clamp(0.8rem,4.3vw,1.2rem)] font-bold leading-[1.2] lg:text-[clamp(0.85rem,1.4vw,1.15rem)]" style={{ color: TAN_INK }}>{t.first} {t.last}</h3>
               <p className="font-body mt-1 text-[15px] font-semibold" style={{ color: RED }}>{t.role}</p>
-              <p className="font-body mt-3 text-[17px] leading-[1.5]" style={{ color: TAN_INK_MUTED, textWrap: "pretty" }}>{t.line}</p>
+              <p className="font-body mx-auto mt-3 max-w-[26rem] text-[17px] leading-[1.5]" style={{ color: TAN_INK_MUTED, textWrap: "balance" }}>{t.line}</p>
             </li>
           ))}
         </ul>
