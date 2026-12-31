@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://apolloclaw.ai",
   },
-  twitter: { title: TITLE, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", site: "@apolloclaw", title: TITLE, description: DESCRIPTION },
 };
 
 // Four sections and a close (visual rebuild, Dec 2026, David: "too much content, not enough
