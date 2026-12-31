@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "https://apolloclaw.ai/what-we-do" },
   openGraph: { images: OG_IMAGES, title: TITLE, description: DESCRIPTION, url: "https://apolloclaw.ai/what-we-do" },
-  twitter: { title: TITLE, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", site: "@apolloclaw", title: TITLE, description: DESCRIPTION },
 };
 
 // Left to right. Phones show the middle three.
