@@ -25,7 +25,7 @@ export const OG_IMAGE_URL = "/og-image.png";
  *  the AEO brief David approved (Dec 19, 2026). It leads with private and secure, and names no
  *  hosting (where the agent runs is a detail for /security). "HIPAA-ready", never "compliant". */
 export const CANONICAL_DESCRIPTION =
-  "Apollo Claw builds custom, private, persistent AI agents for businesses and law firms, private and secure, HIPAA-ready where needed, trained on each client's workflows and connected to the tools they already use.";
+  "Apollo Claw builds private AI agents for businesses and law firms. Each agent is shaped around your workflows and connected to the tools you already use, with setup, training and ongoing support.";
 
 /** Told apart from Apollo.io, which answer engines confuse it with. Schema disambiguatingDescription
  *  and /llms.txt only: David took it off /company (Dec 25, 2026). */
