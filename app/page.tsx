@@ -21,7 +21,7 @@ const UPDATED = pageDate("/");
 // Are" body text David picked, the same words as the hero subline, with the company named so it
 // stands alone in a search snippet. Root layout's default title and description say the same
 // thing.
-const TITLE = "Custom AI Agents Built for Your Business | Apollo Claw";
+const TITLE = "Custom AI Agents for Business | Apollo Claw";
 // Dec 21, 2026: the canonical sentence (lib/seo.ts), AEO brief. Longer than the 160 characters a
 // snippet shows; the brief asks for it verbatim, and the first 160 carry the whole claim.
 const DESCRIPTION = CANONICAL_DESCRIPTION;
