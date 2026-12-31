@@ -12,15 +12,15 @@ const UPDATED = pageDate("/ai-consulting-long-island");
 export const metadata: Metadata = {
   // Title and description rewritten for automation and implementation searches (Dec 26 2026). This page is the canonical target for the
   // Long Island query; the blog post that competed with it gets a different intent in Sanity.
-  title: { absolute: "AI Consulting & Automation for Long Island | Apollo Claw" },
+  title: { absolute: "Long Island AI Consulting | Free Discovery Call | Apollo Claw" },
   description:
-    "AI consulting, automation and implementation for Nassau and Suffolk businesses. We build private AI agents, train your team and support you after launch.",
+    "Based in Roslyn Heights, we build private AI agents for Nassau and Suffolk businesses, connect them to your tools and train your team. Book a free discovery call.",
   alternates: { canonical: "https://apolloclaw.ai/ai-consulting-long-island" },
   openGraph: {
     images: OG_IMAGES,
-    title: "AI Consulting & Automation for Long Island | Apollo Claw",
+    title: "Long Island AI Consulting | Free Discovery Call | Apollo Claw",
     description:
-      "AI consulting, automation and implementation for Nassau and Suffolk businesses. We build private AI agents, train your team and support you after launch.",
+      "Based in Roslyn Heights, we build private AI agents for Nassau and Suffolk businesses, connect them to your tools and train your team. Book a free discovery call.",
     url: "https://apolloclaw.ai/ai-consulting-long-island",
     type: "website",
   },
